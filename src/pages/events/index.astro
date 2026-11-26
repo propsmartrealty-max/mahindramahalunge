@@ -1,350 +1,287 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
 
 const title = "Mahindra Rivenza VIP Preview & Site Visit | Baner Annex Mahalunge";
-const description = "Register for the Mahindra Rivenza VIP Preview Weekend — exclusive site tour, model flat walkthrough, and special launch pricing. Baner Annex Mahalunge, Pune. 6–7 December 2026.";
+const description = "Register for the Mahindra Rivenza VIP Preview Weekend — exclusive site tour, 4 BHK show residence walkthrough, and priority launch pricing from ₹90 Lakhs*. Baner Annex, Mahalunge, Pune. 6–7 December 2026.";
 
 const eventSchema = {
   "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Mahindra Rivenza VIP Preview Weekend — Exclusive Site Tour",
-  "startDate": "2026-12-06T10:00:00+05:30",
-  "endDate": "2026-12-07T18:00:00+05:30",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-  "description": "Join us for an exclusive VIP Preview Weekend at Mahindra Rivenza, Baner Annex Mahalunge. Get early access to 2, 3 & 4 BHK floor plans, model flat walkthrough, special launch pricing, and direct interaction with the Mahindra Lifespace team. Free entry — register now.",
-  "image": "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp",
-  "location": {
-    "@type": "Place",
-    "name": "Mahindra Rivenza Experience Centre",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Baner-Hinjawadi Road, Mahalunge (Nande)",
-      "addressLocality": "Pune",
-      "addressRegion": "Maharashtra",
-      "postalCode": "412115",
-      "addressCountry": "IN"
+  "@graph": [
+    {
+      "@type": "Event",
+      "@id": "https://mahindralifespaceshomes.in/events/#vip-preview",
+      "name": "Mahindra Rivenza VIP Preview Weekend — Exclusive Site Tour",
+      "startDate": "2026-12-06T10:00:00+05:30",
+      "endDate": "2026-12-07T18:00:00+05:30",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+      "description": "Join the exclusive VIP Preview Weekend at Mahindra Rivenza, Baner Annex, Mahalunge, Pune. Get priority access to 2, 3 & 4 BHK floor plans, 4 BHK show residence walkthrough, Phase 1 launch pricing from ₹90 Lakhs*, and MahaRERA compliance consultation.",
+      "image": "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp",
+      "location": {
+        "@type": "Place",
+        "name": "Mahindra Rivenza Experience Centre",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "HP6G+WWF Baner Annex, off Baner-Hinjawadi Road, Mahalunge (Nande)",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "postalCode": "412115",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 18.5623125,
+          "longitude": 73.7273125
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "PropSmart Realty",
+        "url": "https://mahindralifespaceshomes.in/"
+      },
+      "performer": {
+        "@type": "Organization",
+        "name": "Mahindra Lifespace Developers Ltd."
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://mahindralifespaceshomes.in/site-visit/",
+        "validFrom": "2026-11-26",
+        "description": "Complimentary VIP registration — limited priority slots available"
+      },
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "maximumAttendeeCapacity": 200
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 18.5765,
-      "longitude": 73.7523
+    {
+      "@type": "WebPage",
+      "@id": "https://mahindralifespaceshomes.in/events/#webpage",
+      "url": "https://mahindralifespaceshomes.in/events/",
+      "name": title,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mahindralifespaceshomes.in/" },
+          { "@type": "ListItem", "position": 2, "name": "VIP Preview Events", "item": "https://mahindralifespaceshomes.in/events/" }
+        ]
+      }
     }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "PropSmart Realty",
-    "url": "https://mahindralifespaceshomes.in/"
-  },
-  "performer": {
-    "@type": "Organization",
-    "name": "Mahindra Lifespace Developers Ltd."
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": 0,
-    "priceCurrency": "INR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://mahindralifespaceshomes.in/#contact",
-    "validFrom": "2026-11-26",
-    "description": "Free registration — limited seats available"
-  },
-  "inLanguage": "en-IN",
-  "isAccessibleForFree": true,
-  "maximumAttendeeCapacity": 200
+  ]
 };
 ---
 
-<Layout title={title} description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
+<Layout
+  title={title}
+  description={description}
+  canonical="https://mahindralifespaceshomes.in/events/"
+  customSchema={eventSchema}
+>
+  <main>
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-charcoal-950 border-b border-white/10 relative overflow-hidden text-center">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Exclusive VIP Preview · Complimentary Entry</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-stone-100 leading-tight">
+          Mahindra Rivenza <br />
+          <span class="gold-gradient-text">VIP Preview Weekend</span>
+        </h1>
+        <p class="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+          Exclusive Experience Centre Tour · 4 BHK Show Residence Walkthrough · Priority Phase 1 Launch Pricing
+        </p>
 
-  <main class="events-page">
-
-    <section class="event-hero">
-      <div class="container">
-        <div class="event-badge">🎟️ Exclusive VIP Event · Free Entry</div>
-        <h1>Mahindra Rivenza VIP Preview Weekend</h1>
-        <p class="event-tagline">Exclusive Site Tour · Model Flat Walkthrough · Special Launch Pricing</p>
-        <div class="event-dates">
-          <div class="date-box">
-            <span class="date-day">SAT</span>
-            <span class="date-num">6</span>
-            <span class="date-month">Dec 2026</span>
+        <div class="flex items-center justify-center gap-4 pt-2">
+          <div class="glass-card px-6 py-4 rounded-2xl border border-gold-400/30 text-center">
+            <span class="block text-[10px] tracking-widest uppercase text-gold-400 font-bold">SAT</span>
+            <span class="block font-serif text-3xl sm:text-4xl font-bold text-white">6</span>
+            <span class="block text-xs text-stone-300">Dec 2026</span>
           </div>
-          <div class="date-separator">—</div>
-          <div class="date-box">
-            <span class="date-day">SUN</span>
-            <span class="date-num">7</span>
-            <span class="date-month">Dec 2026</span>
+          <span class="text-2xl text-gold-400/60 font-serif">—</span>
+          <div class="glass-card px-6 py-4 rounded-2xl border border-gold-400/30 text-center">
+            <span class="block text-[10px] tracking-widest uppercase text-gold-400 font-bold">SUN</span>
+            <span class="block font-serif text-3xl sm:text-4xl font-bold text-white">7</span>
+            <span class="block text-xs text-stone-300">Dec 2026</span>
           </div>
         </div>
-        <p class="event-time">10:00 AM – 6:00 PM IST · Both Days</p>
-        <a href="/#contact" class="cta-button">Register for Free →</a>
+
+        <p class="text-xs sm:text-sm text-stone-400 uppercase tracking-widest font-medium">
+          10:00 AM – 6:00 PM IST · Both Days · Baner Annex, Mahalunge
+        </p>
+
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            data-open-modal
+            data-interest="VIP Preview Weekend Registration (6-7 Dec)"
+            class="btn-shimmer px-8 py-4 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 text-charcoal-950 text-xs font-bold uppercase tracking-widest shadow-xl cursor-pointer"
+          >
+            Register for Free VIP Pass →
+          </button>
+          <a
+            href="/site-visit/"
+            class="px-7 py-4 rounded-full border border-white/20 hover:border-gold-400 text-stone-200 hover:text-gold-300 text-xs font-bold uppercase tracking-widest transition-all"
+          >
+            Schedule Private Visit
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="event-details">
-      <div class="container">
-        <div class="details-grid">
-
-          <div class="detail-card">
-            <div class="detail-icon">📍</div>
-            <h2>Venue</h2>
-            <p><strong>Mahindra Rivenza Experience Centre</strong><br />
-            Baner-Hinjawadi Road, Mahalunge (Nande)<br />
-            Pune, Maharashtra — 412115</p>
-            <a href="https://maps.google.com/?q=Mahalunge+Nande+Pune" target="_blank" rel="noopener noreferrer" class="map-link">Get Directions →</a>
+    <!-- Event Logistics & Schedule -->
+    <section class="py-16 bg-charcoal-900 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+            <div class="text-2xl">📍</div>
+            <h2 class="font-serif text-lg font-bold text-gold-400">Venue</h2>
+            <p class="text-xs text-stone-300 leading-relaxed">
+              <strong class="text-stone-100">Mahindra Rivenza Experience Centre</strong><br />
+              HP6G+WWF Baner Annex, off Baner-Hinjawadi Road, Mahalunge (Nande)<br />
+              Pune, Maharashtra — 412115
+            </p>
+            <a
+              href="https://www.google.com/maps/place/Mahindra+Rivenza/@18.5623125,73.7273125,17z"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block text-xs font-semibold text-gold-300 hover:text-gold-200 underline"
+            >
+              Get Google Maps Directions →
+            </a>
           </div>
 
-          <div class="detail-card">
-            <div class="detail-icon">🕐</div>
-            <h2>Schedule</h2>
-            <ul>
-              <li><strong>10:00 AM</strong> — Doors open, registration desk</li>
-              <li><strong>11:00 AM</strong> — Project presentation & masterplan reveal</li>
-              <li><strong>12:30 PM</strong> — Model flat walkthrough</li>
-              <li><strong>2:00 PM</strong> — Q&A with Mahindra team</li>
-              <li><strong>4:00 PM</strong> — One-on-one advisory sessions</li>
-              <li><strong>6:00 PM</strong> — Close</li>
+          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+            <div class="text-2xl">🕐</div>
+            <h2 class="font-serif text-lg font-bold text-gold-400">Weekend Schedule</h2>
+            <ul class="space-y-1.5 text-xs text-stone-300">
+              <li><strong class="text-stone-100">10:00 AM</strong> — Doors open &amp; registration</li>
+              <li><strong class="text-stone-100">11:00 AM</strong> — 13.46-acre master plan briefing</li>
+              <li><strong class="text-stone-100">12:30 PM</strong> — 4 BHK show residence walkthrough</li>
+              <li><strong class="text-stone-100">02:00 PM</strong> — Architect &amp; engineering Q&amp;A</li>
+              <li><strong class="text-stone-100">04:00 PM</strong> — 1-on-1 unit &amp; cost sheet desk</li>
+              <li><strong class="text-stone-100">06:00 PM</strong> — Event close</li>
             </ul>
           </div>
 
-          <div class="detail-card">
-            <div class="detail-icon">🎁</div>
-            <h2>What's Included</h2>
-            <ul>
-              <li>Exclusive site access before public launch</li>
-              <li>1:200 scale masterplan presentation</li>
-              <li>Fully furnished model flat tour</li>
-              <li>Special pre-launch pricing (not available online)</li>
-              <li>Home loan eligibility check</li>
-              <li>Complimentary refreshments</li>
+          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+            <div class="text-2xl">🎁</div>
+            <h2 class="font-serif text-lg font-bold text-gold-400">What's Included</h2>
+            <ul class="space-y-1.5 text-xs text-stone-300">
+              <li>Priority unit selection &amp; floor choice</li>
+              <li>Scale master layout &amp; clubhouse tour</li>
+              <li>Furnished 4 BHK show home walkthrough</li>
+              <li>All-inclusive Phase 1 cost sheet review</li>
+              <li>Instant APF home loan eligibility check</li>
+              <li>Complimentary chauffeur pickup on request</li>
             </ul>
           </div>
 
-          <div class="detail-card">
-            <div class="detail-icon">🏠</div>
-            <h2>Units Available</h2>
-            <ul>
-              <li><strong>2 BHK</strong> — From ₹1.25 Cr* onwards</li>
-              <li><strong>3 BHK</strong> — From ₹1.85 Cr* onwards</li>
-              <li><strong>4 BHK</strong> — From ₹2.75 Cr* onwards</li>
+          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+            <div class="text-2xl">🏠</div>
+            <h2 class="font-serif text-lg font-bold text-gold-400">Launch Configurations</h2>
+            <ul class="space-y-2 text-xs text-stone-300">
+              <li><strong class="text-stone-100">2 BHK</strong> (635–747 sq.ft.) — From <span class="text-gold-300 font-bold">₹90 Lakhs*</span></li>
+              <li><strong class="text-stone-100">3 BHK</strong> (882–1,065 sq.ft.) — From <span class="text-gold-300 font-bold">₹1.31 Cr*</span></li>
+              <li><strong class="text-stone-100">4 BHK</strong> (1,438–1,465 sq.ft.) — From <span class="text-gold-300 font-bold">₹2.20 Cr*</span></li>
             </ul>
-            <p class="price-note">*Indicative prices. All-inclusive pricing shared at event.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="why-attend">
-      <div class="container">
-        <h2>Why Attend the Mahindra Rivenza VIP Preview?</h2>
-        <div class="benefits-grid">
-          <div class="benefit-item">
-            <span class="benefit-icon">🔑</span>
-            <h3>First Access</h3>
-            <p>Be among the first to choose from the full inventory of 2, 3 & 4 BHK apartments before the official public launch.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">💰</span>
-            <h3>Pre-Launch Pricing</h3>
-            <p>Secure your unit at pre-launch prices — typically 8–12% below post-launch market rates, locking in immediate appreciation.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">🏗️</span>
-            <h3>See the Actual Site</h3>
-            <p>Walk through the 13.46-acre development, see the under-construction towers, and understand the scale of the project firsthand.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">🎓</span>
-            <h3>Expert Advisory</h3>
-            <p>Get dedicated one-on-one time with PropSmart Realty advisors and Mahindra Lifespace sales managers — no sales pressure, just facts.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">🏦</span>
-            <h3>Instant Loan Check</span>
-            <p>Bajaj Housing Finance and HDFC Bank representatives on-site for instant home loan eligibility and pre-approval assistance.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">📜</span>
-            <h3>MahaRERA Clarity</h3>
-            <p>All RERA documents, payment plans, construction timelines, and OC dates explained clearly. Fully transparent, zero ambiguity.</p>
+            <p class="text-[11px] text-stone-400 pt-1">
+              *Indicative agreement values. View complete <a href="/pricing/" class="text-gold-400 underline">cost sheet</a>.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="about-project">
-      <div class="container">
-        <h2>About Mahindra Rivenza, Baner Annex Mahalunge</h2>
-        <p>Mahindra Rivenza is an ultra-premium residential township by <strong>Mahindra Lifespace Developers Ltd.</strong> — India's most trusted real estate brand — located in the rapidly emerging <strong>Baner Annex (Mahalunge-Nande) micro-market</strong> of West Pune.</p>
-        <div class="project-highlights">
-          <div class="highlight">📐 <strong>13.46 Acres</strong> Master Development</div>
-          <div class="highlight">🌿 <strong>9+ Acres</strong> Landscaped Greens</div>
-          <div class="highlight">🏊 <strong>44,000 Sq.Ft.</strong> Grand Clubhouse</div>
-          <div class="highlight">🏠 <strong>50+</strong> World-Class Amenities</div>
-          <div class="highlight">📍 <strong>5 Min</strong> from Hinjawadi IT Hub</div>
-          <div class="highlight">✅ <strong>MahaRERA</strong> Registered (Both Phases)</div>
+    <!-- Benefits Grid -->
+    <section class="py-16 bg-charcoal-950 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center space-y-2">
+          <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">VIP Advantages</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100">
+            Why Attend the Mahindra Rivenza VIP Preview?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="glass-card p-6 rounded-2xl border border-white/10 border-l-4 border-l-gold-400 space-y-2">
+            <span class="text-2xl">🔑</span>
+            <h3 class="font-serif text-base font-bold text-stone-100">Priority Inventory Choice</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Select high-rise corner, Vastu-compliant, and garden-facing 2, 3 &amp; 4 BHK apartments before phase revisions.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-white/10 border-l-4 border-l-gold-400 space-y-2">
+            <span class="text-2xl">💰</span>
+            <h3 class="font-serif text-base font-bold text-stone-100">Phase 1 Launch Benefits</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Lock in launch-band pricing starting from ₹90 Lakhs* with transparent Construction-Linked Payment (CLP) schedules.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-white/10 border-l-4 border-l-gold-400 space-y-2">
+            <span class="text-2xl">🏗️</span>
+            <h3 class="font-serif text-base font-bold text-stone-100">Walk the 13.46-Acre Site</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Inspect the site frontage off Baner-Hinjawadi Road, 9+ acres of planned biophilic greens, and tower orientation.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-white/10 border-l-4 border-l-gold-400 space-y-2">
+            <span class="text-2xl">🎓</span>
+            <h3 class="font-serif text-base font-bold text-stone-100">Dedicated Advisory Desk</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Get clear answers on carpet areas, floor plans, and investment comparisons from PropSmart Realty specialists.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-white/10 border-l-4 border-l-gold-400 space-y-2">
+            <span class="text-2xl">🏦</span>
+            <h3 class="font-serif text-base font-bold text-stone-100">Instant Loan Check</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">APF pre-approved home loan assessment across SBI, HDFC Bank, ICICI Bank, Axis Bank, and Bank of Baroda.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-white/10 border-l-4 border-l-gold-400 space-y-2">
+            <span class="text-2xl">📜</span>
+            <h3 class="font-serif text-base font-bold text-stone-100">Full MahaRERA Clarity</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Review MahaRERA Phase 1 (PR1261012602102) &amp; Phase 2 (PM1261012602103) disclosures and possession timelines.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="event-cta">
-      <div class="container">
-        <h2>Seats are Limited — Register Now</h2>
-        <p>Only 200 registrations accepted across both days. Secure your slot today and get a complimentary project brochure and investment analysis report.</p>
-        <a href="/#contact" class="cta-button">Register for Free →</a>
-        <p class="cta-note">📞 Or call us: <a href="tel:+919876543210">+91 98765 43210</a> · WhatsApp available</p>
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <div class="container">
-        <p class="rera-disclaimer">
-          <strong>MahaRERA Registration:</strong> PropSmart Realty (A031262401295) is an authorized channel partner. Mahindra Rivenza Phase 1: PR1261012602102. Phase 2: PM1261012602103. All prices are indicative and subject to change. Event details subject to change — registered attendees will be notified of any changes via email/SMS.
+    <!-- CTA Banner -->
+    <section class="py-16 bg-gradient-to-b from-charcoal-900 to-charcoal-950 border-b border-white/10 text-center">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100">
+          Reserve Your VIP Preview Pass
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Registrations are capped at 200 visitors across the weekend to keep guided tours personal. Receive the official project brochure and floor plan dossier upon confirmation.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button
+            type="button"
+            data-open-modal
+            data-interest="VIP Preview Weekend Registration"
+            class="btn-shimmer px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 text-charcoal-950 text-xs font-bold uppercase tracking-widest cursor-pointer"
+          >
+            Confirm VIP Pass →
+          </button>
+          <a
+            href="https://wa.me/917744009295?text=Hi%2C%20I%20would%20like%20to%20register%20for%20the%20Mahindra%20Rivenza%20VIP%20Preview%20Weekend."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-7 py-3.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 text-xs font-bold uppercase tracking-widest transition-all"
+          >
+            WhatsApp RSVP
+          </a>
+        </div>
+        <p class="text-xs text-stone-400">
+          Direct Advisory Line: <a href="tel:+917744009295" class="text-gold-400 font-semibold hover:underline">+91 7744009295</a>
+          · Explore <a href="/how-to-buy/" class="text-gold-400 hover:underline">10-Step Buying Guide</a>
+          · <a href="/investment-guide/" class="text-gold-400 hover:underline">2026 ROI Guide</a>
         </p>
       </div>
     </section>
 
+    <MahindraKeywordMatrix renderSchema={false} />
   </main>
-
-  <style>
-    .events-page {
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #1a1a2e;
-    }
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    .event-hero {
-      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 60%, #533483 100%);
-      color: white;
-      padding: 5rem 1.5rem;
-      text-align: center;
-    }
-    .event-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.2);
-      padding: 0.4rem 1.2rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.5px;
-    }
-    .event-hero h1 {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 800;
-      margin-bottom: 0.75rem;
-    }
-    .event-tagline {
-      font-size: 1.15rem;
-      opacity: 0.85;
-      margin-bottom: 2rem;
-    }
-    .event-dates {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .date-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: rgba(255,255,255,0.15);
-      padding: 1rem 2rem;
-      border-radius: 12px;
-    }
-    .date-day { font-size: 0.8rem; letter-spacing: 2px; opacity: 0.8; }
-    .date-num { font-size: 2.5rem; font-weight: 800; line-height: 1; }
-    .date-month { font-size: 0.85rem; opacity: 0.8; }
-    .date-separator { font-size: 2rem; opacity: 0.5; }
-    .event-time { opacity: 0.8; margin-bottom: 2rem; }
-    .cta-button {
-      display: inline-block;
-      background: #e63946;
-      color: white;
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 0.9rem 2.5rem;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cta-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .event-details { padding: 4rem 0; background: #f8f9fb; }
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-    .detail-card {
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-    }
-    .detail-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-    .detail-card h2 { font-size: 1.1rem; color: #e63946; margin-bottom: 0.75rem; }
-    .detail-card ul { padding-left: 1.2rem; color: #555; line-height: 1.8; margin: 0; }
-    .detail-card p { color: #555; line-height: 1.65; margin: 0; }
-    .map-link { color: #0f3460; font-weight: 600; font-size: 0.9rem; }
-    .price-note { font-size: 0.8rem; color: #888; margin-top: 0.5rem !important; }
-    .why-attend { padding: 4rem 0; }
-    .why-attend h2 { text-align: center; font-size: 1.8rem; margin-bottom: 2rem; }
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .benefit-item {
-      background: #f8f9fb;
-      border-radius: 12px;
-      padding: 1.5rem;
-      border-left: 4px solid #e63946;
-    }
-    .benefit-icon { font-size: 2rem; }
-    .benefit-item h3 { font-size: 1rem; font-weight: 700; margin: 0.5rem 0 0.4rem; }
-    .benefit-item p { color: #555; font-size: 0.95rem; line-height: 1.6; margin: 0; }
-    .about-project { padding: 4rem 0; background: #1a1a2e; color: white; }
-    .about-project h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-    .about-project p { opacity: 0.85; line-height: 1.7; margin-bottom: 1.5rem; }
-    .project-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .highlight {
-      background: rgba(255,255,255,0.1);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    .event-cta {
-      background: #e63946;
-      color: white;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-    .event-cta h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-    .event-cta p { opacity: 0.95; max-width: 600px; margin: 0 auto 1.5rem; }
-    .cta-note { font-size: 0.9rem; margin-top: 1rem !important; }
-    .cta-note a { color: white; }
-    .disclaimer-section { background: #f0f4f8; padding: 2rem 1.5rem; }
-    .rera-disclaimer {
-      font-size: 0.8rem;
-      color: #666;
-      line-height: 1.6;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-  </style>
 </Layout>

@@ -1,427 +1,316 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
 
 const title = "How to Book a Flat at Mahindra Rivenza | 10-Step Buying Guide";
-const description = "Complete step-by-step guide to booking your dream 2, 3 or 4 BHK at Mahindra Rivenza, Baner Annex Mahalunge Pune. EOI, home loan, RERA registration — all explained.";
+const description = "Complete 10-step guide to booking a 2, 3 or 4 BHK apartment at Mahindra Rivenza, Baner Annex, Mahalunge, Pune — EOI token, cost sheet, SBI/HDFC home loans, Agreement to Sale & MahaRERA compliance.";
 
 const howToSchema = {
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Book a Flat at Mahindra Rivenza Baner Annex Mahalunge Pune",
-  "description": "A complete 10-step guide to booking a 2, 3 or 4 BHK flat at Mahindra Rivenza, Baner Annex Mahalunge, Pune — from visiting the experience centre to final handover.",
-  "totalTime": "PT14D",
-  "estimatedCost": {
-    "@type": "MonetaryAmount",
-    "currency": "INR",
-    "value": "90000"
-  },
-  "image": "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp",
-  "step": [
+  "@graph": [
     {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Visit the Mahindra Rivenza Experience Centre",
-      "text": "Schedule a visit to the Mahindra Rivenza Experience Centre on Baner-Hinjawadi Road, Mahalunge (Nande), Pune. Meet the PropSmart Realty advisory team, view scale models, and explore the project masterplan, floor plans, and amenities in detail.",
-      "url": "https://mahindralifespaceshomes.in/#contact"
+      "@type": "HowTo",
+      "@id": "https://mahindralifespaceshomes.in/how-to-buy/#howto",
+      "name": "How to Book a Flat at Mahindra Rivenza Baner Annex Mahalunge Pune",
+      "description": "A complete 10-step roadmap to booking a 2, 3 or 4 BHK apartment at Mahindra Rivenza, Baner Annex, Mahalunge, Pune — from Experience Centre visit to final handover.",
+      "totalTime": "PT14D",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "INR",
+        "value": "100000"
+      },
+      "image": "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Visit the Mahindra Rivenza Experience Centre",
+          "text": "Schedule a guided visit to the Mahindra Rivenza Experience Centre at Baner Annex, Mahalunge, Pune. Inspect the 13.46-acre scale model, 4 BHK show residence, and ~44,000 sq.ft. clubhouse amenities.",
+          "url": "https://mahindralifespaceshomes.in/site-visit/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose Your Unit Type & Preferred Floor",
+          "text": "Select from 2 BHK (635–747 sq.ft. RERA carpet), 3 BHK (882–1,065 sq.ft. RERA carpet), or 4 BHK (1,438–1,465 sq.ft. RERA carpet) configurations along with your preferred tower, floor, and Vastu orientation.",
+          "url": "https://mahindralifespaceshomes.in/floor-plans/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Submit the Refundable EOI Token (₹1 Lakh – ₹2 Lakhs)",
+          "text": "Submit an Expression of Interest (EOI) token of ₹1,00,000 (2 & 3 BHK) or ₹2,00,000 (4 BHK) via NEFT/RTGS or cheque in favour of the Mahindra Lifespaces RERA escrow account to block priority inventory.",
+          "url": "https://mahindralifespaceshomes.in/pricing/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Review GST & All-Inclusive Cost Sheet",
+          "text": "Review the itemized cost sheet covering Base Agreement Value (starting ₹90 Lakhs* for 2 BHK), PLC, parking, 5% GST, 7% Maharashtra stamp duty & Metro cess, and ₹30,000 registration fees.",
+          "url": "https://mahindralifespaceshomes.in/pricing/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Secure Home Loan Pre-Approval",
+          "text": "Obtain APF pre-approved home loan sanction from leading banks including SBI, HDFC Bank, ICICI Bank, Axis Bank, and Bank of Baroda with doorstep KYC assistance.",
+          "url": "https://mahindralifespaceshomes.in/tools/home-loan-emi-calculator/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Receive MahaRERA Allotment Letter",
+          "text": "Upon booking confirmation, receive the official Allotment Letter specifying unit number, floor, RERA carpet area, payment schedule, and Phase 1 (PR1261012602102) or Phase 2 (PM1261012602103) disclosures.",
+          "url": "https://mahindralifespaceshomes.in/rera/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Execute & Register Agreement to Sale (ATS)",
+          "text": "Register the MahaRERA-compliant Agreement to Sale at the Sub-Registrar office, locking in apartment specifications, carpet area, and construction-linked milestones.",
+          "url": "https://mahindralifespaceshomes.in/how-to-buy/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 8,
+          "name": "Pay Statutory Stamp Duty & Registration",
+          "text": "Complete statutory Pune/PMRDA levies: 7% combined stamp duty & Metro cess (6% under Maharashtra women homebuyer concession) plus 1% registration capped at ₹30,000.",
+          "url": "https://mahindralifespaceshomes.in/tools/pune-stamp-duty-calculator/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 9,
+          "name": "Occupancy Certificate (OC) & Possession Notice",
+          "text": "Prior to handover, Mahindra Lifespace Developers obtains the Occupancy Certificate (OC) from PMRDA confirming architectural, structural, fire safety, and civic compliance.",
+          "url": "https://mahindralifespaceshomes.in/construction-status/"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 10,
+          "name": "Final Inspection & Key Handover",
+          "text": "Inspect Grohe/Kohler CP fittings, electrical MCBs, flooring, and glazing during the pre-handover walkthrough, collect keys and society handover documents, and move in.",
+          "url": "https://mahindralifespaceshomes.in/contact/"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Choose Your Unit Type & Preferred Floor",
-      "text": "Select from 2 BHK (starting ~720 sq.ft.), 3 BHK (~1150 sq.ft.), or 4 BHK (~1800 sq.ft.) configurations. Choose your preferred tower, floor, and apartment orientation (garden-facing, amenity-facing, or city-view) based on availability.",
-      "url": "https://mahindralifespaceshomes.in/#floor-plan"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Pay the Expression of Interest (EOI) — ₹90,000",
-      "text": "Submit a refundable Expression of Interest (EOI) amount of ₹90,000 to block your preferred unit. This amount is fully adjustable against the final sale price. Payment can be made via NEFT/RTGS or demand draft in favour of Mahindra Lifespace Developers Ltd.",
-      "url": "https://mahindralifespaceshomes.in/#contact"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 4,
-      "name": "Understand GST & All-Inclusive Pricing",
-      "text": "GST at 5% is applicable on under-construction residential properties. Your PropSmart Realty advisor will provide a detailed cost sheet including base price, preferential location charges (PLC), car parking, infrastructure charges, and GST — so there are no surprises.",
-      "url": "https://mahindralifespaceshomes.in/how-to-buy/"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 5,
-      "name": "Get Home Loan Pre-Approval",
-      "text": "Mahindra Rivenza is approved by all leading banks including SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak, and Bajaj Housing Finance. Our loan assistance desk will help you get pre-approved, check your eligibility, and process documentation for a smooth loan disbursal.",
-      "url": "https://mahindralifespaceshomes.in/how-to-buy/"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 6,
-      "name": "Receive MahaRERA Allotment Letter",
-      "text": "After EOI confirmation and initial payment, you receive an official Allotment Letter from Mahindra Lifespace Developers Ltd. This letter specifies your unit number, floor, carpet area, agreed price, and payment schedule as registered under MahaRERA (Phase 1: PR1261012602102; Phase 2: PM1261012602103).",
-      "url": "https://mahindralifespaceshomes.in/how-to-buy/"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 7,
-      "name": "Execute the Agreement to Sale",
-      "text": "Within 30 days of allotment, sign the Agreement to Sale (ATS) as per RERA 2016 norms. The ATS is registered at the Sub-Registrar's office. Stamp duty of 0.1% (capped at ₹20,000) applies at the ATS stage. This legally binds the builder to deliver the unit as described.",
-      "url": "https://mahindralifespaceshomes.in/how-to-buy/"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 8,
-      "name": "Pay Stamp Duty & Registration on Conveyance Deed",
-      "text": "On possession, the Sale Deed / Conveyance Deed is registered. Stamp duty in Pune is 6% for men and 5% for women (including 1% Local Body Tax). Registration charges are 1% (max ₹30,000). Budget approximately ₹5–7 lakhs for a 2 BHK and ₹10–14 lakhs for a 4 BHK.",
-      "url": "https://mahindralifespaceshomes.in/how-to-buy/"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 9,
-      "name": "Obtain Occupancy Certificate (OC) & Possession",
-      "text": "Before handing over keys, Mahindra Lifespace Developers obtains the Occupancy Certificate (OC) from the Pune Metropolitan Region Development Authority (PMRDA). The OC confirms the building has been constructed as per approved plans and is safe for occupation.",
-      "url": "https://mahindralifespaceshomes.in/how-to-buy/"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 10,
-      "name": "Take Flat Handover & Move In",
-      "text": "On the scheduled possession date, do a final walkthrough with the site engineer, check all fittings, finishes, electrical, plumbing, and common areas. Receive your keys, maintenance deposit details, and society formation information. Welcome to Mahindra Rivenza!",
-      "url": "https://mahindralifespaceshomes.in/#contact"
+      "@type": "WebPage",
+      "@id": "https://mahindralifespaceshomes.in/how-to-buy/#webpage",
+      "url": "https://mahindralifespaceshomes.in/how-to-buy/",
+      "name": title,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mahindralifespaceshomes.in/" },
+          { "@type": "ListItem", "position": 2, "name": "How to Buy", "item": "https://mahindralifespaceshomes.in/how-to-buy/" }
+        ]
+      }
     }
   ]
 };
+
+const steps = [
+  {
+    num: 1,
+    title: "Visit the Mahindra Rivenza Experience Centre",
+    summary: "Schedule a guided visit at Baner Annex, Mahalunge (Nande) to view the 1:200 scale master model and tour the 4 BHK show residence.",
+    bullets: [
+      "Inspect physical scale layout of the 13.46-acre township",
+      "Explore ~44,000 sq.ft. clubhouse & 9+ acres landscaped zones",
+      "Open 7 days a week (9:00 AM – 8:00 PM) with free cab pickup",
+    ],
+  },
+  {
+    num: 2,
+    title: "Choose Your Typology, Floor & Orientation",
+    summary: "Compare RERA-sanctioned carpet areas and choose your ideal tower, floor height, and sun/garden exposure.",
+    bullets: [
+      "2 BHK: 635–747 sq.ft. RERA Carpet (Starting ₹90 Lakhs*)",
+      "3 BHK: 882–1,065 sq.ft. RERA Carpet (Starting ₹1.31 Cr*)",
+      "4 BHK Sky Villas: 1,438–1,465 sq.ft. RERA Carpet (Starting ₹2.20 Cr*)",
+    ],
+  },
+  {
+    num: 3,
+    title: "Submit Refundable EOI Token (₹1 Lakh – ₹2 Lakhs)",
+    summary: "Lock priority inventory with a refundable Expression of Interest (EOI) token — 100% adjustable against final consideration.",
+    bullets: [
+      "₹1,00,000 for 2 BHK & 3 BHK | ₹2,00,000 for 4 BHK Presidential Suites",
+      "Payment via NEFT / RTGS / Cheque in favour of Mahindra Lifespaces Escrow",
+      "Standard KYC: PAN Card, Aadhaar / Passport (for NRI buyers)",
+    ],
+  },
+  {
+    num: 4,
+    title: "Review GST & All-Inclusive Cost Sheet",
+    summary: "Get a complete line-by-line cost breakdown upfront with zero hidden charges.",
+    bullets: [
+      "Base Agreement Value + Floor Rise & Preferential Location Charges (PLC)",
+      "5% GST on under-construction residential units",
+      "Construction-Linked Payment (CLP) milestone disbursement chart",
+    ],
+  },
+  {
+    num: 5,
+    title: "Secure APF Home Loan Pre-Approval",
+    summary: "Mahindra Rivenza is pre-approved (APF) by India's top public and private banks for fast sanction.",
+    bullets: [
+      "SBI, HDFC Bank, ICICI Bank, Axis Bank & Bank of Baroda",
+      "Competitive launch interest rates starting ~8.40%* p.a.",
+      "Dedicated NRE/NRO & NRI mortgage processing support",
+    ],
+  },
+  {
+    num: 6,
+    title: "Receive MahaRERA Allotment Letter",
+    summary: "Receive your official Allotment Letter specifying unit details and statutory MahaRERA protections.",
+    bullets: [
+      "Specifies tower, floor, unit number, and exact RERA carpet area",
+      "Backed by Phase 1 (PR1261012602102) & Phase 2 (PM1261012602103)",
+      "70% of collections protected in RERA-mandated construction escrow",
+    ],
+  },
+  {
+    num: 7,
+    title: "Execute & Register Agreement to Sale (ATS)",
+    summary: "Register the MahaRERA-compliant Agreement to Sale at the Sub-Registrar office within the statutory timeline.",
+    bullets: [
+      "Legally locks in carpet area, specifications, and handover date",
+      "Developer cannot alter unit dimensions or specs post-ATS",
+      "Creates enforceable legal title protection for home loan disbursal",
+    ],
+  },
+  {
+    num: 8,
+    title: "Pay Pune Stamp Duty & Registration Charges",
+    summary: "Budget accurately for Maharashtra & PMRDA statutory registration levies.",
+    bullets: [
+      "7% combined Stamp Duty + Metro Cess (6% for women buyers in Maharashtra)",
+      "Registration fee: 1% capped at ₹30,000",
+      "Verify exact payable amounts on our Pune Stamp Duty Calculator",
+    ],
+  },
+  {
+    num: 9,
+    title: "Occupancy Certificate (OC) & Possession Notice",
+    summary: "Mahindra Lifespace Developers obtains the PMRDA Occupancy Certificate before scheduling unit handover.",
+    bullets: [
+      "Verifies approved architectural plan, Fire NOC & structural compliance",
+      "Confirms water, sewage, lift, and electrical utility clearances",
+      "Formal possession intimation issued ahead of key handover",
+    ],
+  },
+  {
+    num: 10,
+    title: "Pre-Handover Walkthrough & Move In",
+    summary: "Complete a joint quality snag inspection with site engineers before taking possession of your keys.",
+    bullets: [
+      "Verify Grohe / Kohler CP fittings, acoustic DGU windows, and finishes",
+      "Test electrical switches, 1 kW DG backup line, and plumbing",
+      "Receive keys, warranty pack, and cooperative society documentation",
+    ],
+  },
+];
 ---
 
-<Layout title={title} description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
-
-  <main class="how-to-buy-page">
-    <section class="hero-section">
-      <div class="container">
-        <h1>How to Book a Flat at Mahindra Rivenza — 10-Step Buying Guide</h1>
-        <p class="hero-subtitle">Your complete, transparent roadmap to owning a 2, 3 or 4 BHK at Mahindra Rivenza, Baner Annex Mahalunge, Pune — from first visit to keys in hand.</p>
-        <div class="hero-meta">
-          <span>⏱ Total Process: ~14 Days</span>
-          <span>💰 Token Amount: ₹90,000 (Refundable EOI)</span>
-          <span>📋 MahaRERA Registered Project</span>
+<Layout
+  title={title}
+  description={description}
+  canonical="https://mahindralifespaceshomes.in/how-to-buy/"
+  customSchema={howToSchema}
+>
+  <main>
+    <!-- Hero -->
+    <section class="pt-32 pb-16 bg-charcoal-950 border-b border-white/10 text-center">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest">
+          <span>Step-by-Step Buyer Roadmap</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100 leading-tight">
+          How to Book a Flat at Mahindra Rivenza <br />
+          <span class="gold-gradient-text">10-Step Buying Guide</span>
+        </h1>
+        <p class="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+          Your complete, transparent roadmap to owning a 2, 3 or 4 BHK luxury home at Mahindra Rivenza, Baner Annex, Mahalunge, Pune — from site visit to keys in hand.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2 text-xs">
+          <span class="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-stone-200">⏱ Timeline: ~14 Days</span>
+          <span class="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-gold-300 font-semibold">💰 EOI Token: ₹1L–₹2L (Refundable)</span>
+          <span class="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-emerald-300">📋 MahaRERA PR1261012602102</span>
         </div>
       </div>
     </section>
 
-    <section class="steps-section">
-      <div class="container">
-        <h2>10 Steps to Book Your Dream Home at Mahindra Rivenza</h2>
-        <ol class="steps-list">
+    <!-- 10 Steps List -->
+    <section class="py-16 bg-charcoal-900 border-b border-white/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100 text-center mb-8">
+          10 Steps to Own Your Home at Mahindra Rivenza
+        </h2>
 
-          <li class="step-item">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h2 class="step-title">Visit the Mahindra Rivenza Experience Centre</h2>
-              <p>Schedule a visit to the Mahindra Rivenza Experience Centre on Baner-Hinjawadi Road, Mahalunge (Nande), Pune. Meet the PropSmart Realty advisory team, view the 1:200 scale model of the entire 13.46-acre master development, and explore floor plans for 2, 3, and 4 BHK apartments.</p>
-              <ul>
-                <li>View physical scale model and 3D renders</li>
-                <li>Explore 44,000 sq.ft. clubhouse plans and 50+ amenities</li>
-                <li>Get transparent pricing with no hidden costs</li>
-                <li>Open 7 days a week, 10 AM – 7 PM</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h2 class="step-title">Choose Your Unit Type & Preferred Floor</h2>
-              <p>Select from multiple configurations across two MahaRERA-registered phases:</p>
-              <ul>
-                <li><strong>2 BHK</strong> — Starting ~720 sq.ft. carpet area</li>
-                <li><strong>3 BHK</strong> — Starting ~1,150 sq.ft. carpet area</li>
-                <li><strong>4 BHK</strong> — Starting ~1,800 sq.ft. carpet area</li>
-              </ul>
-              <p>Choose your preferred tower, floor level (low, mid, high-rise), and orientation — garden-facing, amenity-facing, or panoramic city view.</p>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h2 class="step-title">Pay Expression of Interest (EOI) — ₹90,000</h2>
-              <p>Submit a fully refundable Expression of Interest (EOI) of <strong>₹90,000</strong> to secure your preferred unit. This amount is 100% adjustable against the final sale consideration.</p>
-              <ul>
-                <li>Payment via NEFT / RTGS / Demand Draft</li>
-                <li>Payable to: Mahindra Lifespace Developers Ltd.</li>
-                <li>Refundable if unit unavailable or booking cancelled before ATS</li>
-                <li>Receipt and unit blocking confirmation within 24 hours</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">4</div>
-            <div class="step-content">
-              <h2 class="step-title">Understand GST & All-Inclusive Cost Sheet</h2>
-              <p>GST at <strong>5%</strong> applies to under-construction residential properties (no input tax credit). Your cost sheet includes:</p>
-              <ul>
-                <li>Base Selling Price (BSP) per sq.ft.</li>
-                <li>Preferential Location Charges (PLC) for higher floors / corner units</li>
-                <li>Car parking charges</li>
-                <li>Infrastructure / development charges</li>
-                <li>GST @ 5% on BSP</li>
-                <li>Legal / documentation charges</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">5</div>
-            <div class="step-content">
-              <h2 class="step-title">Get Home Loan Pre-Approval</h2>
-              <p>Mahindra Rivenza is pre-approved by all major lenders. Our in-house loan assistance team helps you navigate the process:</p>
-              <ul>
-                <li>SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak, Bajaj Housing Finance</li>
-                <li>Up to 80–90% LTV (Loan to Value) on carpet area price</li>
-                <li>EMI as low as ₹32,000/month for a 2 BHK (subject to eligibility)</li>
-                <li>Doorstep documentation assistance at no extra cost</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">6</div>
-            <div class="step-content">
-              <h2 class="step-title">Receive MahaRERA Allotment Letter</h2>
-              <p>After EOI and initial booking payment, you receive an official <strong>Allotment Letter</strong> specifying:</p>
-              <ul>
-                <li>Exact unit number, tower, and floor</li>
-                <li>Carpet area as per RERA 2016 measurement norms</li>
-                <li>Agreed total consideration amount</li>
-                <li>RERA-mandated payment schedule linked to construction milestones</li>
-                <li>Amenity delivery timelines and possession date</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">7</div>
-            <div class="step-content">
-              <h2 class="step-title">Execute the Agreement to Sale (ATS)</h2>
-              <p>Within 30 days of allotment, sign the <strong>Agreement to Sale</strong> (registered at Sub-Registrar's office as mandated by RERA 2016).</p>
-              <ul>
-                <li>Stamp duty at ATS stage: 0.1% (capped at ₹20,000)</li>
-                <li>ATS legally protects your rights as a homebuyer</li>
-                <li>Builder cannot change unit, price, or specifications post-ATS</li>
-                <li>Registered copy of ATS becomes your legal title document</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">8</div>
-            <div class="step-content">
-              <h2 class="step-title">Pay Stamp Duty & Registration Charges</h2>
-              <p>On conveyance, the Sale Deed is registered. Budget for stamp duty and registration:</p>
-              <ul>
-                <li>Stamp Duty: 6% (Male buyer) / 5% (Female buyer) of market value</li>
-                <li>Registration Charges: 1% (capped at ₹30,000)</li>
-                <li>Local Body Tax (LBT): Included in stamp duty</li>
-                <li>Metro Cess: Additional 1% for PMRDA area</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">9</div>
-            <div class="step-content">
-              <h2 class="step-title">OC Issued & Possession Scheduled</h2>
-              <p>Before handover, Mahindra Lifespace Developers obtains the <strong>Occupancy Certificate (OC)</strong> from PMRDA, confirming:</p>
-              <ul>
-                <li>Building constructed per approved architectural plans</li>
-                <li>Fire NOC and structural safety compliance</li>
-                <li>Water and sewage connection approvals</li>
-                <li>Lift inspection certificates</li>
-              </ul>
-              <p>Possession notice is issued 30 days in advance via registered communication.</p>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <div class="step-number">10</div>
-            <div class="step-content">
-              <h2 class="step-title">Flat Handover & Move In 🎉</h2>
-              <p>On possession day, complete your final walkthrough checklist:</p>
-              <ul>
-                <li>Inspect all rooms, finishes, flooring, and wall tiles</li>
-                <li>Test all electrical points, switches, and MCBs</li>
-                <li>Check plumbing — taps, flush, drainage</li>
-                <li>Verify CP fittings (Jaguar / Kohler as specified)</li>
-                <li>Confirm kitchen platform and modular fittings</li>
-                <li>Receive keys, society formation documents, and maintenance schedule</li>
-              </ul>
-              <p><strong>Welcome home to Mahindra Rivenza!</strong></p>
-            </div>
-          </li>
-
+        <ol class="space-y-5">
+          {steps.map((step) => (
+            <li class="glass-card p-6 rounded-2xl border border-white/10 flex flex-col sm:flex-row gap-5 items-start">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 text-charcoal-950 font-serif font-bold text-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                {step.num}
+              </div>
+              <div class="space-y-2.5 flex-1">
+                <h3 class="font-serif text-lg font-bold text-stone-100">{step.title}</h3>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">{step.summary}</p>
+                <ul class="space-y-1 text-xs text-stone-400 list-disc pl-4">
+                  {step.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
         </ol>
+
+        <!-- Useful Tools & Guides Links -->
+        <div class="glass-card p-6 rounded-2xl border border-gold-400/30 flex flex-wrap items-center justify-between gap-4 mt-8">
+          <div class="space-y-1">
+            <h3 class="font-serif text-base font-bold text-gold-400">Plan Your Numbers Before Booking</h3>
+            <p class="text-xs text-stone-300">Calculate exact stamp duty, monthly EMI, and construction-linked payment slabs.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 text-xs">
+            <a href="/pricing/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-gold-500/20 border border-white/15 text-stone-200 transition-colors">Cost Sheet →</a>
+            <a href="/tools/pune-stamp-duty-calculator/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-gold-500/20 border border-white/15 text-stone-200 transition-colors">Stamp Duty Calc →</a>
+            <a href="/tools/home-loan-emi-calculator/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-gold-500/20 border border-white/15 text-stone-200 transition-colors">EMI Calc →</a>
+            <a href="/investment-guide/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-gold-500/20 border border-white/15 text-gold-300 transition-colors">2026 ROI Guide →</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="cta-section">
-      <div class="container">
-        <h2>Ready to Start Your Homebuying Journey?</h2>
-        <p>Book a free site visit with PropSmart Realty's expert advisors. We guide you through every step — from selection to possession — at no extra cost to you.</p>
-        <a href="/#contact" class="cta-button">Book a Free Site Visit →</a>
-      </div>
-    </section>
-
-    <section class="disclaimer-section">
-      <div class="container">
-        <p class="rera-disclaimer">
-          <strong>MahaRERA Registration:</strong> PropSmart Realty (A031262401295) is an authorized channel partner. Mahindra Rivenza Phase 1: PR1261012602102. Phase 2: PM1261012602103. All prices are indicative and subject to change. This is not an official Mahindra Lifespace Developers Ltd. website. All information is for reference purposes only. Stamp duty, GST, and other charges are subject to applicable government rates at the time of execution.
+    <!-- CTA -->
+    <section class="py-16 bg-charcoal-950 border-b border-white/10 text-center">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100">
+          Ready to Start Your Homebuying Journey?
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-300">
+          Book a guided site visit with PropSmart Realty's advisory desk — complimentary cab pickup, transparent cost sheets, and zero brokerage.
         </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            data-open-modal
+            data-interest="Book Site Visit & Cost Sheet"
+            class="btn-shimmer px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 text-charcoal-950 text-xs font-bold uppercase tracking-widest cursor-pointer"
+          >
+            Book a Free Site Visit →
+          </button>
+          <a
+            href="/events/"
+            class="px-7 py-3.5 rounded-full border border-white/20 hover:border-gold-400 text-stone-200 text-xs font-bold uppercase tracking-widest transition-all"
+          >
+            VIP Preview Weekend →
+          </a>
+        </div>
       </div>
     </section>
-  </main>
 
-  <style>
-    .how-to-buy-page {
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #1a1a2e;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    .hero-section {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
-      color: white;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-    .hero-section h1 {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 800;
-      margin-bottom: 1rem;
-      line-height: 1.25;
-    }
-    .hero-subtitle {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-    .hero-meta span {
-      background: rgba(255,255,255,0.15);
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-    }
-    .steps-section {
-      padding: 4rem 0;
-      background: #f8f9fb;
-    }
-    .steps-section > .container > h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 2.5rem;
-      color: #1a1a2e;
-    }
-    .steps-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-    .step-item {
-      display: flex;
-      gap: 1.5rem;
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-      align-items: flex-start;
-    }
-    .step-number {
-      background: #e63946;
-      color: white;
-      font-size: 1.2rem;
-      font-weight: 800;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .step-content {
-      flex: 1;
-    }
-    .step-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #1a1a2e;
-      margin: 0 0 0.5rem;
-    }
-    .step-content p {
-      color: #444;
-      line-height: 1.65;
-      margin: 0 0 0.5rem;
-    }
-    .step-content ul {
-      color: #555;
-      padding-left: 1.2rem;
-      margin: 0.5rem 0 0;
-      line-height: 1.8;
-    }
-    .cta-section {
-      background: #e63946;
-      color: white;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-    .cta-section h2 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-    .cta-section p {
-      font-size: 1.05rem;
-      opacity: 0.95;
-      max-width: 600px;
-      margin: 0 auto 1.5rem;
-    }
-    .cta-button {
-      display: inline-block;
-      background: white;
-      color: #e63946;
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 0.85rem 2.5rem;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cta-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .disclaimer-section {
-      background: #f0f4f8;
-      padding: 2rem 1.5rem;
-    }
-    .rera-disclaimer {
-      font-size: 0.8rem;
-      color: #666;
-      line-height: 1.6;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-  </style>
+    <MahindraKeywordMatrix renderSchema={false} />
+  </main>
 </Layout>

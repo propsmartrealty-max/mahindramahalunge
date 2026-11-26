@@ -447,6 +447,30 @@ export const CORE_PAGES: SitemapEntry[] = [
     images: [PRIMARY_IMAGES[0]],
   },
   {
+    url: `${BASE_URL}/events/`,
+    title: "Mahindra Rivenza VIP Preview Weekend & Exclusive Site Visit",
+    category: "core",
+    priority: 0.92,
+    changefreq: "weekly",
+    images: [PRIMARY_IMAGES[0]],
+  },
+  {
+    url: `${BASE_URL}/how-to-buy/`,
+    title: "How to Book a Flat at Mahindra Rivenza — 10-Step Buying Guide",
+    category: "core",
+    priority: 0.91,
+    changefreq: "monthly",
+    images: [PRIMARY_IMAGES[0]],
+  },
+  {
+    url: `${BASE_URL}/investment-guide/`,
+    title: "Mahindra Rivenza Investment Guide 2026 — ROI, Rental Yield & Appreciation",
+    category: "core",
+    priority: 0.93,
+    changefreq: "weekly",
+    images: [PRIMARY_IMAGES[0]],
+  },
+  {
     url: `${BASE_URL}/google-keywords-planner/`,
     title:
       "Google Keyword Planner Research & Search Intelligence Matrix | Mahindra Rivenza",

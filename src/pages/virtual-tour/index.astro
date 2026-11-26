@@ -1,407 +1,275 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
 
-const title = "Mahindra Rivenza Virtual Tour | 3D Walkthrough Baner Annex Mahalunge Pune";
-const description = "Experience Mahindra Rivenza from anywhere with our immersive 3D virtual tour. Explore 13.46-acre master development, 44,000 sq.ft clubhouse, sunken aqua bar pool, and luxury 2 3 4 BHK apartments in Baner Annex Mahalunge West Pune.";
-
-const videoObjectSchema = {
+const virtualTourSchema = {
   "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Mahindra Rivenza 3D Virtual Tour — 13.46-Acre Master Development Walkthrough",
-  "description": "Take an immersive 3D virtual tour of Mahindra Rivenza's 9+ acres landscaped greens, 44,000 sq.ft clubhouse, sunken aqua bar pool, and luxury 2 3 4 BHK residences in Baner Annex Mahalunge West Pune.",
-  "thumbnailUrl": "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp",
-  "uploadDate": "2026-10-06",
-  "duration": "PT4M30S",
-  "contentUrl": "https://mahindralifespaceshomes.in/virtual-tour/",
-  "embedUrl": "https://mahindralifespaceshomes.in/virtual-tour/",
-  "inLanguage": "en-IN",
-  "isFamilyFriendly": true,
-  "publisher": {
-    "@type": "Organization",
-    "name": "PropSmart Realty — Mahindra Rivenza Advisory Desk",
-    "url": "https://mahindralifespaceshomes.in/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://mahindralifespaceshomes.in/images/propsmartrealty-logo.webp"
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "@id": "https://mahindralifespaceshomes.in/virtual-tour/#video",
+      "name": "Mahindra Rivenza 4 BHK Show Residence 3D Virtual Tour & Walkthrough",
+      "description": "Comprehensive video walkthrough and 3D architectural exploration of the furnished 4 BHK sample home, ~44,000 sq.ft clubhouse, sunken aqua bar pool, and 13.46-acre master layout at Mahindra Rivenza, Baner Annex, Mahalunge, Pune.",
+      "thumbnailUrl": [
+        "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp"
+      ],
+      "uploadDate": "2026-10-06T10:00:00+05:30",
+      "contentUrl": "https://mahindralifespaceshomes.in/videos/hero-elevation-banner-desktop.mp4",
+      "embedUrl": "https://mahindralifespaceshomes.in/virtual-tour/",
+      "duration": "PT4M15S",
+      "inLanguage": "en-IN",
+      "isFamilyFriendly": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mahindra Lifespace Developers Limited",
+        "url": "https://mahindralifespaceshomes.in/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mahindralifespaceshomes.in/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "potentialAction": {
+        "@type": "WatchAction",
+        "target": "https://mahindralifespaceshomes.in/virtual-tour/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mahindralifespaceshomes.in/virtual-tour/#webpage",
+      "url": "https://mahindralifespaceshomes.in/virtual-tour/",
+      "name": "Mahindra Rivenza Virtual Tour & 3D Sample Flat",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mahindralifespaceshomes.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Virtual Tour", "item": "https://mahindralifespaceshomes.in/virtual-tour/" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mahindralifespaceshomes.in/virtual-tour/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I explore the Mahindra Rivenza sample flat virtually online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, an immersive 360-degree 3D architectural walkthrough of the fully furnished 4 BHK show residence and ~44,000 sq.ft clubhouse is available online."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can NRIs request a guided live video walkthrough of Mahindra Rivenza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, international NRI buyers from the US, UK, UAE, and Singapore can book a live 1-on-1 video call walkthrough with our senior architects and relationship managers."
+          }
+        }
+      ]
     }
-  },
-  "potentialAction": {
-    "@type": "WatchAction",
-    "target": "https://mahindralifespaceshomes.in/virtual-tour/"
-  }
+  ]
 };
+
+const tourSpecs = [
+  { label: "Developer", value: "Mahindra Lifespace Developers Ltd." },
+  { label: "Location", value: "Baner Annex, Mahalunge (Nande), West Pune" },
+  { label: "Master Land Parcel", value: "13.46 Acres (9+ Acres Landscaped Greens)" },
+  { label: "Clubhouse", value: "~44,000 Sq.Ft. with 50+ Amenities" },
+  { label: "Configurations", value: "2, 3 & 4 BHK Residences (From ₹90 Lakhs*)" },
+  { label: "MahaRERA Phase 1 & 2", value: "PR1261012602102 | PM1261012602103" },
+];
 ---
 
-<Layout title={title} description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(videoObjectSchema)} />
-
-  <main class="virtual-tour-page">
-
-    <section class="tour-hero">
-      <div class="container">
-        <div class="tour-badge">🎥 Immersive 3D Experience</div>
-        <h1>Mahindra Rivenza Virtual Tour</h1>
-        <p class="tour-subtitle">Explore the entire 13.46-acre master development from the comfort of your home. Walk through luxury apartments, landscaped gardens, the grand clubhouse, and every amenity — in stunning 3D.</p>
-        <div class="tour-meta">
-          <span>⏱ Duration: 4 min 30 sec</span>
-          <span>🏠 All Configurations Covered</span>
-          <span>🌐 Available 24/7</span>
-        </div>
+<Layout
+  title="Mahindra Rivenza Virtual Tour [Official 3D 4 BHK Walkthrough Video]"
+  description="Experience official 3D virtual tour & video walkthrough for Mahindra Rivenza Pune. Explore 4 BHK sample flat, ~44k sq.ft clubhouse, sunken aqua bar pool & aerial flythrough."
+  canonical="https://mahindralifespaceshomes.in/virtual-tour/"
+  customSchema={virtualTourSchema}
+>
+  <!-- Hero Section -->
+  <section class="pt-32 pb-16 bg-charcoal-950 border-b border-white/10 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Interactive 3D Walkthrough &amp; Video Tour</span>
       </div>
-    </section>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100 max-w-4xl leading-tight">
+        Mahindra Rivenza Virtual Tour: <br />
+        <span class="gold-gradient-text">4 BHK Show Residence &amp; Master Layout</span>
+      </h1>
+      <p class="text-stone-300 text-sm sm:text-base max-w-2xl font-light leading-relaxed">
+        Explore the on-site 4 BHK show home from the comfort of your screen. Take a digital 360-degree tour of the ~44,000 sq.ft. clubhouse, sunken pool bar, and 13.46-acre master township at Baner Annex, Mahalunge.
+      </p>
+    </div>
+  </section>
 
-    <section class="tour-embed-section">
-      <div class="container">
-        <div class="virtual-tour-embed" role="region" aria-label="Mahindra Rivenza 3D Virtual Tour">
-          <div class="embed-placeholder">
-            <div class="embed-overlay">
-              <div class="play-button" aria-label="Start Virtual Tour">▶</div>
-              <p class="embed-cta-text">Click to start the 3D Virtual Tour</p>
-              <p class="embed-cta-sub">4 min 30 sec · Best viewed in full screen</p>
+  <!-- Video Walkthrough Player Showcase -->
+  <section class="py-16 bg-charcoal-900 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="glass-card rounded-2xl sm:rounded-3xl border border-gold-500/30 overflow-hidden shadow-2xl relative group">
+        <div class="relative aspect-video w-full overflow-hidden bg-charcoal-950">
+          <video
+            id="virtual-tour-video"
+            poster="https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp"
+            preload="metadata"
+            playsinline
+            muted
+            loop
+            class="w-full h-full object-cover filter brightness-[0.78] contrast-[1.06] group-hover:scale-[1.02] transition-transform duration-1000"
+          >
+            <source src="/videos/hero-elevation-banner-desktop.mp4" type="video/mp4" />
+          </video>
+          <div id="tour-video-overlay" class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/40 flex flex-col items-center justify-center p-6 text-center space-y-4">
+            <button
+              type="button"
+              id="play-virtual-tour-btn"
+              aria-label="Play 3D Virtual Tour Walkthrough"
+              class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-gold-500 via-amber-300 to-gold-400 p-0.5 shadow-[0_0_50px_rgba(212,175,102,0.8)] hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center group/btn cursor-pointer"
+            >
+              <div class="w-full h-full rounded-full bg-charcoal-950/90 backdrop-blur-md flex items-center justify-center">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-gold-400 ml-1.5 group-hover/btn:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </button>
+            <div class="space-y-1">
+              <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-white drop-shadow block">
+                Watch 4K Architectural Flythrough &amp; Walkthrough
+              </span>
+              <span class="text-[11px] text-stone-300 font-light block">
+                Includes 4 BHK Show Home, Sunken Aqua Bar Pool &amp; 13.46-Acre Master Layout
+              </span>
+              <button
+                type="button"
+                data-open-modal
+                data-interest="Virtual Tour HD 360° Full Access"
+                class="mt-2 inline-block px-4 py-1.5 rounded-full bg-white/10 hover:bg-gold-500/20 border border-gold-400/40 text-gold-300 text-[11px] font-semibold uppercase tracking-wider transition-all cursor-pointer"
+              >
+                Request Full 360° Interactive Kit →
+              </button>
             </div>
-            <img
-              src="https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp"
-              alt="Mahindra Rivenza Architectural Elevation — 3D Virtual Tour Thumbnail"
-              class="embed-thumbnail"
-              width="1200"
-              height="675"
-              loading="lazy"
-            />
-          </div>
-          <p class="embed-note">🔗 Full interactive tour loads below. If not visible, <a href="/#contact">contact us</a> for a guided virtual walkthrough.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="tour-highlights">
-      <div class="container">
-        <h2>What You'll See in the Virtual Tour</h2>
-        <div class="highlights-grid">
-
-          <div class="highlight-card">
-            <div class="highlight-icon">🏘️</div>
-            <h3>Master Development Flyover</h3>
-            <p>Aerial 3D flythrough of the entire 13.46-acre site showing tower positions, green corridors, entry/exit points, and neighbourhood context relative to Hinjawadi and Baner.</p>
-          </div>
-
-          <div class="highlight-card">
-            <div class="highlight-icon">🌿</div>
-            <h3>9+ Acres Landscaped Greens</h3>
-            <p>Walk through the meticulously planned landscape — themed gardens, jogging trail, children's nature play zones, yoga pavilion, and open amphitheatre.</p>
-          </div>
-
-          <div class="highlight-card">
-            <div class="highlight-icon">🏊</div>
-            <h3>Sunken Aqua Bar Pool</h3>
-            <p>Experience the iconic sunken aqua bar pool — a resort-style water feature with swim-up bar, sun-loungers, and pool deck that redefines Pune residential luxury.</p>
-          </div>
-
-          <div class="highlight-card">
-            <div class="highlight-icon">🏛️</div>
-            <h3>44,000 Sq.Ft. Grand Clubhouse</h3>
-            <p>Tour the sprawling clubhouse — indoor sports courts, spa, salon, fine dining, co-working lounge, mini theatre, and 50+ amenity zones spread across multiple levels.</p>
-          </div>
-
-          <div class="highlight-card">
-            <div class="highlight-icon">🛋️</div>
-            <h3>Model Flat Walkthroughs</h3>
-            <p>Step inside fully furnished 2 BHK, 3 BHK, and 4 BHK model apartments. See actual carpet areas, ceiling heights, premium Italian marble flooring, and Kohler/Jaguar fittings.</p>
-          </div>
-
-          <div class="highlight-card">
-            <div class="highlight-icon">🌇</div>
-            <h3>Views from Every Floor</h3>
-            <p>See real rendered views from low-rise (Floor 2–8), mid-rise (Floor 9–18), and high-rise (Floor 19+) units facing the Sahyadri hills, Baner skyline, and greenery.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="tour-specs">
-      <div class="container">
-        <h2>Mahindra Rivenza — Key Development Highlights</h2>
-        <div class="specs-table">
-          <div class="spec-row">
-            <span class="spec-label">Developer</span>
-            <span class="spec-value">Mahindra Lifespace Developers Ltd.</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Location</span>
-            <span class="spec-value">Baner Annex Mahalunge (Nande), West Pune</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Total Area</span>
-            <span class="spec-value">13.46 Acres (Master Development)</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Green Cover</span>
-            <span class="spec-value">9+ Acres Landscaped Open Space</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Clubhouse</span>
-            <span class="spec-value">44,000 Sq.Ft. with 50+ Amenities</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Configurations</span>
-            <span class="spec-value">2 BHK, 3 BHK, 4 BHK Apartments</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">MahaRERA Phase 1</span>
-            <span class="spec-value">PR1261012602102</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">MahaRERA Phase 2</span>
-            <span class="spec-value">PM1261012602103</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Hinjawadi IT Hub</span>
-            <span class="spec-value">~5–8 Minutes Drive</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Baner / Balewadi</span>
-            <span class="spec-value">~8–12 Minutes Drive</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="cant-visit">
-      <div class="container">
-        <h2>Can't Visit in Person? We Come to You.</h2>
-        <p>PropSmart Realty offers <strong>guided virtual walkthroughs</strong> via video call — a dedicated advisor walks you through the 3D tour, answers your questions in real time, and provides a customized investment analysis.</p>
-        <div class="virtual-options">
-          <div class="option">
-            <span class="option-icon">📱</span>
-            <h3>WhatsApp Video Tour</h3>
-            <p>Live guided walkthrough over WhatsApp video — 20–30 minutes, any time that suits you.</p>
+      <!-- Key Specifications Snapshot -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {tourSpecs.map((spec) => (
+          <div class="glass-card p-4 rounded-xl border border-white/10">
+            <span class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold block">{spec.label}</span>
+            <span class="text-xs sm:text-sm text-stone-100 font-medium mt-1 block">{spec.value}</span>
           </div>
-          <div class="option">
-            <span class="option-icon">💻</span>
-            <h3>Zoom / Google Meet</h3>
-            <p>Screen-share presentation with 3D renders, floor plans, and Q&A with our senior advisor.</p>
+        ))}
+      </div>
+
+      <!-- NRI / Remote Assisted Virtual Tour Box -->
+      <div class="glass-card rounded-2xl border border-white/15 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <div class="inline-flex items-center space-x-2 text-xs text-gold-400 font-bold uppercase tracking-wider">
+            <span>🌐 NRI &amp; Remote Buyers</span>
           </div>
-          <div class="option">
-            <span class="option-icon">🏠</span>
-            <h3>Physical Site Visit</h3>
-            <p>Preferred the real thing? We arrange complimentary pickup & drop from Baner / Hinjawadi / Aundh.</p>
-          </div>
+          <h2 class="font-serif text-xl font-bold text-stone-100">
+            Book a 1-on-1 Guided Virtual Video Tour via Zoom / Google Meet / WhatsApp
+          </h2>
+          <p class="text-xs text-stone-300 font-light max-w-xl">
+            Join a live video walkthrough hosted by a senior advisory specialist. Inspect specific floor layouts, balcony views, and get answers to NRI tax, repatriation &amp; NRE/NRO home loan queries.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-open-modal
+          data-interest="Guided NRI Video Tour Consultation"
+          class="px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 text-charcoal-950 text-xs font-bold uppercase tracking-widest hover:shadow-xl transition-all cursor-pointer whitespace-nowrap"
+        >
+          Schedule Video Call
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Tour Stops Breakdown -->
+  <section class="py-16 bg-charcoal-950 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Guided Chapters</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100">
+          What the Virtual Tour Covers
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+          <span class="text-gold-400 font-serif font-bold text-lg">01</span>
+          <h3 class="font-serif text-base font-bold text-stone-100">Grand Living &amp; Dining</h3>
+          <p class="text-xs text-stone-300 font-light leading-relaxed">
+            Double-glazed panoramic glass facade, expansive living decks, and cross-ventilated dining zones.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+          <span class="text-emerald-400 font-serif font-bold text-lg">02</span>
+          <h3 class="font-serif text-base font-bold text-stone-100">Master Bedroom Retreat</h3>
+          <p class="text-xs text-stone-300 font-light leading-relaxed">
+            Walk-in wardrobe niche, en-suite spa bath with Grohe/Kohler fittings, and private sunset balcony.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+          <span class="text-gold-400 font-serif font-bold text-lg">03</span>
+          <h3 class="font-serif text-base font-bold text-stone-100">Sunken Pool Bar &amp; Cabanas</h3>
+          <p class="text-xs text-stone-300 font-light leading-relaxed">
+            Architectural 3D model of the ~44,000 sq.ft. clubhouse, temperature-regulated aqua lounge, and party lawn.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+          <span class="text-amber-400 font-serif font-bold text-lg">04</span>
+          <h3 class="font-serif text-base font-bold text-stone-100">13.46-Acre Aerial View</h3>
+          <p class="text-xs text-stone-300 font-light leading-relaxed">
+            Drone flyover showcasing 9+ acres of landscaped greens, 36m PMRDA DP road access, and Hinjewadi Phase 1 proximity.
+          </p>
         </div>
       </div>
-    </section>
 
-    <section class="tour-cta">
-      <div class="container">
-        <h2>See Mahindra Rivenza Up Close — Book a Guided Tour</h2>
-        <p>Whether virtual or in-person, our advisors are ready to walk you through every detail of your future home. Free, no-obligation consultation.</p>
-        <a href="/#contact" class="cta-button">Book a Guided Tour →</a>
+      <!-- Action Footer -->
+      <div class="pt-6 flex flex-wrap justify-center gap-4">
+        <a
+          href="/site-visit/"
+          class="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 text-charcoal-950 text-xs font-bold uppercase tracking-widest hover:shadow-xl transition-all"
+        >
+          Prefer an In-Person Visit? Book Here →
+        </a>
+        <a
+          href="/events/"
+          class="inline-block px-8 py-4 rounded-full border border-gold-400/40 hover:bg-gold-500/10 text-gold-300 text-xs font-bold uppercase tracking-widest transition-all"
+        >
+          VIP Preview Weekend →
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="disclaimer-section">
-      <div class="container">
-        <p class="rera-disclaimer">
-          <strong>MahaRERA Registration:</strong> PropSmart Realty (A031262401295) is an authorized channel partner. Mahindra Rivenza Phase 1: PR1261012602102. Phase 2: PM1261012602103. All prices are indicative and subject to change. 3D renders and virtual tour visuals are artist impressions and may differ from actual construction. Amenities, specifications, and layouts are subject to change as per applicable laws and approvals.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <style>
-    .virtual-tour-page {
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #1a1a2e;
-    }
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    .tour-hero {
-      background: linear-gradient(135deg, #0d1b2a 0%, #1b4332 60%, #0d1b2a 100%);
-      color: white;
-      padding: 5rem 1.5rem;
-      text-align: center;
-    }
-    .tour-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.2);
-      padding: 0.4rem 1.2rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-    .tour-hero h1 {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-    .tour-subtitle {
-      font-size: 1.1rem;
-      opacity: 0.85;
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.65;
-    }
-    .tour-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-    .tour-meta span {
-      background: rgba(255,255,255,0.15);
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-    }
-    .tour-embed-section {
-      padding: 3rem 0;
-      background: #111;
-    }
-    .virtual-tour-embed {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .embed-placeholder {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .embed-thumbnail {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.6;
-    }
-    .embed-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-    .play-button {
-      width: 80px;
-      height: 80px;
-      background: rgba(230, 57, 70, 0.9);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      color: white;
-      margin-bottom: 1rem;
-      transition: transform 0.2s;
-    }
-    .play-button:hover { transform: scale(1.1); }
-    .embed-cta-text { color: white; font-size: 1.2rem; font-weight: 700; margin: 0; }
-    .embed-cta-sub { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin: 0.25rem 0 0; }
-    .embed-note {
-      color: #ccc;
-      font-size: 0.85rem;
-      text-align: center;
-      margin-top: 1rem;
-    }
-    .embed-note a { color: #e63946; }
-    .tour-highlights { padding: 4rem 0; background: #f8f9fb; }
-    .tour-highlights h2 { text-align: center; font-size: 1.8rem; margin-bottom: 2rem; }
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .highlight-card {
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-    }
-    .highlight-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
-    .highlight-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .highlight-card p { color: #555; line-height: 1.65; margin: 0; font-size: 0.95rem; }
-    .tour-specs { padding: 4rem 0; }
-    .tour-specs h2 { text-align: center; font-size: 1.8rem; margin-bottom: 2rem; }
-    .specs-table {
-      max-width: 700px;
-      margin: 0 auto;
-      border: 1px solid #e0e0e0;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .spec-row {
-      display: flex;
-      border-bottom: 1px solid #e0e0e0;
-    }
-    .spec-row:last-child { border-bottom: none; }
-    .spec-label {
-      flex: 0 0 200px;
-      padding: 0.85rem 1.25rem;
-      background: #f8f9fb;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #333;
-    }
-    .spec-value {
-      flex: 1;
-      padding: 0.85rem 1.25rem;
-      color: #555;
-      font-size: 0.9rem;
-    }
-    .cant-visit { padding: 4rem 0; background: #1a1a2e; color: white; }
-    .cant-visit h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-    .cant-visit > .container > p { opacity: 0.85; line-height: 1.65; margin-bottom: 2rem; }
-    .virtual-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-    .option {
-      background: rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-    .option-icon { font-size: 2rem; }
-    .option h3 { font-size: 1rem; margin: 0.5rem 0 0.4rem; }
-    .option p { opacity: 0.8; font-size: 0.9rem; line-height: 1.6; margin: 0; }
-    .tour-cta {
-      background: #1b4332;
-      color: white;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-    .tour-cta h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-    .tour-cta p { opacity: 0.9; max-width: 600px; margin: 0 auto 1.5rem; }
-    .cta-button {
-      display: inline-block;
-      background: #e63946;
-      color: white;
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 0.9rem 2.5rem;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cta-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .disclaimer-section { background: #f0f4f8; padding: 2rem 1.5rem; }
-    .rera-disclaimer {
-      font-size: 0.8rem;
-      color: #666;
-      line-height: 1.6;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-  </style>
+  <!-- Topical Keyword Grid & Search Intent Matrix -->
+  <MahindraKeywordMatrix renderSchema={false} />
 </Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const playBtn = document.getElementById('play-virtual-tour-btn');
+    const overlay = document.getElementById('tour-video-overlay');
+    const video = document.getElementById('virtual-tour-video') as HTMLVideoElement | null;
+
+    if (playBtn && overlay && video) {
+      playBtn.addEventListener('click', () => {
+        overlay.classList.add('hidden');
+        video.setAttribute('controls', 'true');
+        video.play().catch(() => {
+          overlay.classList.remove('hidden');
+        });
+      });
+    }
+  });
+</script>
