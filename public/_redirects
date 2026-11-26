@@ -382,3 +382,11 @@ http://mahindralifespaceshomes.in/* https://mahindralifespaceshomes.in/:splat 30
 /west-pune/maan-real-estate /west-pune/mahindra-rivenza-residences-near-maan/ 301!
 /connectivity/properties-on-pmrda-36m-ring-road/ /connectivity/mahindra-rivenza-corridor-properties-on-pmrda-36m-ring-road/ 301!
 /connectivity/properties-on-pmrda-36m-ring-road /connectivity/mahindra-rivenza-corridor-properties-on-pmrda-36m-ring-road/ 301!
+
+# Slug migration & typo-correction redirects
+/mahindra-rivenza-banner-annexe/* /baner-annex/:splat 301
+/mahindra-mahalunge/* /mahalunge-pune/:splat 301
+/mahindra-and-mahindra-rivenza/* /mahindra-rivenza/:splat 301
+/mahinra-rivenza/* /mahindra-rivenza/:splat 301
+/mahindra-revenza/* /mahindra-rivenza/:splat 301
+/banner-annexe/* /baner-annex/:splat 301

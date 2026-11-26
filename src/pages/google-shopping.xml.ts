@@ -157,11 +157,15 @@ export const GET: APIRoute = async () => {
         <g:service>On-Site Physical Allotment &amp; Key Handover</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
-      <g:custom_label_0>Mahindra Rivenza</g:custom_label_0>
-      <g:custom_label_1>Baner Annex Mahalunge</g:custom_label_1>
-      <g:custom_label_2>${p.carpetArea}</g:custom_label_2>
-      <g:custom_label_3>${p.aggregateArea}</g:custom_label_3>
+      <g:custom_label_0>Mahindra and Mahindra Rivenza</g:custom_label_0>
+      <g:custom_label_1>Banner Annexe Mahalunge Pune</g:custom_label_1>
+      <g:custom_label_2>Luxury Residential Project Pune 2026</g:custom_label_2>
+      <g:custom_label_3>${p.carpetArea} | ${p.aggregateArea}</g:custom_label_3>
       <g:custom_label_4>MahaRERA PR1261012602102</g:custom_label_4>
+      <g:energy_efficiency_class>A+++</g:energy_efficiency_class>
+      <g:age_group>adult</g:age_group>
+      <g:gender>unisex</g:gender>
+      <g:sale_price_effective_date>2026-11-01T00:00:00+05:30/2026-12-31T23:59:59+05:30</g:sale_price_effective_date>
     </item>`,
       )
       .join("")}

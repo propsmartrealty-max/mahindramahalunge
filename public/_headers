@@ -346,3 +346,14 @@
   X-Content-Type-Options: nosniff
   X-IndexNow-Key: 9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a
   X-IndexNow-Location: https://mahindralifespaceshomes.in/9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a.txt
+
+# Sitemap cache (short TTL for freshness)
+/sitemap*.xml
+  Cache-Control: public, max-age=600, s-maxage=600, must-revalidate
+
+/google-shopping.xml
+  Cache-Control: public, max-age=600, s-maxage=600, must-revalidate
+
+/*.json
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: application/json; charset=utf-8

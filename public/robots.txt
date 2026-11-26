@@ -450,3 +450,16 @@ Sitemap: https://mahindralifespaceshomes.in/google-shopping.xml
 # https://mahindralifespaceshomes.in/llm-knowledge-graph.json
 
 
+
+# Crawl rate optimization
+Crawl-delay: 0
+
+# Clean UTM params
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&gclid&fbclid
+
+# Allow all machine-readable endpoints
+Allow: /keywords-ecosystem.json
+Allow: /llm-knowledge-graph.json
+Allow: /sitemap-news.xml
+Allow: /sitemap-images.xml
+Allow: /sitemap-video.xml

@@ -446,6 +446,14 @@ export async function onRequest(context) {
     if (request.cf.country) modifiedHeaders.set('X-Edge-Country', request.cf.country);
   }
 
+  // NEL + Report-To (Network Error Logging)
+  modifiedHeaders.set('NEL', '{"report_to":"default","max_age":31536000,"include_subdomains":true}');
+  modifiedHeaders.set('Report-To', '{"group":"default","max_age":31536000,"endpoints":[{"url":"https://mahindralifespaceshomes.in/cdn-cgi/rum"}],"include_subdomains":true}');
+  // Document Policy
+  modifiedHeaders.set('Document-Policy', 'force-load-at-top');
+  // CF Cache Status debug exposure
+  modifiedHeaders.set('X-CF-Cache-Status', response.headers.get('CF-Cache-Status') || 'MISS');
+
   return new Response(transformedResponse.body, {
     status: response.status,
     statusText: response.statusText,
