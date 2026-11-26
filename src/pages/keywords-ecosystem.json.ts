@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import {
   allMahindraKeywordPermutations,
+  mahindraAndMahindraRivenzaPillars,
   programmaticBrandVariants,
   programmaticLocations,
   programmaticConfigurations,
@@ -34,6 +35,7 @@ export const GET: APIRoute = async () => {
     googleKeywordPlannerMatrix: googleKeywordPlannerResearchMatrix,
     metrics: {
       totalDeduplicatedPermutations: allMahindraKeywordPermutations.length,
+      mahindraAndMahindraPillarsCount: mahindraAndMahindraRivenzaPillars.length,
       topMoneyKeywordsCount: rivenzaTop150MoneyKeywords.length,
       marketDominationKeywordsCount: ultraPremiumBanerAnnexPuneKeywords.length,
       phoneticTypoKeywordsCount: rivenzaTypoKeywords.length,
