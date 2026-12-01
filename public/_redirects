@@ -3,10 +3,10 @@
 # Enterprise 301 Canonicalization, Security Hardening & Zero-Drift Routing
 # ==============================================================================
 
-# 1. Canonical Apex & Strict HTTPS Enforcements (301 Permanent Redirects)
-https://www.mahindralifespaceshomes.in/* https://mahindralifespaceshomes.in/:splat 301!
-http://www.mahindralifespaceshomes.in/* https://mahindralifespaceshomes.in/:splat 301!
-http://mahindralifespaceshomes.in/* https://mahindralifespaceshomes.in/:splat 301!
+# 1. Canonical Apex & Strict HTTPS Enforcements (Root 301; deep paths handled single-hop by functions/_middleware.js)
+https://www.mahindralifespaceshomes.in/ https://mahindralifespaceshomes.in/ 301!
+http://www.mahindralifespaceshomes.in/ https://mahindralifespaceshomes.in/ 301!
+http://mahindralifespaceshomes.in/ https://mahindralifespaceshomes.in/ 301!
 
 # 2. Key Alias Normalization
 /index.html / 301!

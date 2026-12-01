@@ -51,10 +51,41 @@ export async function onRequest(context) {
 
   const activeGlobalKey = (context.env && (context.env.GLOBAL_KEY || context.env.INDEXNOW_KEY || context.env.CLOUDFLARE_API_KEY)) || INDEXNOW_KEY;
 
-  // 0. Apex Canonical Host Enforcement (301 redirect www -> non-www apex domain)
-  if (url.hostname.startsWith('www.')) {
-    url.hostname = url.hostname.replace(/^www\./, '');
-    return Response.redirect(url.toString(), 301);
+  // 0. Single-Hop Canonical Enforcement (https + apex non-www + alias + trailing slash in ONE 301)
+  const isPagesPreview = url.hostname.endsWith('.pages.dev');
+  const isStaticFile = /\.(css|js|mjs|svg|png|jpg|jpeg|webp|ico|xml|txt|json|woff|woff2|ttf|pdf|mp4|html)$/i.test(pathname);
+  const canonicalUrlObj = new URL(url.toString());
+  let needsRedirect = false;
+
+  if (canonicalUrlObj.protocol === 'http:') {
+    canonicalUrlObj.protocol = 'https:';
+    needsRedirect = true;
+  }
+
+  if (canonicalUrlObj.hostname === 'www.mahindralifespaceshomes.in') {
+    canonicalUrlObj.hostname = 'mahindralifespaceshomes.in';
+    needsRedirect = true;
+  }
+
+  // Collapse duplicate slashes & normalize index/home aliases
+  let normalizedPath = pathname.replace(/\/{2,}/g, '/');
+  if (normalizedPath === '/index.html' || normalizedPath === '/index' || normalizedPath === '/home' || normalizedPath === '/home/') {
+    normalizedPath = '/';
+  }
+  if (LEGACY_REDIRECTS[normalizedPath]) {
+    normalizedPath = LEGACY_REDIRECTS[normalizedPath];
+  }
+  if (!isStaticFile && !normalizedPath.endsWith('/')) {
+    normalizedPath = `${normalizedPath}/`;
+  }
+
+  if (normalizedPath !== pathname) {
+    canonicalUrlObj.pathname = normalizedPath;
+    needsRedirect = true;
+  }
+
+  if (needsRedirect) {
+    return Response.redirect(canonicalUrlObj.toString(), 301);
   }
 
   // 0b. Global Key & IndexNow Verification Endpoint (Bing, Microsoft, Yahoo, Yandex, Naver, Seznam)
@@ -255,19 +286,7 @@ export async function onRequest(context) {
     }
   }
 
-  // 2. Legacy / Soft-404 Edge Normalization
-  if (LEGACY_REDIRECTS[pathname]) {
-    url.pathname = LEGACY_REDIRECTS[pathname];
-    return Response.redirect(url.toString(), 301);
-  }
-
-  // 3. Edge Trailing Slash & Canonical Enforcement
-  const isStaticFile = /\.(css|js|mjs|svg|png|jpg|jpeg|webp|ico|xml|txt|json|woff|woff2|ttf|pdf|mp4)$/i.test(pathname);
-
-  if (!isStaticFile && !pathname.endsWith('/')) {
-    url.pathname = `${pathname}/`;
-    return Response.redirect(url.toString(), 301);
-  }
+  // 2. Legacy / Trailing-Slash already resolved in Single-Hop Canonical Engine above (step 0)
 
   // 4. Fetch upstream static response from Cloudflare Pages storage
   const response = await next();
@@ -362,11 +381,16 @@ export async function onRequest(context) {
   // 8. Build High-Performance Enterprise Edge Response Headers
   const modifiedHeaders = new Headers(transformedResponse.headers);
 
-  // Core SEO & Googlebot Headers
-  modifiedHeaders.set(
-    'X-Robots-Tag',
-    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-  );
+  // Never emit indexable canonical Link or index X-Robots-Tag on 4xx/5xx or .pages.dev mirrors
+  const isErrorResponse = response.status >= 400 || pathname === '/404.html' || pathname === '/404/';
+  if (isErrorResponse || isPagesPreview) {
+    modifiedHeaders.set('X-Robots-Tag', 'noindex, nofollow');
+  } else {
+    modifiedHeaders.set(
+      'X-Robots-Tag',
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+  }
   modifiedHeaders.set('X-Edge-SEO-Engine', 'Cloudflare-Enterprise-Rivenza-v5.0');
   modifiedHeaders.set('X-Edge-Bot-Classification', botCategory);
   modifiedHeaders.set('X-Edge-Timestamp', currentIsoTimestamp);
@@ -375,15 +399,23 @@ export async function onRequest(context) {
   modifiedHeaders.set('X-IndexNow-Status', 'Ready');
   modifiedHeaders.set('X-IndexNow-Key', activeGlobalKey);
 
-  // Enterprise WebSub Hub Discovery, Canonical & Preconnect Link Headers
-  const canonicalUrl = `https://mahindralifespaceshomes.in${pathname}`;
-  modifiedHeaders.set(
-    'Link',
-    `<${canonicalUrl}>; rel="canonical", ` +
-    `<https://pubsubhubbub.appspot.com/>; rel="hub", ` +
-    `<https://mahindralifespaceshomes.in/rss.xml>; rel="self", ` +
-    `<https://fonts.gstatic.com>; rel=preconnect; crossorigin`
-  );
+  // Enterprise WebSub Hub Discovery, Canonical & Preconnect Link Headers (omitted on error responses)
+  if (!isErrorResponse) {
+    const cleanCanonicalPath = pathname === '/' ? '/' : (isStaticFile || pathname.endsWith('/') ? pathname : `${pathname}/`);
+    const canonicalUrl = `https://mahindralifespaceshomes.in${cleanCanonicalPath}`;
+    modifiedHeaders.set(
+      'Link',
+      `<${canonicalUrl}>; rel="canonical", ` +
+      `<https://pubsubhubbub.appspot.com/>; rel="hub", ` +
+      `<https://mahindralifespaceshomes.in/rss.xml>; rel="self", ` +
+      `<https://fonts.gstatic.com>; rel=preconnect; crossorigin`
+    );
+  } else {
+    modifiedHeaders.set(
+      'Link',
+      `<https://fonts.gstatic.com>; rel=preconnect; crossorigin`
+    );
+  }
 
   // Enterprise Security & WAF Headers
   modifiedHeaders.set('X-Frame-Options', 'SAMEORIGIN');

@@ -31,12 +31,30 @@ const metaImage = image || defaultImage;
 const defaultKeywords = "Mahindra Rivenza, Mahindra Rivenze, Mahindra Riveza, Mahindra Rivenza Pune, Mahindra Rivenze Pune, Mahindra Riveza Pune, Mahindra Rivenza Mahalunge, Mahindra Rivenze Mahalunge, Mahindra Riveza Mahalunge, Mahindra Rivenza Baner Annex, Mahindra Rivenze Baner Annex, Mahindra Riveza Baner Annex, Mahindra Lifespaces Pune, Mahindra Pune Projects, Mahindra Citadel Pimpri, Mahindra IvyLush Kharadi, Mahindra Happinest Tathawade, Mahindra Antheia Pimpri, Mahindra Centralis, Mahindra Nestalgia, Mahindra L'Artista Sopan Baug, Mahindra Woods Pimpri, 2 BHK Mahindra Rivenza, 3 BHK Mahindra Rivenza, 4 BHK Mahindra Rivenza, flats in Mahalunge Pune, flats in Baner Annex, Mahindra flats in Pune";
 const metaKeywords = keywords || defaultKeywords;
 
-// Ensure strictly normalized canonical URLs with trailing slashes matching Google Search Console sitemap standards
+// Ensure strictly normalized canonical URLs (https apex, no www, trailing slash) matching Google Search Console sitemap standards
 const siteOrigin = "https://mahindralifespaceshomes.in";
-const path = Astro.url.pathname.replace(/\/+$/, "");
-const canonicalUrl = canonical 
-  ? (canonical.endsWith("/") ? canonical : `${canonical}/`)
-  : (path === "" ? `${siteOrigin}/` : `${siteOrigin}${path}/`);
+const rawPath = Astro.url.pathname.replace(/\/+$/, "");
+const path = rawPath === "/index.html" ? "" : rawPath;
+const isNoindex = noindex || path === "/404" || path === "/404.html";
+
+function normalizeCanonical(input?: string): string {
+  if (!input) {
+    return path === "" ? `${siteOrigin}/` : `${siteOrigin}${path}/`;
+  }
+  let clean = input.trim().split("#")[0].split("?")[0];
+  if (clean.startsWith("/")) {
+    clean = `${siteOrigin}${clean}`;
+  }
+  clean = clean
+    .replace(/^http:\/\//i, "https://")
+    .replace(/^https:\/\/www\.mahindralifespaceshomes\.in/i, siteOrigin);
+  if (!/\.(html|xml|json|txt|pdf)$/i.test(clean)) {
+    clean = clean.endsWith("/") ? clean : `${clean}/`;
+  }
+  return clean;
+}
+
+const canonicalUrl = normalizeCanonical(canonical);
 
 // Construct Schema.org BreadcrumbList dynamically for every page
 const segments = path.split('/').filter(Boolean);
@@ -769,24 +787,28 @@ const baseSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={metaKeywords} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!isNoindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Google Global & Multi-Region NRI Targeting Hreflang Tags -->
-    <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-US" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-GB" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-AE" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-SG" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-CA" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-AU" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-QA" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-SA" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={canonicalUrl} />
-    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+        <!-- Google Global & Multi-Region NRI Targeting Hreflang Tags -->
+        <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-US" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-GB" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-AE" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-SG" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-CA" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-AU" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-QA" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en-SA" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en" href={canonicalUrl} />
+        <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
-    <!-- Google WebSub (PubSubHubbub) Real-Time Instant Indexing Protocol -->
-    <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
-    <link rel="self" href={canonicalUrl} />
+        <!-- Google WebSub (PubSubHubbub) Real-Time Instant Indexing Protocol -->
+        <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
+        <link rel="self" href={canonicalUrl} />
+      </>
+    )}
 
     <!-- Global Search Engine Crawlers & Indexing Directives -->
     <meta name="rating" content="general" />
@@ -794,16 +816,16 @@ const baseSchema = {
     <meta name="coverage" content="Worldwide" />
     <meta name="target" content="all" />
     <meta name="revisit-after" content="1 days" />
-    {noindex || path === '/404' ? (
+    {isNoindex ? (
       <>
-        <meta name="robots" content="noindex, follow" />
-        <meta name="googlebot" content="noindex, follow" />
-        <meta name="bingbot" content="noindex, follow" />
-        <meta name="slurp" content="noindex, follow" />
-        <meta name="duckduckbot" content="noindex, follow" />
-        <meta name="yandex" content="noindex, follow" />
-        <meta name="baiduspider" content="noindex, follow" />
-        <meta name="applebot" content="noindex, follow" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow" />
+        <meta name="bingbot" content="noindex, nofollow" />
+        <meta name="slurp" content="noindex, nofollow" />
+        <meta name="duckduckbot" content="noindex, nofollow" />
+        <meta name="yandex" content="noindex, nofollow" />
+        <meta name="baiduspider" content="noindex, nofollow" />
+        <meta name="applebot" content="noindex, nofollow" />
       </>
     ) : (
       <>
