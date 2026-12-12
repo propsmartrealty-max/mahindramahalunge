@@ -48,6 +48,8 @@ export async function onRequest(context) {
   const activeGlobalKey = (context.env && (context.env.GLOBAL_KEY || context.env.INDEXNOW_KEY || context.env.CLOUDFLARE_API_KEY)) || INDEXNOW_KEY;
 
   // 0. Single-Hop Canonical Enforcement (https + apex non-www + alias + trailing slash in ONE 301)
+  // Never trailing-slash-redirect /api/* endpoints (preserves POST /api/indexnow-ping & /api/lead-submit)
+  const isApiRoute = pathname.startsWith('/api/');
   const isPagesPreview = url.hostname.endsWith('.pages.dev');
   const isStaticFile = /\.(css|js|mjs|svg|png|jpg|jpeg|webp|ico|xml|txt|json|woff|woff2|ttf|pdf|mp4|html)$/i.test(pathname);
   const canonicalUrlObj = new URL(url.toString());
@@ -71,7 +73,7 @@ export async function onRequest(context) {
   if (LEGACY_REDIRECTS[normalizedPath]) {
     normalizedPath = LEGACY_REDIRECTS[normalizedPath];
   }
-  if (!isStaticFile && !normalizedPath.endsWith('/')) {
+  if (!isApiRoute && !isStaticFile && !normalizedPath.endsWith('/')) {
     normalizedPath = `${normalizedPath}/`;
   }
 
@@ -378,10 +380,19 @@ export async function onRequest(context) {
   // 8. Build High-Performance Enterprise Edge Response Headers
   const modifiedHeaders = new Headers(transformedResponse.headers);
 
-  // Never emit indexable canonical Link or index X-Robots-Tag on 4xx/5xx or .pages.dev mirrors
+  // Never emit indexable canonical Link or index X-Robots-Tag on 4xx/5xx, .pages.dev mirrors, or noindex-follow doorway routes
   const isErrorResponse = response.status >= 400 || pathname === '/404.html' || pathname === '/404/';
+  const isNoindexFollowRoute =
+    pathname.startsWith('/near/') ||
+    pathname.startsWith('/commute/') ||
+    pathname.startsWith('/connectivity/') ||
+    pathname.startsWith('/west-pune/') ||
+    pathname.startsWith('/google-keywords-planner');
+
   if (isErrorResponse || isPagesPreview) {
     modifiedHeaders.set('X-Robots-Tag', 'noindex, nofollow');
+  } else if (isNoindexFollowRoute) {
+    modifiedHeaders.set('X-Robots-Tag', 'noindex, follow');
   } else {
     modifiedHeaders.set(
       'X-Robots-Tag',
@@ -396,8 +407,8 @@ export async function onRequest(context) {
   modifiedHeaders.set('X-IndexNow-Status', 'Ready');
   modifiedHeaders.set('X-IndexNow-Key', activeGlobalKey);
 
-  // Enterprise WebSub Hub Discovery, Canonical & Preconnect Link Headers (omitted on error responses)
-  if (!isErrorResponse) {
+  // Enterprise WebSub Hub Discovery, Canonical & Preconnect Link Headers (omitted on error, noindex, and .pages.dev mirrors)
+  if (!isErrorResponse && !isPagesPreview && !isNoindexFollowRoute) {
     const cleanCanonicalPath = pathname === '/' ? '/' : (isStaticFile || pathname.endsWith('/') ? pathname : `${pathname}/`);
     const canonicalUrl = `https://mahindralifespaceshomes.in${cleanCanonicalPath}`;
     modifiedHeaders.set(

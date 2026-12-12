@@ -83,10 +83,20 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function computeFileHash(filePath) {
   try {
     if (fs.existsSync(filePath)) {
-      const content = fs.readFileSync(filePath);
+      const html = fs.readFileSync(filePath, "utf8");
+      // Hash only meaningful body/main content so build-time asset hashes or timestamps don't trigger false P0 deltas
+      const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+      const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+      const rawFragment = mainMatch ? mainMatch[1] : bodyMatch ? bodyMatch[1] : html;
+      const normalized = rawFragment
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
       return crypto
         .createHash("sha256")
-        .update(content)
+        .update(normalized)
         .digest("hex")
         .slice(0, 16);
     }
@@ -443,7 +453,10 @@ if (IS_STATUS_ONLY) {
 }
 
 // Helper: Obtain OAuth2 Bearer Access Token via RSA-SHA256 JWT
-async function obtainGoogleAccessToken(sa) {
+async function obtainGoogleAccessToken(
+  sa,
+  scope = "https://www.googleapis.com/auth/indexing https://www.googleapis.com/auth/webmasters",
+) {
   try {
     const now = Math.floor(Date.now() / 1000);
     const header = Buffer.from(
@@ -452,7 +465,7 @@ async function obtainGoogleAccessToken(sa) {
     const claimSet = Buffer.from(
       JSON.stringify({
         iss: sa.client_email,
-        scope: "https://www.googleapis.com/auth/indexing",
+        scope,
         aud: "https://oauth2.googleapis.com/token",
         exp: now + 3600,
         iat: now,
@@ -528,6 +541,12 @@ console.log(
 
 let totalGoogleSuccess = 0;
 let totalGoogleDeferred = 0;
+let googleAuthFailed = false;
+let gscSitemapsSubmitted = 0;
+let gscInspectedCount = 0;
+let gscVerifiedIndexed = 0;
+let gscNotIndexed = 0;
+let cloudflarePurgedCount = 0;
 
 if (activeProjects.length === 0) {
   console.log(
@@ -571,11 +590,16 @@ if (activeProjects.length === 0) {
   let currentSaIdx = 0;
   let activeProject = activeProjects[currentProjectIdx];
   let activeSa = activeProject.accounts[currentSaIdx];
-  let activeToken = await obtainGoogleAccessToken(activeSa);
+  let activeToken = IS_DRY_RUN ? "dry-run-token" : await obtainGoogleAccessToken(activeSa);
 
-  if (activeToken) {
+  if (activeToken && !IS_DRY_RUN) {
     console.log(
       `[Enterprise Indexer] Authenticated with GCP Project [${activeProject.projectId}] SA: ${activeSa.client_email}`,
+    );
+  } else if (!activeToken && !IS_DRY_RUN) {
+    googleAuthFailed = true;
+    console.error(
+      `[Enterprise Indexer] ✕ OAuth token acquisition failed for GCP Project [${activeProject.projectId}] SA: ${activeSa.client_email}`,
     );
   }
 
@@ -784,6 +808,144 @@ if (activeProjects.length === 0) {
 }
 
 // -----------------------------------------------------------------------------
+// 4b. Google Search Console Sitemaps API & URL Inspection Verification Loop
+// -----------------------------------------------------------------------------
+console.log(
+  "\n--- 1b. Google Search Console Sitemaps API & URL Inspection Loop ---",
+);
+
+const GSC_SITE_URL = `sc-domain:${HOST}`;
+const GSC_FALLBACK_SITE_URL = `${BASE_URL}/`;
+const gscSa = allLoadedAccounts[0] || null;
+const xmlSitemapsForGsc = allDiscoveredSitemaps.filter((s) => s.endsWith(".xml"));
+
+if (!gscSa) {
+  console.log("[Enterprise Indexer] Skipping GSC APIs: No service account loaded.");
+} else if (IS_DRY_RUN) {
+  gscSitemapsSubmitted = xmlSitemapsForGsc.length;
+  console.log(
+    `[Enterprise Indexer] [DRY-RUN] Would submit ${xmlSitemapsForGsc.length} XML sitemaps to GSC Sitemaps API and inspect priority URLs.`,
+  );
+} else {
+  const gscToken = await obtainGoogleAccessToken(
+    gscSa,
+    "https://www.googleapis.com/auth/webmasters https://www.googleapis.com/auth/webmasters.readonly",
+  );
+  if (!gscToken) {
+    googleAuthFailed = true;
+    console.error("[Enterprise Indexer] ✕ Failed to obtain GSC OAuth token.");
+  } else {
+    // A. Submit all XML sitemaps via GSC Sitemaps API
+    for (const sitemapUrl of xmlSitemapsForGsc) {
+      try {
+        const putUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE_URL)}/sitemaps/${encodeURIComponent(sitemapUrl)}`;
+        let smRes = await fetch(putUrl, {
+          method: "PUT",
+          headers: { Authorization: `Bearer ${gscToken}` },
+        });
+        if (smRes.status === 403 || smRes.status === 404) {
+          const fallbackPut = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_FALLBACK_SITE_URL)}/sitemaps/${encodeURIComponent(sitemapUrl)}`;
+          smRes = await fetch(fallbackPut, {
+            method: "PUT",
+            headers: { Authorization: `Bearer ${gscToken}` },
+          });
+        }
+        if (smRes.ok) {
+          gscSitemapsSubmitted++;
+        } else {
+          console.warn(
+            `[Enterprise Indexer] ! GSC Sitemap PUT HTTP ${smRes.status} for ${path.basename(sitemapUrl)}`,
+          );
+        }
+      } catch (smErr) {
+        console.warn(
+          `[Enterprise Indexer] ! GSC Sitemap error (${path.basename(sitemapUrl)}): ${smErr.message}`,
+        );
+      }
+    }
+    console.log(
+      `[Enterprise Indexer] ✓ GSC Sitemaps API: Submitted ${gscSitemapsSubmitted}/${xmlSitemapsForGsc.length} sitemaps.`,
+    );
+
+    // B. Closed-loop URL Inspection API check on oldest-inspected / core URLs
+    const inspectLimit = parseInt(process.env.GSC_INSPECT_LIMIT || "20", 10);
+    const urlsToInspect = [...allDiscoveredUrls]
+      .sort((a, b) => {
+        const coreA = corePriorityUrls.includes(a) ? 0 : 1;
+        const coreB = corePriorityUrls.includes(b) ? 0 : 1;
+        if (coreA !== coreB) return coreA - coreB;
+        const tA = journal.urls[a]?.gscLastInspected
+          ? new Date(journal.urls[a].gscLastInspected).getTime()
+          : 0;
+        const tB = journal.urls[b]?.gscLastInspected
+          ? new Date(journal.urls[b].gscLastInspected).getTime()
+          : 0;
+        return tA - tB;
+      })
+      .slice(0, inspectLimit);
+
+    for (const targetUrl of urlsToInspect) {
+      try {
+        let inspRes = await fetch(
+          "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${gscToken}`,
+            },
+            body: JSON.stringify({
+              inspectionUrl: targetUrl,
+              siteUrl: GSC_SITE_URL,
+            }),
+          },
+        );
+        if (inspRes.status === 403 || inspRes.status === 404) {
+          inspRes = await fetch(
+            "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${gscToken}`,
+              },
+              body: JSON.stringify({
+                inspectionUrl: targetUrl,
+                siteUrl: GSC_FALLBACK_SITE_URL,
+              }),
+            },
+          );
+        }
+        if (inspRes.ok) {
+          const inspData = await inspRes.json();
+          const idxResult = inspData.inspectionResult?.indexStatusResult;
+          const verdict = idxResult?.verdict || "UNKNOWN";
+          const coverage = idxResult?.coverageState || "UNKNOWN";
+          journal.urls[targetUrl].gscVerdict = verdict;
+          journal.urls[targetUrl].gscCoverageState = coverage;
+          journal.urls[targetUrl].gscLastInspected = new Date().toISOString();
+          gscInspectedCount++;
+          if (verdict === "PASS") {
+            gscVerifiedIndexed++;
+          } else {
+            gscNotIndexed++;
+            journal.urls[targetUrl].needsGoogleSubmit = true;
+            journal.urls[targetUrl].priorityTier = "P0";
+            console.log(
+              `[Enterprise Indexer] ! Not Indexed (${coverage}): ${targetUrl} -> promoted to P0 re-submit`,
+            );
+          }
+        }
+        await sleep(150);
+      } catch (_) {}
+    }
+    console.log(
+      `[Enterprise Indexer] ✓ GSC URL Inspection: ${gscInspectedCount} checked (${gscVerifiedIndexed} Indexed/PASS, ${gscNotIndexed} Not Indexed).`,
+    );
+  }
+}
+
+// -----------------------------------------------------------------------------
 // 5. Google WebSub Hub (PubSubHubbub) Real-Time Broadcast
 // -----------------------------------------------------------------------------
 console.log("\n--- 2. Notifying Google WebSub Hub (PubSubHubbub) ---");
@@ -894,6 +1056,37 @@ for (const ep of indexNowEndpoints) {
 console.log("\n--- 4. Cloudflare Edge Hook & Cache Optimization ---");
 
 if (!IS_DRY_RUN) {
+  // Purge changed/new URLs from Cloudflare Edge Cache if Zone ID & API Token are provided
+  const cfZoneId = process.env.CLOUDFLARE_ZONE_ID;
+  const cfApiToken = process.env.CLOUDFLARE_API_TOKEN;
+  if (cfZoneId && cfApiToken) {
+    const urlsToPurge = allDiscoveredUrls.filter(
+      (u) => journal.urls[u]?.needsGoogleSubmit || corePriorityUrls.includes(u),
+    );
+    for (let i = 0; i < urlsToPurge.length; i += 30) {
+      const chunk = urlsToPurge.slice(i, i + 30);
+      try {
+        const cfRes = await fetch(
+          `https://api.cloudflare.com/client/v4/zones/${cfZoneId}/purge_cache`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${cfApiToken}`,
+            },
+            body: JSON.stringify({ files: chunk }),
+          },
+        );
+        if (cfRes.ok) {
+          cloudflarePurgedCount += chunk.length;
+        }
+      } catch (_) {}
+    }
+    console.log(
+      `[Enterprise Indexer] ✓ Cloudflare Cache Purge API: Purged ${cloudflarePurgedCount} URLs.`,
+    );
+  }
+
   try {
     const edgeHookUrl = `${BASE_URL}/api/indexnow-ping?key=${GLOBAL_KEY}`;
     const edgeHookRes = await fetch(edgeHookUrl, {
@@ -935,7 +1128,13 @@ const report = {
     newDeltaP1: newCount,
     googleIndexedSuccess: totalGoogleSuccess,
     googleDeferred: totalGoogleDeferred,
+    googleAuthFailed,
+    gscSitemapsSubmitted,
+    gscInspectedCount,
+    gscVerifiedIndexed,
+    gscNotIndexed,
     webSubBroadcastSuccess: webSubSuccess,
+    cloudflarePurgedCount,
   },
   gcpFederation: {
     totalProjectsConfigured: projectMap.size,
@@ -1027,6 +1226,13 @@ if (fs.existsSync(distDir)) {
 }
 
 console.log("\n" + "=".repeat(80));
+if (!IS_DRY_RUN && googleAuthFailed && process.env.CI) {
+  console.error(
+    "[Enterprise Indexer v9.0 Quantum] ✕ CI Failure: Google OAuth authentication failed.",
+  );
+  console.log("=".repeat(80));
+  process.exit(1);
+}
 console.log(
   `[Enterprise Indexer v9.0 Quantum] Master Broadcast Cycle Executed Successfully.`,
 );
