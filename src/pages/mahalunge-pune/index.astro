@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
+import BanerMahalungeSerpBenchmark from '../../components/BanerMahalungeSerpBenchmark.astro';
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -10,14 +11,13 @@ const breadcrumbSchema = {
       "@id": "https://mahindralifespaceshomes.in/mahalunge-pune/#product",
       "name": "Mahalunge Pune Residential Property Hub",
       "alternateName": [
+        "Mahindra Lifespaces Rivenza Mahalunge Project",
+        "Mahindra Lifespaces Rivenza Mahalunge",
         "Mahindra Mahalunge",
         "Mahindra Mahalunge Pune",
-        "Mahindra and Mahindra Rivenza Mahalunge",
-        "Mahindra & Mahindra Rivenza Mahalunge",
         "Mahindra Rivenza Mahalunge",
-        "Mahinra Mahalunge",
-        "Mahinra Rivenza Mahalunge",
-        "Flats in Mahalunge Pune Mahindra"
+        "Mahindra Rivenza Baner Annex",
+        "Flats in Mahalunge Pune"
       ],
       "description": "Comprehensive market guide to Mahalunge Pune real estate and Mahindra Rivenza landmark 13.46-acre development starting from ₹90 Lakhs* onwards.",
       "brand": {
@@ -43,6 +43,44 @@ const breadcrumbSchema = {
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://mahindralifespaceshomes.in/mahalunge-pune/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the average property rate per sq.ft. in Mahalunge Pune in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In 2026, residential flats in Mahalunge (Baner Annex) average ₹9,400 to ₹11,600 per sq.ft. in branded gated townships, with Mahindra Rivenza offering 2 BHK residences starting from ₹90 Lakhs*, 3 BHK from ₹1.31 Cr*, and 4 BHK from ₹2.19 Cr*."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Mahalunge a good place to buy a flat near Baner and Hinjewadi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Mahalunge bridges Hinjewadi IT Park Phase 1 (7 mins via the Mula River Bridge) and Balewadi High Street / Baner (8 mins), delivering 3.8% to 5.1% rental yields and 12% to 15% projected annual appreciation under PMRDA Town Planning Scheme 1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is PMRDA Town Planning Scheme 1 in Mahalunge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PMRDA Town Planning Scheme 1 (TPS 1) across Mahalunge–Maan–Nande is a master-planned urban corridor featuring 36-meter arterial roads, underground utility conduits, dedicated green belts, and seamless Pune Metro Line 3 connectivity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which is the flagship residential project in Mahalunge Pune?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mahindra Rivenza by Mahindra Lifespaces is the flagship 13.46-acre master development in Mahalunge / Baner Annex, featuring 9+ acres of landscaped greens, a ~44,000 sq.ft. clubhouse, and MahaRERA registrations PR1261012602102 (Phase 1) and PM1261012602103 (Phase 2)."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mahindralifespaceshomes.in/" },
@@ -54,8 +92,9 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-  title="Mahindra Mahalunge Pune: Flats in Mahalunge | Mahindra Rivenza"
-  description="Comprehensive buyer guide to Mahindra Mahalunge & Mahalunge Pune real estate. Discover 2, 3 & 4 BHK residences at Mahindra Rivenza, prices starting ₹90L*, PMRDA TP Scheme 1 & Mula River bridge."
+  title="Mahindra Mahalunge Pune | Mahindra Rivenza Project [₹90L*]"
+  description="Mahindra Lifespaces Rivenza Mahalunge project & Mahalunge Pune buyer guide. 2, 3 & 4 BHK residences from ₹90L*, PMRDA TP Scheme 1 & Mula River bridge."
+  keywords="mahindra lifespaces rivenza mahalunge project, mahindra mahalunge, mahindra rivenza mahalunge, flats in mahalunge pune, mahindra lifespaces mahalunge"
   canonical="https://mahindralifespaceshomes.in/mahalunge-pune/"
   customSchema={breadcrumbSchema}
 >
@@ -75,15 +114,14 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <!-- Key Target Keywords Strip for SEO -->
-  <div class="bg-charcoal-900 border-b border-white/5 py-4 text-[11px] text-stone-400 overflow-x-auto whitespace-nowrap">
-    <div class="max-w-7xl mx-auto px-4 flex space-x-6">
-      <span>• Mahalunge Real Estate</span>
-      <span>• Flats in Mahalunge Pune</span>
-      <span>• Luxury Apartments Near Hinjewadi</span>
-      <span>• Baner-Mahalunge Growth Corridor</span>
-      <span>• PMRDA Town Planning Scheme</span>
-      <span>• Mahindra Lifespaces Mahalunge 13.46 Acres</span>
+  <!-- Live 2026 Mahalunge Market Intelligence Bar -->
+  <div class="bg-charcoal-900 border-b border-white/10 py-4 text-[11px] text-stone-300 overflow-x-auto whitespace-nowrap">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4 font-mono">
+      <span>Avg Rate: <strong class="text-gold-300">₹9,400–₹11,600/sq.ft.</strong></span>
+      <span>Rental Yield: <strong class="text-emerald-300">3.8% – 5.1%</strong></span>
+      <span>YoY Growth: <strong class="text-gold-300">+12% – 15%</strong></span>
+      <span>Flagship: <strong class="text-white">Mahindra Rivenza (13.46 Acres)</strong></span>
+      <span>MahaRERA: <strong class="text-emerald-300">PR1261012602102</strong></span>
     </div>
   </div>
 
@@ -178,23 +216,59 @@ const breadcrumbSchema = {
         </div>
       </article>
 
+      <!-- Visible FAQs matching FAQPage Schema -->
+      <article class="space-y-6 pt-4 border-t border-white/10">
+        <h2 class="font-serif text-2xl sm:text-3xl text-stone-100 font-bold">
+          5. Mahalunge Real Estate FAQs (2026 Buyer Guide)
+        </h2>
+        <div class="space-y-4">
+          <details class="p-5 rounded-xl bg-charcoal-900 border border-white/10 cursor-pointer">
+            <summary class="font-serif text-sm sm:text-base font-semibold text-stone-100">What is the average property rate per sq.ft. in Mahalunge Pune in 2026?</summary>
+            <p class="mt-3 text-xs sm:text-sm text-stone-300 leading-relaxed font-light">In 2026, residential flats in Mahalunge (Baner Annex) average ₹9,400 to ₹11,600 per sq.ft. in branded gated townships, with Mahindra Rivenza offering 2 BHK residences starting from ₹90 Lakhs*, 3 BHK from ₹1.31 Cr*, and 4 BHK from ₹2.19 Cr*.</p>
+          </details>
+          <details class="p-5 rounded-xl bg-charcoal-900 border border-white/10 cursor-pointer">
+            <summary class="font-serif text-sm sm:text-base font-semibold text-stone-100">Is Mahalunge a good place to buy a flat near Baner and Hinjewadi?</summary>
+            <p class="mt-3 text-xs sm:text-sm text-stone-300 leading-relaxed font-light">Yes. Mahalunge bridges Hinjewadi IT Park Phase 1 (7 mins via the Mula River Bridge) and Balewadi High Street / Baner (8 mins), delivering 3.8% to 5.1% rental yields and 12% to 15% projected annual appreciation under PMRDA Town Planning Scheme 1.</p>
+          </details>
+          <details class="p-5 rounded-xl bg-charcoal-900 border border-white/10 cursor-pointer">
+            <summary class="font-serif text-sm sm:text-base font-semibold text-stone-100">What is PMRDA Town Planning Scheme 1 in Mahalunge?</summary>
+            <p class="mt-3 text-xs sm:text-sm text-stone-300 leading-relaxed font-light">PMRDA Town Planning Scheme 1 (TPS 1) across Mahalunge–Maan–Nande is a master-planned urban corridor featuring 36-meter arterial roads, underground utility conduits, dedicated green belts, and seamless Pune Metro Line 3 connectivity.</p>
+          </details>
+          <details class="p-5 rounded-xl bg-charcoal-900 border border-white/10 cursor-pointer">
+            <summary class="font-serif text-sm sm:text-base font-semibold text-stone-100">Which is the flagship residential project in Mahalunge Pune?</summary>
+            <p class="mt-3 text-xs sm:text-sm text-stone-300 leading-relaxed font-light">Mahindra Rivenza by Mahindra Lifespaces is the flagship 13.46-acre master development in Mahalunge / Baner Annex, featuring 9+ acres of landscaped greens, a ~44,000 sq.ft. clubhouse, and MahaRERA registrations PR1261012602102 (Phase 1) and PM1261012602103 (Phase 2).</p>
+          </details>
+        </div>
+      </article>
+
       <!-- CTA Box -->
       <div class="p-8 rounded-2xl bg-gradient-to-r from-charcoal-900 via-charcoal-850 to-charcoal-900 border border-gold-500/40 text-center space-y-4">
-        <h3 class="font-serif text-2xl text-stone-100 font-bold">Be the First to Know About Mahindra Mahalunge</h3>
-        <p class="text-xs text-stone-400 max-w-lg mx-auto">
-          Register your preliminary interest to receive early pre-launch announcements, brochures, and confidential cost sheets as soon as MahaRERA approvals are in place.
+        <h3 class="font-serif text-2xl text-stone-100 font-bold">Explore Mahindra Rivenza in Mahalunge (Baner Annex)</h3>
+        <p class="text-xs text-stone-300 max-w-lg mx-auto">
+          Officially launched under MahaRERA Phase 1 (PR1261012602102) &amp; Phase 2 (PM1261012602103). Request sanctioned 2, 3 &amp; 4 BHK floor plans, launch cost sheets starting ₹90L*, or book a 4 BHK show residence visit.
         </p>
-        <button
-          data-open-modal
-          data-interest="Mahalunge Research Enquiry"
-          class="px-8 py-3.5 rounded bg-gradient-to-r from-gold-400 to-gold-500 text-charcoal-950 text-xs font-bold uppercase tracking-widest hover:shadow-xl transition-all"
-        >
-          Register for Early Priority Access
-        </button>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button
+            data-open-modal
+            data-interest="Mahalunge Research Enquiry"
+            class="px-8 py-3.5 rounded bg-gradient-to-r from-gold-400 to-gold-500 text-charcoal-950 text-xs font-bold uppercase tracking-widest hover:shadow-xl transition-all cursor-pointer"
+          >
+            Download Cost Sheet &amp; Brochure
+          </button>
+          <a
+            href="/mahindra-rivenza/"
+            class="px-6 py-3.5 rounded border border-gold-500/40 text-gold-300 hover:bg-gold-500/10 text-xs font-bold uppercase tracking-widest transition-all"
+          >
+            View Project Dossier →
+          </a>
+        </div>
       </div>
 
     </div>
   </section>
+
+  <!-- SERP Benchmark & Interactive Budget Match Tool -->
+  <BanerMahalungeSerpBenchmark contextTitle="Mahalunge Real Estate vs. Baner & Hinjewadi 2026 Benchmark" />
 
   <!-- Complete Mahindra Lifespaces Pune & Mahalunge Launch Keyword Matrix -->
   <MahindraKeywordMatrix />

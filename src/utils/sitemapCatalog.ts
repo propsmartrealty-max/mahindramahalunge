@@ -471,15 +471,6 @@ export const CORE_PAGES: SitemapEntry[] = [
     images: [PRIMARY_IMAGES[0]],
   },
   {
-    url: `${BASE_URL}/google-keywords-planner/`,
-    title:
-      "Google Keyword Planner Research & Search Intelligence Matrix | Mahindra Rivenza",
-    category: "core",
-    priority: 0.95,
-    changefreq: "daily",
-    images: PRIMARY_IMAGES.slice(0, 2),
-  },
-  {
     url: `${BASE_URL}/google-business-profile/`,
     title:
       "Mahindra Rivenza Google Business Profile, Sales Gallery & Map Pin | Pune",
@@ -491,7 +482,7 @@ export const CORE_PAGES: SitemapEntry[] = [
   {
     url: `${BASE_URL}/privacy-policy/`,
     title:
-      "Privacy Policy & Data Protection Notice — PropSmart Realty & Mahindra Rivenza",
+      "Privacy Policy & Data Protection Notice — Authorized Channel Partner & Mahindra Rivenza",
     category: "core",
     priority: 0.6,
     changefreq: "monthly",
@@ -499,7 +490,7 @@ export const CORE_PAGES: SitemapEntry[] = [
   {
     url: `${BASE_URL}/terms-of-use/`,
     title:
-      "Terms of Use & Legal Conditions — PropSmart Realty & Mahindra Rivenza",
+      "Terms of Use & Legal Conditions — Authorized Channel Partner & Mahindra Rivenza",
     category: "core",
     priority: 0.6,
     changefreq: "monthly",
@@ -507,7 +498,7 @@ export const CORE_PAGES: SitemapEntry[] = [
   {
     url: `${BASE_URL}/disclaimer/`,
     title:
-      "Statutory Disclaimer & MahaRERA Compliance Notice — PropSmart Realty",
+      "Statutory Disclaimer & MahaRERA Compliance Notice — Authorized Channel Partner",
     category: "core",
     priority: 0.6,
     changefreq: "monthly",
@@ -1256,6 +1247,18 @@ export const ARTICLES_SLUGS = [
     slug: "mahindra-rivenza-possession-date-handover-timeline-2026",
     name: "Mahindra Rivenza Possession Date & Handover Timeline: Phase 1 & 2 RERA Schedule",
   },
+  {
+    slug: "mahindra-rivenza-igbc-gold-net-zero-biophilic-architecture-2026",
+    name: "Mahindra Rivenza IGBC Gold & Net Zero Biophilic Architecture 2026",
+  },
+  {
+    slug: "mahindra-rivenza-nri-investment-guide-fema-nre-nro-pune-2026",
+    name: "Mahindra Rivenza NRI Investment Guide 2026: FEMA, NRE/NRO & ROI",
+  },
+  {
+    slug: "mahindra-rivenza-clubhouse-44000-sqft-amenities-lifestyle-guide",
+    name: "Mahindra Rivenza ~44,000 Sq.Ft. Clubhouse & 50+ Amenities Guide",
+  },
 ];
 
 export const ARTICLES_PAGES: SitemapEntry[] = ARTICLES_SLUGS.map((item) => ({
@@ -1400,14 +1403,6 @@ export const ALL_SITEMAP_ENTRIES: SitemapEntry[] = [
 // XML GENERATOR HELPERS (Google Pro Compliance)
 export const SITEMAP_HREFLANG_LOCALES = [
   "en-IN",
-  "en-US",
-  "en-GB",
-  "en-AE",
-  "en-SG",
-  "en-CA",
-  "en-AU",
-  "en-QA",
-  "en-SA",
   "en",
   "x-default",
 ] as const;

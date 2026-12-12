@@ -28,4 +28,4 @@ While neighboring Baner 2 BHKs trade above ₹1.35 Cr and Hinjewadi Phase 1 stan
 
 For comprehensive price lists and milestone schedules, review the verified [Mahindra Rivenza Cost Sheet Breakdown](https://mahindralifespaceshomes.in/pricing/).
 
-*Statutory MahaRERA: Phase 1 PR1261012602102 | Advisory Desk: PropSmart Realty (MahaRERA Agent: A031262401295) | Helpline: +91 7744009295.*
+*Statutory MahaRERA: Phase 1 PR1261012602102 | Advisory Desk: Authorized Channel Partner (MahaRERA Agent: A031262401295) | Helpline: +91 7744009295.*

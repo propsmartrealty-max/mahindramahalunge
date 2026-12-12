@@ -1,6 +1,6 @@
 # RFC 9116 Enterprise Security & Vulnerability Disclosure Policy
 # Domain: https://mahindralifespaceshomes.in
-Contact: mailto:propsmartrealty@gmail.com
+Contact: mailto:info@mahindralifespaceshomes.in
 Contact: tel:+91-7744009295
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en

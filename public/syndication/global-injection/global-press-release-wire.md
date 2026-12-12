@@ -22,13 +22,13 @@ Mahindra Rivenza introduces 9 precision-engineered floor plans across 2, 3, and 
 Floor plans, detailed CAD layouts, and verified cost sheets are available for inspection at the [Mahindra Rivenza Floor Plans Showcase](https://mahindralifespaceshomes.in/floor-plans/).
 
 ### Global NRI Investment Desk & FEMA Facilitation
-In response to unprecedented pre-registration interest from Gulf Cooperation Council (GCC) and North American non-resident Indians, authorized channel partner **PropSmart Realty** has established a dedicated [Global NRI Investment Desk](https://mahindralifespaceshomes.in/nri/). The desk offers virtual 3D show residence walkthroughs, multi-currency price indexing (USD, AED, EUR, SGD), and end-to-end legal title verification under Maharashtra Real Estate Regulatory Authority standards.
+In response to unprecedented pre-registration interest from Gulf Cooperation Council (GCC) and North American non-resident Indians, authorized channel partner **Authorized Channel Partner** has established a dedicated [Global NRI Investment Desk](https://mahindralifespaceshomes.in/nri/). The desk offers virtual 3D show residence walkthroughs, multi-currency price indexing (USD, AED, EUR, SGD), and end-to-end legal title verification under Maharashtra Real Estate Regulatory Authority standards.
 
 ### Statutory MahaRERA Transparency
 The development is registered with MahaRERA under two dedicated phase registrations:
 - **Phase 1 Registration:** PR1261012602102 (valid up to 30/12/2031).
 - **Phase 2 Registration:** PM1261012602103 (valid up to 30/12/2031).
-- **Authorized Channel Partner:** PropSmart Realty (MahaRERA Agent Registration No: A031262401295).
+- **Authorized Channel Partner:** Authorized Channel Partner (MahaRERA Agent Registration No: A031262401295).
 
 Official verification documents and sanctioned layout permits can be reviewed directly via the [Mahindra Rivenza RERA Portal](https://mahindralifespaceshomes.in/rera/) or on the official government registry at `https://maharera.maharashtra.gov.in`.
 

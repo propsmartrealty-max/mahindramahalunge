@@ -62,7 +62,7 @@ const pageSchema = {
       "@type": "RealEstateAgent",
       "@id": `https://mahindralifespaceshomes.in/west-pune/${item.slug}/#agent`,
       "name": `Mahindra Rivenza Advisory Desk for ${item.shortName}`,
-      "legalName": "PropSmart Realty",
+      "legalName": "Authorized Channel Partner",
       "telephone": "+91 7744009295",
       "url": "https://mahindralifespaceshomes.in/",
       "areaServed": [
@@ -109,7 +109,16 @@ const pageSchema = {
   ]
 };
 
-function buildLocalityTitle(shortName: string): string {
+function buildLocalityTitle(shortName: string, slug: string): string {
+  const slugOverrides: Record<string, string> = {
+    'mahindra-rivenza-luxury-flats-in-kiwale-expressway-gateway': 'Kiwale Gateway Flats [Starts ₹90L*] Mahindra Rivenza',
+    'mahindra-rivenza-punawale-residential-corridor-real-estate-guide': 'Punawale Corridor Guide [₹90L*] Mahindra Rivenza',
+    'mahindra-rivenza-residences-near-tathawade': 'Flats Near Tathawade [Starts ₹90L*] Mahindra Rivenza',
+    'mahindra-rivenza-bavdhan-chandani-chowk-residences-connectivity-hub': 'Bavdhan Chandani Chowk [₹90L*] Mahindra Rivenza',
+    'mahindra-rivenza-ravet-real-estate-properties-connectivity-hub': 'Ravet Connectivity Hub [₹90L*] Mahindra Rivenza',
+  };
+  if (slugOverrides[slug]) return slugOverrides[slug];
+
   const c1 = `${shortName} Real Estate Pune [Starts ₹90L*] Mahindra Rivenza`;
   if (c1.length <= 64) return c1;
 
@@ -122,7 +131,7 @@ function buildLocalityTitle(shortName: string): string {
   return `${shortName} Flats [Starts ₹90L*] Rivenza`.slice(0, 62);
 }
 
-const adaptiveTitle = buildLocalityTitle(item.shortName);
+const adaptiveTitle = buildLocalityTitle(item.shortName, item.slug);
 ---
 
 <Layout
@@ -131,6 +140,7 @@ const adaptiveTitle = buildLocalityTitle(item.shortName);
   keywords={`${item.shortName.toLowerCase()} real estate, flats in ${item.shortName.toLowerCase()}, apartments in ${item.shortName.toLowerCase()}, new projects ${item.shortName.toLowerCase()}, mahindra ${item.shortName.toLowerCase()}, mahindra lifespaces west pune, mahindra mahalunge`}
   canonical={`https://mahindralifespaceshomes.in/west-pune/${item.slug}/`}
   customSchema={pageSchema}
+  noindexFollow={true}
 >
   <!-- Hero Section -->
   <section class="pt-32 pb-20 bg-charcoal-950 border-b border-white/10 relative overflow-hidden">

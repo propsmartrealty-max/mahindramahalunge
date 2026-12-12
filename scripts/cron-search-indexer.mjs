@@ -169,6 +169,7 @@ const distDir = path.join(projectRoot, "dist");
 const corePriorityUrls = [
   `${BASE_URL}/`,
   `${BASE_URL}/mahindra-rivenza/`,
+  `${BASE_URL}/mahalunge-pune/`,
   `${BASE_URL}/baner-annex/`,
   `${BASE_URL}/pricing/`,
   `${BASE_URL}/floor-plans/`,
@@ -184,29 +185,20 @@ const corePriorityUrls = [
   `${BASE_URL}/construction-status/`,
   `${BASE_URL}/contact/`,
   `${BASE_URL}/brand/`,
-  `${BASE_URL}/west-pune/`,
-  `${BASE_URL}/near/`,
-  `${BASE_URL}/near/schools/`,
-  `${BASE_URL}/near/hospitals/`,
-  `${BASE_URL}/near/metro/`,
   `${BASE_URL}/compare/`,
-  `${BASE_URL}/connectivity/`,
   `${BASE_URL}/nri/`,
   `${BASE_URL}/brand/projects/`,
   `${BASE_URL}/pune-real-estate/`,
   `${BASE_URL}/flats-in-pune/`,
   `${BASE_URL}/new-projects-in-pune/`,
   `${BASE_URL}/luxury-apartments-in-pune/`,
-  `${BASE_URL}/flats-near-wakad/`,
+  `${BASE_URL}/flats-near-baner/`,
   `${BASE_URL}/flats-near-balewadi/`,
-  `${BASE_URL}/flats-near-pashan/`,
-  `${BASE_URL}/flats-near-tathawade/`,
-  `${BASE_URL}/flats-near-bavdhan/`,
-  `${BASE_URL}/flats-near-punawale/`,
-  `${BASE_URL}/flats-near-ravet/`,
-  `${BASE_URL}/flats-near-marunji/`,
-  `${BASE_URL}/flats-near-aundh/`,
-  `${BASE_URL}/google-keywords-planner/`,
+  `${BASE_URL}/flats-near-hinjewadi/`,
+  `${BASE_URL}/nande-mahalunge-real-estate/`,
+  `${BASE_URL}/investment-guide/`,
+  `${BASE_URL}/how-to-buy/`,
+  `${BASE_URL}/events/`,
   `${BASE_URL}/google-business-profile/`,
   `${BASE_URL}/press/`,
   `${BASE_URL}/faq/`,
@@ -214,27 +206,55 @@ const corePriorityUrls = [
   `${BASE_URL}/tools/`,
   `${BASE_URL}/web-stories/`,
   `${BASE_URL}/sitemap/`,
-  `${BASE_URL}/privacy-policy/`,
-  `${BASE_URL}/terms-of-use/`,
-  `${BASE_URL}/disclaimer/`,
 ];
 
-const allDiscoveredUrls = [...corePriorityUrls];
+function isHtmlIndexable(localHtmlPath) {
+  try {
+    if (!fs.existsSync(localHtmlPath)) return false;
+    const head = fs.readFileSync(localHtmlPath, "utf8").slice(0, 12000);
+    return !/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head);
+  } catch (_) {
+    return false;
+  }
+}
+
+const allDiscoveredUrls = [];
 const allDiscoveredSitemaps = [];
+
+for (const u of corePriorityUrls) {
+  const urlObj = new URL(u);
+  const localHtmlPath = urlObj.pathname === "/" ? path.join(distDir, "index.html") : path.join(distDir, urlObj.pathname, "index.html");
+  if (!fs.existsSync(distDir) || isHtmlIndexable(localHtmlPath)) {
+    allDiscoveredUrls.push(u);
+  }
+}
 
 try {
   if (fs.existsSync(distDir)) {
-    const sitemapFiles = fs
-      .readdirSync(distDir)
-      .filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"));
+    // Only scan active sitemaps listed in sitemap-index.xml (never noindexed doorway sitemaps)
+    const indexXmlPath = path.join(distDir, "sitemap-index.xml");
+    let sitemapFiles = [];
+    if (fs.existsSync(indexXmlPath)) {
+      const indexXml = fs.readFileSync(indexXmlPath, "utf8");
+      sitemapFiles = [...indexXml.matchAll(/<loc>https:\/\/[^/]+\/([^<]+\.xml)<\/loc>/g)].map((m) => m[1]);
+      allDiscoveredSitemaps.push(`${BASE_URL}/sitemap-index.xml`);
+    } else {
+      sitemapFiles = fs.readdirSync(distDir).filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"));
+    }
+
     for (const file of sitemapFiles) {
-      allDiscoveredSitemaps.push(`${BASE_URL}/${file}`);
-      const xml = fs.readFileSync(path.join(distDir, file), "utf8");
-      const locMatches = [
-        ...xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g),
-      ].map((m) => m[1]);
+      const filePath = path.join(distDir, file);
+      if (!fs.existsSync(filePath)) continue;
+      if (!allDiscoveredSitemaps.includes(`${BASE_URL}/${file}`)) {
+        allDiscoveredSitemaps.push(`${BASE_URL}/${file}`);
+      }
+      const xml = fs.readFileSync(filePath, "utf8");
+      const locMatches = [...xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)].map((m) => m[1]);
       for (const loc of locMatches) {
-        if (!allDiscoveredUrls.includes(loc)) {
+        if (loc.endsWith(".xml") || loc.includes("/images/") || loc.includes("/videos/")) continue;
+        const urlObj = new URL(loc);
+        const localHtmlPath = urlObj.pathname === "/" ? path.join(distDir, "index.html") : path.join(distDir, urlObj.pathname, "index.html");
+        if (isHtmlIndexable(localHtmlPath) && !allDiscoveredUrls.includes(loc)) {
           allDiscoveredUrls.push(loc);
         }
       }
@@ -255,6 +275,16 @@ console.log(
 console.log(
   `[Enterprise Indexer] XML Sitemaps Cataloged: ${allDiscoveredSitemaps.length}`,
 );
+
+// Prune stale, deleted, or noindexed URLs from journal so quota is never wasted
+let prunedCount = 0;
+const discoveredSet = new Set(allDiscoveredUrls);
+for (const existingUrl of Object.keys(journal.urls)) {
+  if (!discoveredSet.has(existingUrl)) {
+    delete journal.urls[existingUrl];
+    prunedCount++;
+  }
+}
 
 // Delta-Tracking via SHA-256
 let modifiedCount = 0;
@@ -290,7 +320,7 @@ for (const urlStr of allDiscoveredUrls) {
 }
 
 console.log(
-  `[Enterprise Indexer] Delta Audit: ${modifiedCount} Modified (P0), ${newCount} Newly Added (P1), ${allDiscoveredUrls.length - modifiedCount - newCount} Established.`,
+  `[Enterprise Indexer] Delta Audit: ${modifiedCount} Modified (P0), ${newCount} Newly Added (P1), ${allDiscoveredUrls.length - modifiedCount - newCount} Established, ${prunedCount} Stale/Noindex Pruned.`,
 );
 
 // -----------------------------------------------------------------------------

@@ -7,7 +7,7 @@ interface Props {
   renderSchema?: boolean;
 }
 
-const { className = "", showTagsCloud = false, renderSchema = true } = Astro.props;
+const { className = "", showTagsCloud = false, renderSchema = false } = Astro.props;
 
 // Compile all 30 natural language Q&A pairs for JSON-LD schema injection
 const matrixFaqSchema = {
@@ -39,6 +39,9 @@ const googleKeywordPlannerSilos = [
     category: "Mahindra & Mahindra Rivenza • Banner Annexe & Mahalunge Silo",
     icon: "🏛️",
     links: [
+      { kw: "Mahindra Lifespaces Rivenza Mahalunge Project", url: "/" },
+      { kw: "Mahindra Lifespaces Rivenza Mahalunge", url: "/mahindra-rivenza/" },
+      { kw: "Mahindra Rivenza Mahalunge Project Guide", url: "/articles/mahindra-lifespaces-mahalunge-upcoming-project-guide/" },
       { kw: "Mahindra and Mahindra Rivenza [Parent Group Landmark]", url: "/mahindra-rivenza/" },
       { kw: "Mahindra & Mahindra Rivenza Banner Annexe", url: "/baner-annex/" },
       { kw: "Mahindra Rivenza Banner Annexe Pune", url: "/baner-annex/" },
@@ -46,7 +49,7 @@ const googleKeywordPlannerSilos = [
       { kw: "Mahindra Rivenza Mahalunge [Township Hub]", url: "/mahalunge-pune/" },
       { kw: "Mahindra Mahalunge [Master Township Overview]", url: "/mahalunge-pune/" },
       { kw: "Mahindra Mahalunge Flats & Price List", url: "/pricing/" },
-      { kw: "Mahinra Rivenza [Phonetic & Direct Navigation]", url: "/" },
+      { kw: "Mahindra Lifespaces Rivenza Mahalunge", url: "/mahalunge-pune/" },
       { kw: "Mahindra Banner Annexe 2, 3 & 4 BHK Layouts", url: "/floor-plans/" },
       { kw: "Mahindra Mahalunge Master Plan & Infrastructure", url: "/master-plan/" },
     ]
@@ -61,7 +64,7 @@ const googleKeywordPlannerSilos = [
       { kw: "Mahindra Pune [Residential Portfolio Ecosystem]", url: "/articles/mahindra-pune-residential-projects-ecosystem/" },
       { kw: "Mahindra Pune Projects [Complete Portfolio Hub]", url: "/articles/mahindra-pune-residential-projects-ecosystem/" },
       { kw: "Mahindra Rivenza Baner Annexe [Luxury Benchmark]", url: "/articles/mahindra-baner-annexe-luxury-apartments-pune/" },
-      { kw: "Google Keyword Planner Intelligence Hub", url: "/google-keywords-planner/" },
+      { kw: "Mahindra Rivenza Mahalunge Project Overview", url: "/mahindra-rivenza/mahindra-rivenza-mahalunge-project-overview/" },
     ]
   },
   {
@@ -106,27 +109,6 @@ const googleKeywordPlannerSilos = [
       { kw: "Presidential 4 BHK Sky Villas Pune", url: "/floor-plans/mahindra-rivenza-4-bhk-luxury-a/" },
       { kw: "Luxury Flats in Baner Annex", url: "/flats-near-baner/" },
       { kw: "Top Luxury Gated Community Pune", url: "/master-plan/" },
-    ]
-  },
-  {
-    category: "High-Intent & Phonetic Query Hub",
-    icon: "🔍",
-    links: [
-      { kw: "Mahindra Rivenze Pune", url: "/mahindra-rivenza/" },
-      { kw: "Mahindra Riveza Pune", url: "/mahindra-rivenza/" },
-      { kw: "Mahinfra Revenza Pune", url: "/mahindra-rivenza/" },
-      { kw: "Mahindra Revenza Pune", url: "/mahindra-rivenza/" },
-      { kw: "Mahinfra Rivenze Mahalunge", url: "/mahindra-rivenza/" },
-      { kw: "Mahindra Rivenze Mahalunge", url: "/mahindra-rivenza/" },
-      { kw: "Mahindra Riveza Mahalunge", url: "/mahindra-rivenza/" },
-      { kw: "Mahinfra Revenza Baner Annex", url: "/baner-annex/" },
-      { kw: "Mahindra Revenza Baner Annex", url: "/baner-annex/" },
-      { kw: "Mahindra Rivenze Baner Annex", url: "/baner-annex/" },
-      { kw: "Mahindra Riveza Baner Annex", url: "/baner-annex/" },
-      { kw: "Mahinfra Revenza 2 & 3 BHK", url: "/floor-plans/" },
-      { kw: "Mahindra Rivenze 2 BHK & 3 BHK", url: "/floor-plans/" },
-      { kw: "Mahinfra Revenza Price & Cost Sheet", url: "/pricing/" },
-      { kw: "Mahindra Riveza Price & Cost Sheet", url: "/pricing/" },
     ]
   },
   {

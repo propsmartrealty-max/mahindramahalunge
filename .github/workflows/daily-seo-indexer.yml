@@ -40,6 +40,16 @@ jobs:
       - name: Install Project Dependencies
         run: npm ci
 
+      - name: Restore Indexing Journal State
+        uses: actions/cache@v4
+        with:
+          path: |
+            .indexing-journal.json
+            .indexing-journal.backup.json
+          key: indexing-journal-${{ github.run_id }}
+          restore-keys: |
+            indexing-journal-
+
       - name: Build Static Production Assets (Zero-Error Verification)
         run: npm run build
         env:
@@ -51,5 +61,6 @@ jobs:
           GLOBAL_KEY: '9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a'
           INDEXNOW_KEY: '9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a'
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          GOOGLE_SERVICE_ACCOUNTS_FEDERATION: ${{ secrets.GOOGLE_SERVICE_ACCOUNTS_FEDERATION }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

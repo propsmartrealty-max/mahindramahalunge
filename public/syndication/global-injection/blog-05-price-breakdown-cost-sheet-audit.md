@@ -33,4 +33,4 @@ Unlike risky 10:90 non-banking financial schemes, Mahindra Rivenza follows a cer
 
 For instant tax and EMI computations, use the [Pune Stamp Duty & EMI Calculator](https://mahindralifespaceshomes.in/tools/pune-stamp-duty-calculator/).
 
-*MahaRERA: Phase 1 PR1261012602102 | PropSmart Realty (MahaRERA Agent: A031262401295) | Consultation: +91 7744009295.*
+*MahaRERA: Phase 1 PR1261012602102 | Authorized Channel Partner (MahaRERA Agent: A031262401295) | Consultation: +91 7744009295.*

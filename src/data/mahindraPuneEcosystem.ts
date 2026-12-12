@@ -250,8 +250,7 @@ export const mahindraPuneProjects: MahindraPuneProject[] = [
     greenRating: "IGBC Certified Gold",
     summary:
       "Architecturally sleek 4-tower high-rise enclave in central Pimpri Chowk engineered around transit-oriented urban lifestyle with low energy footprints and 80% natural daylighting.",
-    image: "/images/projects/mahindra-ivylush.webp",
-    distanceFromMahalunge: "14.8 km",
+    image: "/images/projects/mahindra-centralis.webp",
     transitHighlight:
       "Pimpri Chowk, Morewadi, Pimpri Colony with rapid highway access",
     address:
@@ -274,8 +273,7 @@ export const mahindraPuneProjects: MahindraPuneProject[] = [
     greenRating: "Certified High-End Sustainable Architecture",
     summary:
       "Signature ultra-luxury residential enclave in elite Sopan Baug / Ghorpadi, Pune, crafted for high-net-worth connoisseurs with private elevators, artisanal finishes, and lush tree canopies.",
-    image: "/images/projects/mahindra-happinest-tathawade.webp",
-    distanceFromMahalunge: "22.0 km",
+    image: "/images/projects/mahindra-lartista.webp",
     transitHighlight:
       "Direct access to Koregaon Park, Kalyani Nagar, MG Road & Pune Camp",
     address:

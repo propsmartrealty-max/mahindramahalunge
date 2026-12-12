@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
       richResultsCompliance:
         "Strict Schema.org Alignment (ApartmentComplex, RealEstateListing, FAQPage)",
       transparencyDisclaimer:
-        "Prices start ₹90 Lakhs*. Verified MahaRERA PR1261012602102 & PM1261012602103. PropSmart Realty MahaRERA Agent A031262401295.",
+        "Prices start ₹90 Lakhs*. Verified MahaRERA PR1261012602102 & PM1261012602103. Authorized Partner MahaRERA Agent A031262401295.",
     },
     metrics: {
       totalCuratedKeywords: punePropertyVlogAllKeywords.length,

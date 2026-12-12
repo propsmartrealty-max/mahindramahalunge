@@ -32,10 +32,6 @@ const INDEXNOW_KEY = '9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a';
 const LEGACY_REDIRECTS = {
   '/flats': '/residences/',
   '/flats/': '/residences/',
-  '/gallery': '/amenities/',
-  '/gallery/': '/amenities/',
-  '/contact': '/pricing/',
-  '/contact/': '/pricing/',
   '/price': '/pricing/',
   '/price/': '/pricing/',
   '/cost-sheet': '/pricing/',
@@ -161,7 +157,6 @@ export async function onRequest(context) {
         'https://mahindralifespaceshomes.in/articles/mahindra-baner-annexe-luxury-apartments-pune/',
         'https://mahindralifespaceshomes.in/articles/mahindra-pune-residential-projects-ecosystem/',
         'https://mahindralifespaceshomes.in/google-business-profile/',
-        'https://mahindralifespaceshomes.in/google-keywords-planner/',
       ];
 
       if (request.method === 'POST') {
@@ -238,6 +233,36 @@ export async function onRequest(context) {
       return new Response(JSON.stringify({ error: err.message }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
+      });
+    }
+  }
+
+  // 0d. Server-Side Lead Submission Proxy (keeps recipient email private off client HTML/JS)
+  if (pathname === '/api/lead-submit' && request.method === 'POST') {
+    try {
+      const payload = await request.json();
+      const targetEmail = (context.env && context.env.FORMSUBMIT_EMAIL) || 'propsmartrealty@gmail.com';
+      const upstream = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Referer': 'https://mahindralifespaceshomes.in/',
+        },
+        body: JSON.stringify(payload),
+      });
+      const resultText = await upstream.text();
+      return new Response(resultText, {
+        status: upstream.status,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ success: false, error: err.message }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
       });
     }
   }
@@ -335,34 +360,8 @@ export async function onRequest(context) {
   const cfRay = request.headers.get('cf-ray') || 'edge';
 
   // 7. Edge HTMLRewriter Transformations
-  class HeadRewriter {
-    element(element) {
-      // Real-time freshness signals for Googlebot & social graphs
-      element.append(
-        `<meta property="og:updated_time" content="${currentIsoTimestamp}" />\n` +
-        `<meta property="article:modified_time" content="${currentIsoTimestamp}" />\n` +
-        `<meta name="dc.date.modified" content="${currentIsoTimestamp}" />\n`,
-        { html: true }
-      );
-
-      // Geographic micro-market indexing tags for Baner Annex, Mahalunge / West Pune
-      element.append(
-        `<meta name="geo.region" content="IN-MH" />\n` +
-        `<meta name="geo.placename" content="Mahindra Rivenza, Baner Annex, Mahalunge, Pune, Maharashtra 412115" />\n` +
-        `<meta name="geo.position" content="18.562313;73.727313" />\n` +
-        `<meta name="ICBM" content="18.562313, 73.727313" />\n`,
-        { html: true }
-      );
-
-      // Edge SEO Engine Verification Meta
-      element.append(
-        `<meta name="generator-edge" content="Cloudflare Pages Enterprise Edge v5.0 - ZeroTrust Hardened" />\n`,
-        { html: true }
-      );
-    }
-  }
-
-  // Optimize hero images with priority fetching
+  // Note: Do not inject synthetic current-timestamp modified_time or duplicate geo tags
+  // that conflict with page-level canonical metadata and schema.org entities.
   class HeroImageRewriter {
     element(element) {
       element.setAttribute('fetchpriority', 'high');
@@ -371,11 +370,9 @@ export async function onRequest(context) {
     }
   }
 
-  // Instantiate Cloudflare native HTMLRewriter
+  // Instantiate Cloudflare native HTMLRewriter (only prioritize explicit LCP hero images)
   const transformedResponse = new HTMLRewriter()
-    .on('head', new HeadRewriter())
     .on('img[fetchpriority="high"]', new HeroImageRewriter())
-    .on('header img', new HeroImageRewriter())
     .transform(response);
 
   // 8. Build High-Performance Enterprise Edge Response Headers
@@ -408,7 +405,8 @@ export async function onRequest(context) {
       `<${canonicalUrl}>; rel="canonical", ` +
       `<https://pubsubhubbub.appspot.com/>; rel="hub", ` +
       `<https://mahindralifespaceshomes.in/rss.xml>; rel="self", ` +
-      `<https://fonts.gstatic.com>; rel=preconnect; crossorigin`
+      `<https://fonts.gstatic.com>; rel="preconnect"; crossorigin, ` +
+      `</images/official/mahindra-rivenza-architectural-elevation.webp>; rel="preload"; as="image"; fetchpriority="high"`
     );
   } else {
     modifiedHeaders.set(
@@ -470,7 +468,7 @@ export async function onRequest(context) {
     'Cache-Control',
     'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400'
   );
-  modifiedHeaders.set('Vary', 'User-Agent, Accept-Encoding');
+  modifiedHeaders.set('Vary', 'Accept-Encoding');
 
   // Edge Telemetry & Global Anycast PoP Headers
   if (request.cf) {
@@ -483,8 +481,9 @@ export async function onRequest(context) {
   modifiedHeaders.set('Report-To', '{"group":"default","max_age":31536000,"endpoints":[{"url":"https://mahindralifespaceshomes.in/cdn-cgi/rum"}],"include_subdomains":true}');
   // Document Policy
   modifiedHeaders.set('Document-Policy', 'force-load-at-top');
-  // CF Cache Status debug exposure
+  // CF Cache Status & Edge Server-Timing telemetry
   modifiedHeaders.set('X-CF-Cache-Status', response.headers.get('CF-Cache-Status') || 'MISS');
+  modifiedHeaders.set('Server-Timing', `cf-edge;desc="Cloudflare Anycast PoP (${request.cf?.colo || 'EDGE'})"`);
 
   return new Response(transformedResponse.body, {
     status: response.status,

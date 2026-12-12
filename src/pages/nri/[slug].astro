@@ -58,7 +58,13 @@ const pageSchema = {
     }
   ]
 };
-function buildNriTitle(region: string, price: string): string {
+function buildNriTitle(region: string, price: string, slug: string): string {
+  if (slug.includes('east-coast-tri-state')) {
+    return `Mahindra Rivenza NRI [USA East Coast] ${price}`.slice(0, 65);
+  }
+  if (slug.includes('texas-tech-corridor')) {
+    return `Mahindra Rivenza NRI [USA Texas] ${price}`.slice(0, 65);
+  }
   const cleanRegion = region
     .replace(/\s*\(.*?\)/g, '')
     .replace(/& Continental Europe/g, '')
@@ -68,18 +74,18 @@ function buildNriTitle(region: string, price: string): string {
     .trim();
 
   const c1 = `Mahindra Rivenza NRI Desk [${cleanRegion}] Starts ${price}`;
-  if (c1.length >= 50 && c1.length <= 66) return c1;
+  if (c1.length >= 50 && c1.length <= 65) return c1;
 
   const c2 = `Mahindra Rivenza NRI Desk [${cleanRegion} Expats] Starts ${price}`;
-  if (c2.length <= 66) return c2;
+  if (c2.length <= 65) return c2;
 
   const c3 = `Rivenza NRI [${cleanRegion}] Starts ${price}`;
-  if (c3.length <= 66) return c3;
+  if (c3.length <= 65) return c3;
 
   return `Mahindra Rivenza NRI [${cleanRegion}]`.slice(0, 65);
 }
 
-const highCtrTitle = buildNriTitle(item.countryOrRegion, item.startingPriceInCurrency);
+const highCtrTitle = buildNriTitle(item.countryOrRegion, item.startingPriceInCurrency, item.slug);
 const highCtrDescription = `Invest in Mahindra Rivenza Pune from ${item.countryOrRegion}. Pre-approved NRI home loans, ${item.currency} pricing (${item.startingPriceInCurrency}), 4.8%-5.4% rental yields & FEMA advisory.`;
 ---
 

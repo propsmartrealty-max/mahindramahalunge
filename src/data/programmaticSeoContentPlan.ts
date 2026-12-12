@@ -33,9 +33,9 @@ export const programmaticContentPlan: {
 } = {
   title:
     "Mahindra Rivenza Pune & Mahalunge Programmatic Google SEO Master Plan",
-  version: "5.0 Enterprise Flagship Edition — 295 URLs Across 15 Silos",
+  version: "6.0 Enterprise Flagship Edition — 401 Canonical URLs Across 16 Silos",
   targetDomain: "https://mahindralifespaceshomes.in",
-  totalCanonicalUrls: 295,
+  totalCanonicalUrls: 401,
   tiers: [
     {
       tierNumber: 1,
@@ -312,6 +312,26 @@ export const programmaticContentPlan: {
       keywordFormula:
         "Mahindra Rivenza Official [Hub Function] + Phone + Site Office + MahaRERA",
     },
+    {
+      tierNumber: 16,
+      tierName: "Mahindra Rivenza Mahalunge & Baner Annex Corridor Hubs",
+      urlPattern: "/mahindra-rivenza/[slug]/",
+      currentCount: 77,
+      targetCount: 77,
+      primaryIntent:
+        "High-Intent Brand + Micro-Market (Mahalunge & Baner Annex) Conversion",
+      schemaTypes: ["Product", "RealEstateAgent", "FAQPage", "BreadcrumbList"],
+      sampleUrls: [
+        "/mahindra-rivenza/mahindra-rivenza-mahalunge-project-overview/",
+        "/mahindra-rivenza/mahindra-rivenza-mahalunge-price-list/",
+        "/mahindra-rivenza/mahindra-rivenza-mahalunge-floor-plans/",
+        "/mahindra-rivenza/mahindra-rivenza-mahalunge-possession-date-rera/",
+        "/mahindra-rivenza/mahindra-rivenza-mahalunge-pmrda-tp-scheme-1/",
+        "/mahindra-rivenza/mahindra-rivenza-mahalunge-mula-river-bridge-hinjewadi/",
+      ],
+      keywordFormula:
+        "Mahindra Lifespaces Rivenza Mahalunge [Intent/Typology/Infra] + [Starts ₹90L*]",
+    },
   ],
   edgeWorkerFeatures: [
     "Zero-latency edge 301 trailing slash normalization saving 100% crawl budget",
@@ -324,7 +344,7 @@ export const programmaticContentPlan: {
   ],
   crawlBudgetOptimization: {
     xmlSitemapStrategy:
-      "Multi-Cluster indexation across 18 specialized XML sitemaps with Google Image Schema, weekly/daily change frequencies, and strict canonical consistency. 295 total canonical URLs indexed.",
+      "Multi-Cluster indexation across 18 specialized XML sitemaps with Google Image Schema, weekly/daily change frequencies, and strict canonical consistency. 401+ total canonical URLs indexed.",
     internalLinkGraph:
       "Universal footer topical silo linking all 15 programmatic and core tiers + ProgrammaticHubDirectory 5-column cross-linking + bidirectional article contextual mesh.",
     edgeCachingPolicy:

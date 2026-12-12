@@ -18,4 +18,4 @@ Global urban transit studies demonstrate that direct bridge linkages unlock imme
 
 Check live commute distance matrices at the [Mahindra Rivenza Commute & Location Portal](https://mahindralifespaceshomes.in/location/).
 
-*MahaRERA: PR1261012602102 | Advisory Desk: PropSmart Realty (+91 7744009295).*
+*MahaRERA: PR1261012602102 | Advisory Desk: Authorized Channel Partner (+91 7744009295).*

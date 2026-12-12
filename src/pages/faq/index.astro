@@ -112,11 +112,37 @@ const faqCategories = [
     questions: [
       {
         q: 'Who is the authorized channel partner for Mahindra Rivenza sales and advisory?',
-        a: 'PropSmart Realty (MahaRERA Registration No: A031262401295) is the authorized strategic channel partner providing end-to-end customer advisory, official brochure dispatch, pricing cost sheets, and VIP site visits for Mahindra Rivenza.'
+        a: 'Authorized Channel Partner (MahaRERA Registration No: A031262401295) is the authorized strategic channel partner providing end-to-end customer advisory, official brochure dispatch, pricing cost sheets, and VIP site visits for Mahindra Rivenza.'
       },
       {
         q: 'How can I book a VIP show residence walkthrough at Mahindra Rivenza?',
         a: 'You can book a VIP site visit to inspect the fully furnished show residences by calling +91 7744009295 or submitting the booking form at https://mahindralifespaceshomes.in/site-visit/.'
+      }
+    ]
+  },
+  {
+    category: '9. NRI Investment, FEMA Compliance & Global Wealth Desk',
+    questions: [
+      {
+        q: 'Can NRIs and OCIs purchase apartments at Mahindra Rivenza under FEMA rules?',
+        a: 'Yes. Under RBI FEMA guidelines, NRIs and OCIs can purchase residential properties in India via NRE, NRO, or FCNR bank accounts without prior RBI approval, with full MahaRERA escrow protection under Phase 1 (PR1261012602102) and Phase 2 (PM1261012602103).'
+      },
+      {
+        q: 'Can NRI buyers execute agreement registration via Power of Attorney (POA)?',
+        a: 'Yes. NRI buyers in the UAE, USA, UK, Singapore, or Europe can complete virtual 3D walkthroughs and execute a Consulate-attested Special Power of Attorney authorizing a representative in Pune for registration.'
+      }
+    ]
+  },
+  {
+    category: '10. Sustainability, IGBC Gold & Net Zero Engineering',
+    questions: [
+      {
+        q: 'How does Mahindra Rivenza’s Net Zero Waste & IGBC Gold design lower monthly maintenance?',
+        a: 'On-site rooftop solar micro-grids offset common-area electricity, while rainwater harvesting and STP water recycling reduce municipal tanker reliance, keeping monthly CAM costs lower over the long term.'
+      },
+      {
+        q: 'Are EV charging bays and biophilic greens included across the 13.46-acre master plan?',
+        a: 'Yes. Over 9+ acres are dedicated to vehicle-free biophilic gardens and native tree canopies, paired with EV-ready charging infrastructure in covered parking levels.'
       }
     ]
   }
@@ -141,8 +167,9 @@ const faqSchema = {
 ---
 
 <Layout
-  title="Mahindra Rivenza FAQ [Official Answers] Price, Plans & MahaRERA PR1261012602102"
-  description="Get instant verified answers for Mahindra Rivenza Baner Annex: 2, 3 & 4 BHK prices from ₹90L*, MahaRERA PR1261012602102, 4-lane Mula Bridge, and possession timeline."
+  title="Mahindra Rivenza FAQ | Price, Floor Plans & RERA Answers"
+  description="Verified answers for Mahindra Lifespaces Rivenza Mahalunge: 2, 3 & 4 BHK prices from ₹90L*, MahaRERA PR1261012602102, Mula Bridge & possession timeline."
+  keywords="mahindra rivenza faq, mahindra lifespaces rivenza mahalunge faq, mahindra rivenza possession date, mahindra rivenza rera number, mahindra rivenza price"
   canonical="https://mahindralifespaceshomes.in/faq/"
   customSchema={faqSchema}
 >
@@ -160,6 +187,14 @@ const faqSchema = {
       <p class="text-stone-300 text-xs sm:text-sm max-w-2xl mx-auto font-light leading-relaxed">
         Direct, verified answers covering the official October 2026 launch of Mahindra Rivenza (~13.46 acres, Phase 1 MahaRERA PR1261012602102), sanctioned 2, 3 &amp; 4 BHK floor plans, ~44,000 sq.ft clubhouse, and West Pune real estate connectivity.
       </p>
+      <div class="max-w-lg mx-auto pt-4">
+        <input
+          id="faq-search-input"
+          type="search"
+          placeholder="Search FAQs (e.g., RERA, NRI, price, possession, clubhouse, Baner)..."
+          class="w-full px-4 py-3 rounded-full bg-charcoal-900 border border-white/15 focus:border-gold-400 text-xs sm:text-sm text-stone-100 placeholder-stone-500 outline-none transition-colors"
+        />
+      </div>
     </div>
   </section>
 
@@ -241,4 +276,18 @@ const faqSchema = {
 
   <!-- Keyword Matrix Integration -->
   <MahindraKeywordMatrix />
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const faqInput = document.getElementById('faq-search-input');
+      const faqItems = document.querySelectorAll('details');
+      faqInput?.addEventListener('input', (e) => {
+        const q = (e.target.value || '').toLowerCase().trim();
+        faqItems.forEach((item) => {
+          const text = (item.textContent || '').toLowerCase();
+          item.style.display = !q || text.includes(q) ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </Layout>

@@ -1,5 +1,5 @@
 # Mahindra Rivenza — Master Off-Page Syndication Package
-**Generated:** 2026-11-26 | PropSmart Realty (MahaRERA: A031262401295)
+**Generated:** 2026-11-26 | Authorized Channel Partner (MahaRERA: A031262401295)
 **Site:** https://mahindralifespaceshomes.in/
 
 ---
@@ -37,7 +37,7 @@ Book site visit: https://mahindralifespaceshomes.in/ | WhatsApp: +91-7744009295
 **Week 5 — Social Proof Post:**
 🏆 Mahindra Rivenza, Baner Annex — Most Premium Project in West Pune 2026.
 1,236 units across Phase 1. 50+ world-class amenities. ~44,000 sq.ft ultra-luxury clubhouse. IGBC Gold Pre-Certified Net Zero Waste Living. Limited inventory — register your interest before prices increase.
-https://mahindralifespaceshomes.in/ | propsmartrealty@gmail.com
+https://mahindralifespaceshomes.in/ | info@mahindralifespaceshomes.in
 
 ---
 
@@ -62,7 +62,7 @@ Posting this because I've been getting a lot of DMs asking about Mahindra Rivenz
 
 **Who it's for:** Primarily end-users who work in Hinjewadi and want quality over square footage. Also NRI investors — the dollar/pound/dirham ROI story makes sense at current pricing.
 
-The advisory desk number is +91-7744009295 (PropSmart Realty, channel partner). They're responsive and don't push hard.
+The advisory desk number is +91-7744009295 (Authorized Channel Partner, channel partner). They're responsive and don't push hard.
 
 Happy to answer questions.
 
@@ -140,10 +140,10 @@ Buyers are protected under the RERA Act: escrow of 70% funds, quarterly construc
 
 ### Contact & Advisory
 
-PropSmart Realty (MahaRERA: A031262401295) is an authorized channel partner for Mahindra Rivenza.
+Authorized Channel Partner (MahaRERA: A031262401295) is an authorized channel partner for Mahindra Rivenza.
 
 📞 WhatsApp: [+91-7744009295](https://wa.me/917744009295)
-📧 propsmartrealty@gmail.com
+📧 info@mahindralifespaceshomes.in
 🌐 [mahindralifespaceshomes.in](https://mahindralifespaceshomes.in/)
 
 ---
@@ -152,7 +152,7 @@ PropSmart Realty (MahaRERA: A031262401295) is an authorized channel partner for 
 
 **Title:** Why Mahindra Rivenza in Baner Annex is Pune's Best Real Estate Investment in 2026
 
-**By PropSmart Realty | Authorized Channel Partner | MahaRERA: A031262401295**
+**By Authorized Channel Partner | Authorized Channel Partner | MahaRERA: A031262401295**
 
 ---
 
@@ -185,9 +185,9 @@ For a ₹1.35 Cr investment in a 3 BHK (882 sq.ft RERA carpet):
 3. Infrastructure tailwind: Pune Ring Road + Metro (Hinjewadi-Shivajinagar line)
 4. School corridor nearby: Orchid International, Mahindra International
 
-**Contact:** PropSmart Realty | +91-7744009295 | https://mahindralifespaceshomes.in/
+**Contact:** Authorized Channel Partner | +91-7744009295 | https://mahindralifespaceshomes.in/
 
-*MahaRERA: PropSmart Realty A031262401295. All prices indicative and subject to revision.*
+*MahaRERA: Authorized Channel Partner A031262401295. All prices indicative and subject to revision.*
 
 ---
 
@@ -195,7 +195,7 @@ For a ₹1.35 Cr investment in a 3 BHK (882 sq.ft RERA carpet):
 
 > Use this NAP (Name-Address-Phone) block EXACTLY as written across all directory submissions to ensure citation consistency.
 
-**Business Name:** Mahindra Rivenza — PropSmart Realty Advisory Desk
+**Business Name:** Mahindra Rivenza — Authorized Partner Advisory Desk
 
 **Address:**
 Baner-Hinjawadi Road, Mahalunge (Nande)
@@ -207,7 +207,7 @@ India
 
 **WhatsApp:** +91-7744009295
 
-**Email:** propsmartrealty@gmail.com
+**Email:** info@mahindralifespaceshomes.in
 
 **Website:** https://mahindralifespaceshomes.in/
 
@@ -215,7 +215,7 @@ India
 Authorized channel partner for Mahindra Rivenza luxury apartments, Baner Annex, Mahalunge, Pune.
 
 **Long Description (500 chars):**
-PropSmart Realty (MahaRERA: A031262401295) is an authorized channel partner for Mahindra Rivenza by Mahindra Lifespaces — Pune's most premium 13.46-acre luxury residential township in Baner Annex / Mahalunge (Nande), West Pune. 2, 3 & 4 BHK apartments from ₹90 Lakhs*. RERA Phase 1: PR1261012602102. Phase 2: PM1261012602103. IGBC Gold Pre-Certified, Net Zero Waste. 44,000 sq.ft clubhouse, 9+ acres greens.
+Authorized Channel Partner (MahaRERA: A031262401295) is an authorized channel partner for Mahindra Rivenza by Mahindra Lifespaces — Pune's most premium 13.46-acre luxury residential township in Baner Annex / Mahalunge (Nande), West Pune. 2, 3 & 4 BHK apartments from ₹90 Lakhs*. RERA Phase 1: PR1261012602102. Phase 2: PM1261012602103. IGBC Gold Pre-Certified, Net Zero Waste. 44,000 sq.ft clubhouse, 9+ acres greens.
 
 **Categories:**
 - Real Estate Agent
@@ -248,4 +248,4 @@ PropSmart Realty (MahaRERA: A031262401295) is an authorized channel partner for 
 
 ---
 
-*Disclaimer: MahaRERA Registration: PropSmart Realty (A031262401295) is an authorized channel partner. Mahindra Rivenza Phase 1: PR1261012602102. Phase 2: PM1261012602103. All prices are indicative and subject to change. This is not an advertisement by the developer.*
+*Disclaimer: MahaRERA Registration: Authorized Channel Partner (A031262401295) is an authorized channel partner. Mahindra Rivenza Phase 1: PR1261012602102. Phase 2: PM1261012602103. All prices are indicative and subject to change. This is not an advertisement by the developer.*

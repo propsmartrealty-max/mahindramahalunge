@@ -4,6 +4,33 @@ import ProgrammaticHubDirectory from '../../components/ProgrammaticHubDirectory.
 
 const articles = [
   {
+    slug: 'mahindra-rivenza-igbc-gold-net-zero-biophilic-architecture-2026',
+    title: 'Mahindra Rivenza IGBC Gold & Net Zero Biophilic Architecture: 2026 Sustainability Dossier',
+    category: 'Sustainability & Green Tech',
+    date: 'Dec 2026 (Green Audit)',
+    readTime: '6 min read',
+    excerpt: 'Inside Mahindra Rivenza’s 13.46-acre biophilic master plan in Baner Annex, Mahalunge: 9+ acres of open greens, IGBC Gold pre-certification, Net Zero Waste & solar micro-grids.',
+    image: 'https://mahindralifespaceshomes.in/images/official/yoga-lawn-biophilic-gardens.webp'
+  },
+  {
+    slug: 'mahindra-rivenza-nri-investment-guide-fema-nre-nro-pune-2026',
+    title: 'Mahindra Rivenza NRI Investment Guide 2026: FEMA, NRE/NRO Repatriation & Pune ROI',
+    category: 'NRI Wealth Desk',
+    date: 'Dec 2026 (NRI Guide)',
+    readTime: '7 min read',
+    excerpt: 'Complete 2026 NRI real estate guide for Mahindra Rivenza Baner Annex, Pune: FEMA rules, NRE/NRO remittance, Power of Attorney, 4.5%–5.1% rental yield & MahaRERA escrow safety.',
+    image: 'https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp'
+  },
+  {
+    slug: 'mahindra-rivenza-clubhouse-44000-sqft-amenities-lifestyle-guide',
+    title: 'Mahindra Rivenza ~44,000 Sq.Ft. Clubhouse & 2.65 Lakh+ Sq.Ft. Amenities Guide',
+    category: 'Resort Lifestyle & Amenities',
+    date: 'Dec 2026 (Lifestyle Brief)',
+    readTime: '6 min read',
+    excerpt: 'Zone-by-zone walkthrough of Mahindra Rivenza’s ~44,000 sq.ft. grand clubhouse, sunken aqua bar pool, FIFA-standard futsal turf & 50+ resort amenities in Baner Annex.',
+    image: 'https://mahindralifespaceshomes.in/images/official/swimming-pool-sunken-aqua-bar.webp'
+  },
+  {
     slug: 'mahindra-rivenza-flagship-project-mahalunge-baner-annexe-pune',
     title: 'Mahindra Rivenza: Definitive 2026 Guide to Flagship Living in Mahalunge, Baner Annexe, Pune',
     category: 'Project Showcase',
@@ -293,11 +320,11 @@ const articles = [
   <div class="bg-charcoal-900 border-b border-white/5 py-4 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-3 items-center">
       <span class="text-stone-400 uppercase tracking-widest font-semibold text-[10px]">Filter Topics:</span>
-      <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 font-medium">All Research</span>
-      <span class="px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">PMRDA Planning</span>
-      <span class="px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">Price Trends & ROI</span>
-      <span class="px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">Location Comparisons</span>
-      <span class="px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">Mahindra Lifespaces Updates</span>
+      <button type="button" data-filter="all" class="article-filter-chip px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 font-medium cursor-pointer">All Research ({articles.length})</button>
+      <button type="button" data-filter="pmrda" class="article-filter-chip px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">PMRDA Planning</button>
+      <button type="button" data-filter="roi" class="article-filter-chip px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">Price Trends &amp; ROI</button>
+      <button type="button" data-filter="mahindra" class="article-filter-chip px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">Mahindra Rivenza</button>
+      <button type="button" data-filter="nri" class="article-filter-chip px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">NRI &amp; Finance</button>
     </div>
   </div>
 
@@ -379,4 +406,30 @@ const articles = [
 
   <!-- PROGRAMMATIC SEO DIRECTORY HUB -->
   <ProgrammaticHubDirectory />
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterChips = document.querySelectorAll('.article-filter-chip');
+      const cards = document.querySelectorAll('article.glass-card');
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const term = (chip.getAttribute('data-filter') || 'all').toLowerCase();
+          filterChips.forEach((c) => {
+            c.classList.remove('bg-gold-500/20', 'text-gold-400', 'border-gold-500/40');
+            c.classList.add('bg-white/5', 'text-stone-300', 'border-white/10');
+          });
+          chip.classList.remove('bg-white/5', 'text-stone-300', 'border-white/10');
+          chip.classList.add('bg-gold-500/20', 'text-gold-400', 'border-gold-500/40');
+          cards.forEach((card) => {
+            const text = (card.textContent || '').toLowerCase();
+            if (term === 'all' || text.includes(term)) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
 </Layout>

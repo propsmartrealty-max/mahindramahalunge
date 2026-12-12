@@ -18,4 +18,4 @@ The social centerpiece of the community is a landmark ~44,000 sq.ft. multi-level
 
 Explore the complete master layout and CAD specifications at the [Mahindra Rivenza Master Plan Showcase](https://mahindralifespaceshomes.in/master-plan/).
 
-*MahaRERA: PR1261012602102 | PropSmart Realty (A031262401295) | Advisory Helpline: +91 7744009295.*
+*MahaRERA: PR1261012602102 | Authorized Channel Partner (A031262401295) | Advisory Helpline: +91 7744009295.*

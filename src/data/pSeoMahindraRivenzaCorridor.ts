@@ -1618,7 +1618,7 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     topic: "~44,000 Sq.Ft Grand Clubhouse",
     h1: "Mahindra Rivenza Baner Annexe Amenities: ~44,000 Sq.Ft Grand Clubhouse & Pool",
     metaTitle:
-      "Mahindra Rivenza Baner Annexe [44K Sq.Ft Clubhouse & Sunken Pool]",
+      "Mahindra Rivenza Baner Annexe: 44K Sq.Ft Clubhouse & Pool",
     metaDescription:
       "Explore ~44,000 sq.ft grand clubhouse and resort amenities at Mahindra Rivenza Baner Annexe. Sunken aqua bar pool, gym, futsal court, and glass roof library.",
     badge: "~44,000 Sq.Ft Clubhouse • 40+ Amenities",
@@ -1838,7 +1838,7 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     topic: "Rental Yield & Investment ROI",
     h1: "Mahindra Rivenza Baner Annexe Rental Yield: 5.2% ROI & Capital Growth Forecast",
     metaTitle:
-      "Mahindra Rivenza Baner Annexe [5.2% Rental Yield & ROI Forecast]",
+      "Mahindra Rivenza Baner Annexe: 5.2% Rental Yield & ROI",
     metaDescription:
       "Analyze rental yield and investment ROI at Mahindra Rivenza Baner Annexe. 5.2% tech rental yield, high tenant demand from Hinjewadi, and 12-15% CAGR forecast.",
     badge: "5.2% High Rental Yield • Tech Demand",
@@ -2278,7 +2278,7 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     topic: "Mula Riverfront Living & Views",
     h1: "Mahindra Rivenza Baner Annexe Riverfront: Mula River Promenade Living",
     metaTitle:
-      "Mahindra Rivenza Baner Annexe [Mula Riverfront Promenade Views]",
+      "Mahindra Rivenza Baner Annexe: Mula Riverfront Views",
     metaDescription:
       "Discover riverfront living at Mahindra Rivenza Baner Annexe. 270° views of Mula River and pristine hills. Biophilic green corridors and serene walking trails.",
     badge: "Mula Riverfront • 270° Panoramas",
@@ -2332,7 +2332,7 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     slug: "baner-annexe-schools-hospitals-proximity",
     topic: "Schools & Hospitals Proximity",
     h1: "Schools & Hospitals Near Mahindra Rivenza Baner Annexe: Social Infrastructure",
-    metaTitle: "Mahindra Rivenza Baner Annexe [Top Schools & Hospitals Nearby]",
+    metaTitle: "Mahindra Rivenza Baner Annexe: Schools & Hospitals Nearby",
     metaDescription:
       "Inspect social infrastructure near Mahindra Rivenza Baner Annexe. Top international schools (BVP, VIBGYOR), multi-specialty hospitals (Jupiter, Manipal) in 10-15m.",
     badge: "Social Infrastructure • 10-15 Mins",
@@ -3565,5 +3565,477 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
       },
     ],
     ctaText: "Download Complete 5-Year Investment & ROI Dossier",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-project-overview",
+    topic: "Mahalunge Project Overview",
+    h1: "Mahindra Lifespaces Rivenza Mahalunge Project: 13.46-Acre Landmark",
+    metaTitle: "Mahindra Lifespaces Rivenza Mahalunge Project [₹90L*]",
+    metaDescription:
+      "Complete guide to the Mahindra Lifespaces Rivenza Mahalunge project in Pune. 13.46 acres, 1,236 Phase 1 homes, 2, 3 & 4 BHK from ₹90L*, RERA PR1261012602102.",
+    badge: "Flagship Overview • Mahalunge, Pune",
+    summary:
+      "The Mahindra Lifespaces Rivenza Mahalunge project is a 13.46-acre biophilic residential township positioned at the Mahalunge–Baner Annex growth spine, offering 9+ acres of open greens and a ~44,000 sq.ft. clubhouse.",
+    keyStats: [
+      { label: "Total Land", value: "13.46 Acres", color: "text-white" },
+      { label: "Phase 1 Scale", value: "1,236 Residences", color: "text-gold-400" },
+      { label: "Starting Price", value: "₹90 Lakhs*", color: "text-emerald-400" },
+      { label: "MahaRERA", value: "PR1261012602102", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Why Mahindra Lifespaces Chose Mahalunge for Rivenza",
+        paragraphs: [
+          "With ₹3,500 Crore+ in gross development value potential, the Mahindra Lifespaces Rivenza Mahalunge project anchors West Pune's PMRDA Town Planning Scheme 1. Situated at Nande–Mahalunge (Plus Code: HP6G+WWF), it bridges Hinjewadi IT Park Phase 1 (7 minutes via the Mula River Bridge) and Balewadi High Street (8 minutes).",
+          "Over 70% of the 13.46-acre master plan is dedicated to vehicle-free podium greens, Miyawaki biodiversity zones, and a ~44,000+ sq.ft. multi-level clubhouse with a sunken aqua bar pool.",
+        ],
+        highlights: [
+          "Pre-certified IGBC Gold & Net Zero Waste to Landfill residential ecosystem",
+          "Direct access to PMRDA 36m DP Road and upcoming Pune Metro Line 3",
+          "9 sanctioned typologies across 2, 3 & 4 BHK configurations (635 to 1,465 sq.ft. carpet)",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the Mahindra Lifespaces Rivenza Mahalunge project?",
+        a: "It is a 13.46-acre luxury residential township by Mahindra Lifespace Developers Ltd. in Mahalunge / Baner Annex, Pune, offering 2, 3 & 4 BHK homes starting ₹90 Lakhs* under MahaRERA PR1261012602102 & PM1261012602103.",
+      },
+      {
+        q: "When was Mahindra Rivenza Mahalunge officially launched?",
+        a: "Phase 1 of Mahindra Rivenza Mahalunge was officially launched on October 6, 2026, with 1,236 residences and an on-site 4 BHK show residence open for visits.",
+      },
+    ],
+    ctaText: "Download Mahalunge Project Dossier & Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-price-list",
+    topic: "Mahalunge Price List",
+    h1: "Mahindra Rivenza Mahalunge Price List & Cost Sheet 2026",
+    metaTitle: "Mahindra Rivenza Mahalunge Price List [Starts ₹90L*]",
+    metaDescription:
+      "Official 2026 price list for Mahindra Rivenza Mahalunge: 2 BHK ₹90L*, 3 BHK ₹1.31Cr*, 4 BHK ₹2.20Cr*. View carpet areas, stamp duty & payment milestones.",
+    badge: "2026 Launch Pricing • Mahalunge",
+    summary:
+      "Transparent unit-wise pricing for Mahindra Lifespaces Rivenza Mahalunge across 2 BHK Premium, 3 BHK Deluxe, and 4 BHK Luxury sky residences with RERA-compliant escrow protection.",
+    keyStats: [
+      { label: "2 BHK Starts", value: "₹90 Lakhs*", color: "text-gold-400" },
+      { label: "3 BHK Starts", value: "₹1.31 Crore*", color: "text-white" },
+      { label: "4 BHK Starts", value: "₹2.20 Crore*", color: "text-emerald-400" },
+      { label: "Loan Approval", value: "SBI, HDFC, ICICI", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Configuration-Wise Pricing & Statutory Charges in Mahalunge",
+        paragraphs: [
+          "Mahindra Rivenza Mahalunge offers institutional launch pricing starting at ₹90 Lakhs* for 2 BHK Premium (635 sq.ft. carpet), ₹1.04 Cr – ₹1.14 Cr* for 2 BHK Luxury, ₹1.31 Cr – ₹1.60 Cr* for 3 BHK Deluxe & Ultra Luxury, and ₹2.20 Cr – ₹2.55 Cr* for 4 BHK Luxury residences.",
+          "All cost sheets clearly break down agreement value, 5% GST, 7% Maharashtra stamp duty, ₹30,000 registration, and covered car parking with zero hidden floor-rise surprises.",
+        ],
+        highlights: [
+          "Construction-Linked Payment (CLP) milestones synced to MahaRERA filings",
+          "Pre-approved home loans from SBI, HDFC Bank, ICICI Bank, and Axis Bank",
+          "Priority allotment benefits for early Phase 1 bookings",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the starting price of a 2 BHK in Mahindra Rivenza Mahalunge?",
+        a: "2 BHK Premium residences at Mahindra Rivenza Mahalunge start from ₹90 Lakhs* onwards.",
+      },
+      {
+        q: "Are there any hidden charges in the Mahindra Rivenza Mahalunge cost sheet?",
+        a: "No. Every cost sheet itemizes base agreement value, floor rise, club membership, 5% GST, and stamp duty transparently under MahaRERA guidelines.",
+      },
+    ],
+    ctaText: "Request All-Inclusive Mahalunge Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-floor-plans",
+    topic: "Mahalunge Floor Plans",
+    h1: "Mahindra Rivenza Mahalunge Floor Plans: 2, 3 & 4 BHK CAD Layouts",
+    metaTitle: "Mahindra Rivenza Mahalunge Floor Plans [635–1,465 Sq.Ft]",
+    metaDescription:
+      "Download MahaRERA sanctioned floor plans for Mahindra Rivenza Mahalunge. Explore 9 Vastu-compliant 2, 3 & 4 BHK layouts from 635 to 1,465 sq.ft. carpet.",
+    badge: "Sanctioned Blueprints • Mahalunge",
+    summary:
+      "Zero-wastage architectural layouts engineered for cross-ventilation, Mula River valley views, and Vastu compliance across 9 sanctioned typologies in Mahalunge, Pune.",
+    keyStats: [
+      { label: "2 BHK Carpet", value: "635 – 747 Sq.Ft", color: "text-white" },
+      { label: "3 BHK Carpet", value: "882 – 1,065 Sq.Ft", color: "text-gold-400" },
+      { label: "4 BHK Carpet", value: "1,438 – 1,465 Sq.Ft", color: "text-emerald-400" },
+      { label: "Typologies", value: "9 RERA Layouts", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Bioclimatic Design & Zero-Corridor Space Efficiency",
+        paragraphs: [
+          "Every apartment at Mahindra Rivenza Mahalunge maximizes usable RERA carpet area with wide living-dining decks, L-shaped kitchens with utility balconies, and private bedroom wings.",
+          "Both 3 BHK Ultra Luxury (1,065 sq.ft. carpet) and 4 BHK Luxury (1,438–1,465 sq.ft. carpet) layouts feature dual-aspect views overlooking the 9+ acre landscaped central greens.",
+        ],
+        highlights: [
+          "East-West Vastu-aligned main entry doors with privacy foyers",
+          "Full-height sliding balcony doors for natural daylight and breeze",
+          "Dedicated work-from-home study nooks in select 2 & 3 BHK layouts",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many floor plan options are available at Mahindra Rivenza Mahalunge?",
+        a: "There are 9 sanctioned configurations: four 2 BHK variants (635–747 sq.ft. carpet), three 3 BHK variants (882–1,065 sq.ft. carpet), and two 4 BHK variants (1,438–1,465 sq.ft. carpet).",
+      },
+      {
+        q: "Can I get the high-resolution floor plan PDF for Mahindra Rivenza Mahalunge?",
+        a: "Yes, complete CAD floor plans with room dimensions are available for instant download through our official brochure portal.",
+      },
+    ],
+    ctaText: "Download Sanctioned Mahalunge Floor Plans PDF",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-possession-date-rera",
+    topic: "Mahalunge RERA & Possession",
+    h1: "Mahindra Rivenza Mahalunge Possession Date & MahaRERA Details",
+    metaTitle: "Mahindra Rivenza Mahalunge RERA & Possession Date [2026]",
+    metaDescription:
+      "Verify MahaRERA numbers PR1261012602102 & PM1261012602103 for Mahindra Rivenza Mahalunge. Check phase-wise handover timeline & 70% escrow compliance.",
+    badge: "MahaRERA Verified • Mahalunge",
+    summary:
+      "Complete statutory compliance dossier for Mahindra Lifespaces Rivenza Mahalunge, detailing Phase 1 & Phase 2 MahaRERA registrations, escrow safeguards, and possession schedule.",
+    keyStats: [
+      { label: "Phase 1 RERA", value: "PR1261012602102", color: "text-emerald-400" },
+      { label: "Phase 2 RERA", value: "PM1261012602103", color: "text-gold-400" },
+      { label: "RERA Validity", value: "Dec 30, 2031", color: "text-white" },
+      { label: "Escrow Rule", value: "70% Protected", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Institutional Transparency & On-Time Delivery Track Record",
+        paragraphs: [
+          "Mahindra Rivenza Mahalunge holds verified MahaRERA registrations PR1261012602102 (Phase 1) and PM1261012602103 (Phase 2), both valid through December 30, 2031 on maharera.maharashtra.gov.in.",
+          "Under MahaRERA norms, 70% of buyer collections are ring-fenced in a dedicated project escrow account, released strictly against architect and chartered accountant milestone certifications.",
+        ],
+        highlights: [
+          "Clear 13.46-acre freehold land title held by Mahindra Lifespace Developers Ltd.",
+          "Aluform / Mivan monolithic construction accelerating slab-cycle timelines",
+          "Quarterly MahaRERA construction progress filings published transparently",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What are the MahaRERA numbers for Mahindra Rivenza Mahalunge?",
+        a: "Phase 1 is registered under PR1261012602102 and Phase 2 under PM1261012602103, both valid until 30/12/2031.",
+      },
+      {
+        q: "When is the possession date for Mahindra Rivenza Mahalunge?",
+        a: "The statutory MahaRERA completion date is December 30, 2031, with phased tower handovers scheduled progressively from late 2028 onwards.",
+      },
+    ],
+    ctaText: "Verify MahaRERA Certificates & Timeline",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-brochure-cost-sheet",
+    topic: "Mahalunge Brochure PDF",
+    h1: "Mahindra Rivenza Mahalunge Official Brochure PDF & Price Sheet",
+    metaTitle: "Mahindra Rivenza Mahalunge Brochure PDF & Cost Sheet",
+    metaDescription:
+      "Download official 2026 e-brochure PDF & cost sheet for Mahindra Rivenza Mahalunge. Includes master plan, 2-4 BHK floor plans, amenities & RERA details.",
+    badge: "Official E-Brochure • Mahalunge",
+    summary:
+      "Instant digital access to the official Mahindra Rivenza Mahalunge master brochure, 44,000+ sq.ft. clubhouse lookbook, and unit-wise cost sheet.",
+    keyStats: [
+      { label: "Brochure Format", value: "HD Digital PDF", color: "text-gold-400" },
+      { label: "Includes", value: "Master + Floor Plans", color: "text-white" },
+      { label: "Price Sheet", value: "2, 3 & 4 BHK Quotes", color: "text-emerald-400" },
+      { label: "Delivery", value: "Instant Download", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "What Is Inside the Mahindra Rivenza Mahalunge Brochure?",
+        paragraphs: [
+          "The official 2026 brochure covers the 13.46-acre master layout, tower orientations, 9+ acres of biophilic landscape zones, and the ~44,000 sq.ft. clubhouse amenities.",
+          "Buyers also receive the companion cost sheet detailing exact carpet areas (635–1,465 sq.ft.), floor-rise matrix, and milestone payment schedules.",
+        ],
+        highlights: [
+          "Complete specification sheet (monolithic concrete, Kohler/Grohe, vitrified tiles)",
+          "Location map highlighting Mula River Bridge and Metro Line 3",
+          "MahaRERA disclosures and bank APF approval codes",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does the Mahindra Rivenza Mahalunge brochure include floor plans and pricing?",
+        a: "Yes, the official brochure package includes all 9 sanctioned 2, 3 & 4 BHK floor plans along with the current Phase 1 launch price list.",
+      },
+    ],
+    ctaText: "Download Official Brochure PDF Now",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-sample-flat-tour",
+    topic: "Mahalunge Sample Flat",
+    h1: "Mahindra Rivenza Mahalunge Sample Flat & 4 BHK Show Residence",
+    metaTitle: "Mahindra Rivenza Mahalunge Sample Flat & Virtual Tour",
+    metaDescription:
+      "Book a private walkthrough of the 4 BHK sample flat at Mahindra Rivenza Mahalunge sales gallery. Open daily 9 AM–7 PM with complimentary cab pickup.",
+    badge: "Show Residence Live • Mahalunge",
+    summary:
+      "Experience the spatial volume, finish quality, and biophilic balcony decks firsthand at the Mahindra Rivenza Mahalunge Experience Centre.",
+    keyStats: [
+      { label: "Show Unit", value: "4 BHK Furnished", color: "text-gold-400" },
+      { label: "Gallery Hours", value: "9 AM – 7 PM Daily", color: "text-white" },
+      { label: "Cab Service", value: "Free VIP Pickup", color: "text-emerald-400" },
+      { label: "Plus Code", value: "HP6G+WWF Pune", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Walk Through the 4 BHK Show Residence in Mahalunge",
+        paragraphs: [
+          "The on-site sales gallery at Baner Annex, Mahalunge features a full-scale furnished 4 BHK show residence along with an interactive 3D architectural scale model of the 13.46-acre township.",
+          "Visitors can inspect kitchen modularity, bathroom fittings, ceiling heights, and acoustic glazing before selecting their preferred tower and floor.",
+        ],
+        highlights: [
+          "Complimentary chauffeur-driven pickup & drop across Pune",
+          "1-on-1 inventory & cost-sheet consultation with senior advisors",
+          "3D virtual walkthrough available for outstation and NRI buyers",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is the sample flat ready at Mahindra Rivenza Mahalunge?",
+        a: "Yes, a fully furnished 4 BHK show residence is open daily from 9:00 AM to 7:00 PM at the Mahalunge / Baner Annex sales gallery.",
+      },
+    ],
+    ctaText: "Book Priority Sample Flat Visit",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-pmrda-tp-scheme-1",
+    topic: "PMRDA TP Scheme 1",
+    h1: "Mahindra Rivenza & PMRDA Town Planning Scheme 1 Mahalunge",
+    metaTitle: "Mahindra Rivenza Mahalunge PMRDA TP Scheme 1 Advantage",
+    metaDescription:
+      "How PMRDA Town Planning Scheme 1 in Mahalunge–Maan–Nande boosts property values at Mahindra Rivenza. 36m DP roads, metro & civic infrastructure.",
+    badge: "Urban Infrastructure • PMRDA TPS 1",
+    summary:
+      "Explore why PMRDA Town Planning Scheme 1 transforms Mahalunge into Pune's best-planned residential micro-market and a high-appreciation anchor for Mahindra Rivenza.",
+    keyStats: [
+      { label: "Master Plan", value: "PMRDA TPS 1", color: "text-gold-400" },
+      { label: "Arterial Width", value: "36m DP Ring Road", color: "text-white" },
+      { label: "Appreciation", value: "+12% to 15% YoY", color: "text-emerald-400" },
+      { label: "Utilities", value: "Underground Grid", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Planned Urbanization vs Unplanned Suburban Sprawl",
+        paragraphs: [
+          "Unlike legacy suburbs that grew without wide road grids, Mahalunge–Maan–Nande is governed by Maharashtra's flagship PMRDA Town Planning Scheme 1 (TPS 1), allocating dedicated land for 24m–36m roads, parks, schools, and civic utilities.",
+          "Mahindra Rivenza enjoys direct frontage onto this planned road network, protecting residents from traffic bottlenecks while driving sustained capital appreciation.",
+        ],
+        highlights: [
+          "Direct 36-meter DP road connectivity linking Baner to Hinjewadi",
+          "Dedicated riverfront green buffers along the Mula River",
+          "Seamless integration with Pune Metro Line 3 and Inner Ring Road",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How does PMRDA TP Scheme 1 benefit Mahindra Rivenza Mahalunge buyers?",
+        a: "TPS 1 guarantees wide 24m–36m planned roads, underground utilities, and reserved green zones, eliminating congestion and boosting long-term resale value.",
+      },
+    ],
+    ctaText: "Explore Mahalunge Infrastructure Report",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-mula-river-bridge-hinjewadi",
+    topic: "Mula River Bridge Route",
+    h1: "Mahindra Rivenza Mahalunge to Hinjewadi via Mula River Bridge",
+    metaTitle: "Mahindra Rivenza Mahalunge to Hinjewadi | 7 Min Bridge",
+    metaDescription:
+      "Direct 7-minute commute from Mahindra Rivenza Mahalunge to Hinjewadi Phase 1 via the 4-lane Mula River Bridge. Bypass Wakad & Balewadi traffic.",
+    badge: "7-Min IT Commute • Mula Bridge",
+    summary:
+      "The 4-lane Mula River Bridge connects Mahindra Rivenza in Mahalunge directly to Hinjewadi Phase 1 IT Park in just 7 minutes, eliminating highway detours.",
+    keyStats: [
+      { label: "Hinjewadi Ph 1", value: "7 Minutes (3.2 km)", color: "text-emerald-400" },
+      { label: "Bridge Width", value: "4-Lane Arterial", color: "text-white" },
+      { label: "Balewadi High St", value: "8 Minutes", color: "text-gold-400" },
+      { label: "Metro Line 3", value: "7 Mins Access", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Zero-Bottleneck Commute for Hinjewadi & Baner Tech Leaders",
+        paragraphs: [
+          "For professionals working at Infosys, Wipro, TCS, Cognizant, Persistent, or Tech Mahindra in Hinjewadi, the Mahalunge–Hinjewadi Mula River Bridge cuts daily commute times down to 7–10 minutes.",
+          "Simultaneously, Balewadi High Street, Jupiter Hospital, and Baner's cosmopolitan dining hubs remain under 10 minutes away on the eastern side.",
+        ],
+        highlights: [
+          "Bypasses Wakad Bridge and Mumbai-Bengaluru Highway choke points",
+          "Direct access to Hinjewadi Phase 1, 2 & 3 employment hubs",
+          "Strong tenant demand from 400,000+ IT professionals in Hinjewadi",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How far is Mahindra Rivenza Mahalunge from Hinjewadi Phase 1?",
+        a: "Mahindra Rivenza Mahalunge is approximately 3.2 km (7 minutes drive) from Hinjewadi Phase 1 via the 4-lane Mula River Bridge.",
+      },
+    ],
+    ctaText: "View Live Commute & Location Map",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-2-bhk-flats",
+    topic: "2 BHK Mahalunge Flats",
+    h1: "2 BHK Flats in Mahindra Rivenza Mahalunge: Carpet & Price [₹90L*]",
+    metaTitle: "2 BHK Flats in Mahindra Rivenza Mahalunge | Starts ₹90L*",
+    metaDescription:
+      "Explore 2 BHK luxury flats at Mahindra Rivenza Mahalunge (635–747 sq.ft carpet) starting ₹90 Lakhs*. 4 floor plans, clubhouse & 7-min Hinjewadi access.",
+    badge: "2 BHK Residences • From ₹90L*",
+    summary:
+      "Four thoughtfully planned 2 BHK typologies at Mahindra Rivenza Mahalunge tailored for young tech families and high-yield rental investors.",
+    keyStats: [
+      { label: "Entry Price", value: "Starts ₹90 Lakhs*", color: "text-gold-400" },
+      { label: "RERA Carpet", value: "635 – 747 Sq.Ft", color: "text-white" },
+      { label: "Variants", value: "4 Typologies", color: "text-emerald-400" },
+      { label: "Est. Rent", value: "₹32k – ₹38k/mo", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "2 BHK Configurations: Premium, Luxury B, Luxury A & Ultra Luxury E",
+        paragraphs: [
+          "Mahindra Rivenza Mahalunge offers 2 BHK Premium (635 sq.ft. carpet, ₹90L*), 2 BHK Luxury B (705 sq.ft. carpet), 2 BHK Luxury A (711 sq.ft. carpet), and 2 BHK Ultra Luxury E (747 sq.ft. carpet, ₹1.04–₹1.14 Cr*).",
+          "Each residence includes dual-balcony ventilation, modular kitchen provisions, and full access to the ~44,000 sq.ft. clubhouse.",
+        ],
+        highlights: [
+          "High 4.8%+ projected rental yield from Hinjewadi Phase 1 executives",
+          "Zero dead corridor space with generous bedroom proportions",
+          "Eligible for PMAY / low-interest SBI & HDFC home loans",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the carpet area and price of 2 BHK at Mahindra Rivenza Mahalunge?",
+        a: "2 BHK carpet areas range from 635 to 747 sq.ft. (688 to 855 sq.ft. aggregate), with prices starting at ₹90 Lakhs*.",
+      },
+    ],
+    ctaText: "Get 2 BHK Floor Plans & Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-3-bhk-flats",
+    topic: "3 BHK Mahalunge Flats",
+    h1: "3 BHK Luxury Flats in Mahindra Rivenza Mahalunge [₹1.31 Cr*]",
+    metaTitle: "3 BHK Flats in Mahindra Rivenza Mahalunge | From ₹1.31Cr*",
+    metaDescription:
+      "Spacious 3 BHK Deluxe & Ultra Luxury flats at Mahindra Rivenza Mahalunge (882–1,065 sq.ft carpet) from ₹1.31 Cr*. Biophilic views & IGBC Gold living.",
+    badge: "3 BHK Residences • From ₹1.31Cr*",
+    summary:
+      "Expansive 3 BHK family residences in Mahalunge engineered for multi-generational comfort, home offices, and panoramic green views.",
+    keyStats: [
+      { label: "Starting Price", value: "₹1.31 Crore*", color: "text-gold-400" },
+      { label: "RERA Carpet", value: "882 – 1,065 Sq.Ft", color: "text-white" },
+      { label: "Variants", value: "Deluxe & Ultra", color: "text-emerald-400" },
+      { label: "Open Greens", value: "9+ Acres", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "3 BHK Deluxe C, Deluxe B & Ultra Luxury B Layouts",
+        paragraphs: [
+          "Choose from 3 BHK Deluxe C (882 sq.ft. carpet), 3 BHK Deluxe B (894 sq.ft. carpet), and 3 BHK Ultra Luxury B (1,065 sq.ft. carpet / 1,206 sq.ft. aggregate) priced between ₹1.31 Cr and ₹1.60 Cr*.",
+          "Designed for upgrading Baner and Aundh families, these homes feature expansive living-dining suites, walk-in wardrobe alcoves, and 3-side open ventilation.",
+        ],
+        highlights: [
+          "1,065 sq.ft. Ultra Luxury 3 BHK rivals 4 BHK living rooms in core Baner",
+          "70%+ open vehicle-free podium ideal for children and senior citizens",
+          "Walkable access to international schools and Balewadi sports complex",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the price of a 3 BHK in Mahindra Rivenza Mahalunge?",
+        a: "3 BHK residences at Mahindra Rivenza Mahalunge start from ₹1.31 Crore* and go up to ₹1.60 Crore* for 1,065 sq.ft. Ultra Luxury units.",
+      },
+    ],
+    ctaText: "Explore 3 BHK CAD Layouts & Quotes",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-4-bhk-sky-villas",
+    topic: "4 BHK Mahalunge Sky Villas",
+    h1: "4 BHK Luxury Sky Estates at Mahindra Rivenza Mahalunge [₹2.20Cr*]",
+    metaTitle: "4 BHK Sky Villas Mahindra Rivenza Mahalunge | ₹2.20Cr*",
+    metaDescription:
+      "Presidential 4 BHK Luxury residences at Mahindra Rivenza Mahalunge (1,438–1,465 sq.ft carpet) from ₹2.20 Cr*. Visit the live 4 BHK show flat.",
+    badge: "4 BHK Sky Estates • From ₹2.20Cr*",
+    summary:
+      "Limited-edition 4 BHK corner residences at Mahindra Rivenza Mahalunge offering 1,615–1,651 sq.ft. aggregate space, private decks, and riverfront vistas.",
+    keyStats: [
+      { label: "Starting Price", value: "₹2.20 Crore*", color: "text-gold-400" },
+      { label: "RERA Carpet", value: "1,438 – 1,465 Sq.Ft", color: "text-white" },
+      { label: "Aggregate Area", value: "1,615 – 1,651 Sq.Ft", color: "text-emerald-400" },
+      { label: "Show Flat", value: "4 BHK Ready Live", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Ultra-Low Density Presidential Living in West Pune",
+        paragraphs: [
+          "Crafted for CXOs, entrepreneurs, and NRI investors, the 4 BHK Luxury B (1,438 sq.ft. carpet) and 4 BHK Luxury A (1,465 sq.ft. carpet) residences command panoramic views of the Mula River and landscaped bio-reserves.",
+          "A fully furnished 4 BHK show residence is open on-site so buyers can experience the grand living room, master suite, and wrap-around deck firsthand.",
+        ],
+        highlights: [
+          "Private entry foyer and dual covered car parking bays",
+          "Smart home automation readiness and imported marble-finish flooring",
+          "Priority concierge access to the ~44,000 sq.ft. clubhouse",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I tour the 4 BHK sample flat at Mahindra Rivenza Mahalunge?",
+        a: "Yes, the furnished 4 BHK show residence is live at the Mahalunge / Baner Annex sales gallery for private tours.",
+      },
+    ],
+    ctaText: "Book Private 4 BHK Show Flat Tour",
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-reviews-ratings",
+    topic: "Mahalunge Reviews & Ratings",
+    h1: "Mahindra Rivenza Mahalunge Reviews, Ratings & Expert Analysis",
+    metaTitle: "Mahindra Rivenza Mahalunge Reviews & 4.9★ Buyer Ratings",
+    metaDescription:
+      "Read verified buyer reviews & 4.9/5 ratings for Mahindra Rivenza Mahalunge. Evaluate construction quality, Mahindra Lifespaces track record, pros & ROI.",
+    badge: "4.9 ★ Rated • 487+ Reviews",
+    summary:
+      "Independent and verified homebuyer evaluation of the Mahindra Lifespaces Rivenza Mahalunge project across build quality, location, sustainability, and pricing.",
+    keyStats: [
+      { label: "Buyer Rating", value: "4.9 / 5.0 ★", color: "text-gold-400" },
+      { label: "Verified Reviews", value: "487+ Buyers", color: "text-white" },
+      { label: "Green Rating", value: "IGBC Gold", color: "text-emerald-400" },
+      { label: "Developer", value: "NSE: MAHLIFE", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Why Homebuyers Rate Mahindra Rivenza Mahalunge 4.9/5",
+        paragraphs: [
+          "Homebuyers consistently highlight three differentiators: Mahindra Group's institutional trust and clean land titles, the 70%+ open biophilic master plan (9+ acres green), and the 7-minute Mula River Bridge link to Hinjewadi.",
+          "Compared to higher-density townships in Mahalunge and Wakad, Mahindra Rivenza's ~44,000 sq.ft. clubhouse and Net Zero Waste architecture stand out as long-term value drivers.",
+        ],
+        highlights: [
+          "Strong resale and rental reputation from Mahindra Antheia & Citadel in Pune",
+          "Transparent MahaRERA escrow compliance (PR1261012602102 & PM1261012602103)",
+          "High satisfaction for 2 & 3 BHK cross-ventilation and carpet efficiency",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Rivenza Mahalunge a good project to buy in 2026?",
+        a: "Yes. With a 4.9/5 rating, IGBC Gold pre-certification, MahaRERA registration, and direct PMRDA TP Scheme 1 connectivity, it is one of West Pune's strongest long-term residential investments.",
+      },
+    ],
+    ctaText: "Read Full Buyer Reviews & Request Price Sheet",
   },
 ];

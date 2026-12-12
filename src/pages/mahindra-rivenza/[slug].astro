@@ -24,6 +24,14 @@ const pageSchema = {
       "@type": "Product",
       "@id": `https://mahindralifespaceshomes.in/mahindra-rivenza/${item.slug}/#project`,
       "name": `Mahindra Rivenza - ${item.topic}`,
+      "alternateName": [
+        "Mahindra Lifespaces Rivenza Mahalunge Project",
+        "Mahindra Lifespaces Rivenza Mahalunge",
+        "Mahindra Rivenza Mahalunge",
+        "Mahindra Rivenza Baner Annex"
+      ],
+      "url": `https://mahindralifespaceshomes.in/mahindra-rivenza/${item.slug}/`,
+      "sku": `MR-${item.slug.toUpperCase().slice(0, 24)}`,
       "description": item.metaDescription,
       "brand": {
         "@type": "Brand",
@@ -52,7 +60,7 @@ const pageSchema = {
       "@type": "RealEstateAgent",
       "@id": `https://mahindralifespaceshomes.in/mahindra-rivenza/${item.slug}/#agent`,
       "name": "Mahindra Rivenza Advisory Desk",
-      "legalName": "PropSmart Realty",
+      "legalName": "Authorized Channel Partner",
       "telephone": "+91 7744009295",
       "url": "https://mahindralifespaceshomes.in/",
       "areaServed": [
@@ -104,7 +112,7 @@ const pageSchema = {
 <Layout
   title={item.metaTitle}
   description={item.metaDescription}
-  keywords={`mahindra rivenza ${item.slug.replace(/-/g, ' ')}, mahindra rivenza baner annex, mahindra rivenza mahalunge, mahindra lifespaces baner annex, mahindra rivenza pune`}
+  keywords={`mahindra lifespaces rivenza mahalunge project, mahindra rivenza ${item.slug.replace(/-/g, ' ')}, mahindra rivenza mahalunge, mahindra rivenza baner annex, mahindra lifespaces mahalunge, mahindra rivenza pune`}
   canonical={`https://mahindralifespaceshomes.in/mahindra-rivenza/${item.slug}/`}
   customSchema={pageSchema}
 >
@@ -239,11 +247,11 @@ const pageSchema = {
                 <span class="text-emerald-400 font-mono">Phase 1 Live</span>
               </div>
               <ul class="text-[11px] text-stone-300 space-y-1.5 pt-1">
-                <li>• <strong>Master Development:</strong> 13.46 Acres in Baner Annex</li>
+                <li>• <strong>Master Development:</strong> 13.46 Acres in Mahalunge, Baner Annex</li>
                 <li>• <strong>Greens & Biodiversity:</strong> 9+ Acres (70%+ Open)</li>
                 <li>• <strong>Grand Clubhouse:</strong> ~44,000 Sq.Ft. with Sunken Aqua Bar</li>
-                <li>• <strong>Typologies:</strong> Luxury 2, 3 & 4 BHK Residences</li>
-                <li>• <strong>MahaRERA Registration:</strong> PR1261012602102</li>
+                <li>• <strong>Typologies:</strong> Luxury 2, 3 &amp; 4 BHK (Starts ₹90L*)</li>
+                <li>• <strong>MahaRERA:</strong> PR1261012602102 &amp; PM1261012602103</li>
               </ul>
             </div>
 
@@ -297,27 +305,61 @@ const pageSchema = {
         ))}
       </div>
 
+      <!-- Related Mahalunge & Rivenza Deep-Dive Mesh -->
+      <div class="pt-6 border-t border-white/10">
+        <div class="text-[11px] uppercase tracking-widest text-gold-400 font-bold text-center mb-4">
+          Explore More Mahindra Rivenza Mahalunge Guides
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {rievenzaCorridorData
+            .filter((d) => d.slug !== item.slug)
+            .slice(-6)
+            .map((rel) => (
+              <a
+                href={`/mahindra-rivenza/${rel.slug}/`}
+                class="p-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold-500/40 text-xs text-stone-300 hover:text-gold-300 transition-all truncate"
+              >
+                {rel.topic} →
+              </a>
+            ))}
+        </div>
+      </div>
+
       <!-- Quick Nav Cluster -->
-      <div class="pt-8 text-center flex flex-wrap items-center justify-center gap-4">
+      <div class="pt-6 text-center flex flex-wrap items-center justify-center gap-4">
         <a
           href="/mahindra-rivenza/"
           class="inline-flex items-center space-x-2 text-xs text-gold-400 hover:text-gold-300 transition-colors font-semibold uppercase tracking-wider"
         >
-          <span>← Back to Mahindra Rivenza Hub</span>
+          <span>← Mahindra Rivenza Hub</span>
         </a>
         <span class="text-stone-600">•</span>
         <a
-          href="/baner-annex/"
+          href="/mahalunge-pune/"
           class="inline-flex items-center space-x-2 text-xs text-stone-300 hover:text-gold-300 transition-colors font-semibold uppercase tracking-wider"
         >
-          <span>Baner Annex Guide →</span>
+          <span>Mahalunge Pune Guide →</span>
         </a>
         <span class="text-stone-600">•</span>
         <a
-          href="/pune-real-estate/"
+          href="/pricing/"
           class="inline-flex items-center space-x-2 text-xs text-stone-300 hover:text-gold-300 transition-colors font-semibold uppercase tracking-wider"
         >
-          <span>Pune Real Estate Dominance →</span>
+          <span>Price List &amp; Cost Sheet →</span>
+        </a>
+        <span class="text-stone-600">•</span>
+        <a
+          href="/floor-plans/"
+          class="inline-flex items-center space-x-2 text-xs text-stone-300 hover:text-gold-300 transition-colors font-semibold uppercase tracking-wider"
+        >
+          <span>CAD Floor Plans →</span>
+        </a>
+        <span class="text-stone-600">•</span>
+        <a
+          href="/rera/"
+          class="inline-flex items-center space-x-2 text-xs text-stone-300 hover:text-gold-300 transition-colors font-semibold uppercase tracking-wider"
+        >
+          <span>MahaRERA Disclosures →</span>
         </a>
       </div>
 

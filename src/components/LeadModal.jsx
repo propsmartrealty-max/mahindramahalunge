@@ -107,7 +107,7 @@ export default function LeadModal() {
         UtmTerm: urlParams.get('utm_term') || 'None',
       };
 
-      // Asynchronously send lead notification to propsmartrealty@gmail.com via FormSubmit
+      // Asynchronously send lead notification via same-origin edge proxy
       try {
         const postData = {
           _subject: `New Lead: Mahindra Rivenza - ${formData.name} (${formData.configuration})`,
@@ -127,7 +127,7 @@ export default function LeadModal() {
           postData._replyto = formData.email;
         }
 
-        fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+        fetch('/api/lead-submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

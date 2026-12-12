@@ -23,4 +23,4 @@ Hinjewadi employs over 400,000 IT, engineering, and GCC professionals. Due to se
 
 For overseas consultation and virtual video walkthroughs, visit the [Mahindra Rivenza Global NRI Portal](https://mahindralifespaceshomes.in/nri/) or connect with the senior advisory team at `+91 7744009295`.
 
-*MahaRERA: Phase 1 PR1261012602102 | PropSmart Realty (MahaRERA Agent: A031262401295).*
+*MahaRERA: Phase 1 PR1261012602102 | Authorized Channel Partner (MahaRERA Agent: A031262401295).*

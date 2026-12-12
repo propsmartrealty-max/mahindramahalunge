@@ -20,7 +20,7 @@ This strategy document governs the programmatic syndication, organic SEO archite
 | **Sustainability Rating** | Pre-Certified IGBC Gold & Net Zero Waste | Indian Green Building Council (IGBC) |
 | **MahaRERA Phase 1** | `PR1261012602102` (Valid to 30/12/2031) | https://maharera.maharashtra.gov.in |
 | **MahaRERA Phase 2** | `PM1261012602103` (Valid to 30/12/2031) | https://maharera.maharashtra.gov.in |
-| **Authorized Agent** | PropSmart Realty (RERA: `A031262401295`) | +91 7744009295 |
+| **Authorized Agent** | Authorized Channel Partner (RERA: `A031262401295`) | +91 7744009295 |
 
 ---
 

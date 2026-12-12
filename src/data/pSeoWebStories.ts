@@ -392,7 +392,7 @@ export const webStoriesData: WebStoryItem[] = [
       "Pune Real Estate Home Buyers Guide 2026: Stamp Duty, RERA & Bank Loans",
     metaTitle: "Pune Home Buyers Guide 2026 | Stamp Duty, RERA & Loans",
     metaDescription:
-      "Essential guide for Pune real estate buyers in 2026. Calculate 7% stamp duty, understand MahaRERA escrow protections, home loan eligibility & possession checklists.",
+      "Essential 2026 Pune home buyers guide: 7% stamp duty, MahaRERA escrow protections, home loan eligibility, and possession checklists.",
     posterPortrait:
       "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=720&q=80",
     posterSquare:

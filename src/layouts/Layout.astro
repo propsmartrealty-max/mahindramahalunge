@@ -13,29 +13,59 @@ interface Props {
   image?: string;
   customSchema?: any;
   noindex?: boolean;
+  noindexFollow?: boolean;
 }
 
 const {
-  title = "Mahindra Rivenza Mahalunge | Baner Annexe, Pune | ₹90L*",
-  description = "Mahindra Rivenza by Mahindra Lifespaces at Baner Annex, Mahalunge, Pune. 13.46-acre master development with luxury 2, 3 & 4 BHK residences starting ₹90 Lakhs*. MahaRERA PR1261012602102.",
+  title: rawTitle = "Mahindra Lifespaces Rivenza Mahalunge | Pune | ₹90L*",
+  description: rawDescription = "Mahindra Lifespaces Rivenza Mahalunge project at Baner Annex, Pune. 13.46-acre township with 2, 3 & 4 BHK homes from ₹90L*. MahaRERA PR1261012602102.",
   keywords,
   canonical,
   image,
   customSchema = null,
   noindex = false,
+  noindexFollow = false,
 } = Astro.props;
+
+function clampTitle(input: string, max = 60): string {
+  const clean = input.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max);
+  const lastSpace = sliced.lastIndexOf(" ");
+  let base = (lastSpace > 28 ? sliced.slice(0, lastSpace) : sliced).replace(/[\s|\-:,[(&]+$/, "");
+  // Never leave an unclosed '[' in the title
+  const openBracket = base.lastIndexOf("[");
+  const closeBracket = base.lastIndexOf("]");
+  if (openBracket > closeBracket) {
+    base = base.slice(0, openBracket).replace(/[\s|\-:,(&]+$/, "");
+  }
+  return base || sliced;
+}
+
+function clampDescription(input: string, max = 155): string {
+  const clean = input.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const base = (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(/[\s.,;:|\-–—]+$/, "");
+  return `${base}.`;
+}
+
+const title = clampTitle(rawTitle, 60);
+const description = clampDescription(rawDescription, 155);
 
 const defaultImage = "https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp";
 const metaImage = image || defaultImage;
 
-const defaultKeywords = "Mahindra Rivenza, Mahindra Rivenze, Mahindra Riveza, Mahindra Rivenza Pune, Mahindra Rivenze Pune, Mahindra Riveza Pune, Mahindra Rivenza Mahalunge, Mahindra Rivenze Mahalunge, Mahindra Riveza Mahalunge, Mahindra Rivenza Baner Annex, Mahindra Rivenze Baner Annex, Mahindra Riveza Baner Annex, Mahindra Lifespaces Pune, Mahindra Pune Projects, Mahindra Citadel Pimpri, Mahindra IvyLush Kharadi, Mahindra Happinest Tathawade, Mahindra Antheia Pimpri, Mahindra Centralis, Mahindra Nestalgia, Mahindra L'Artista Sopan Baug, Mahindra Woods Pimpri, 2 BHK Mahindra Rivenza, 3 BHK Mahindra Rivenza, 4 BHK Mahindra Rivenza, flats in Mahalunge Pune, flats in Baner Annex, Mahindra flats in Pune";
+const defaultKeywords = "Mahindra Lifespaces Rivenza Mahalunge Project, Mahindra Lifespaces Rivenza Mahalunge, Mahindra Lifespaces Rivenza, Mahindra Rivenza Mahalunge Project, Mahindra Rivenza, Mahindra Rivenza Pune, Mahindra Rivenza Mahalunge, Mahindra Rivenza Baner Annex, Mahindra Lifespaces Pune, Mahindra Pune Projects, Mahindra Citadel Pimpri, Mahindra IvyLush Kharadi, Mahindra Happinest Tathawade, Mahindra Antheia Pimpri, 2 BHK Mahindra Rivenza, 3 BHK Mahindra Rivenza, 4 BHK Mahindra Rivenza, flats in Mahalunge Pune, flats in Baner Annex";
 const metaKeywords = keywords || defaultKeywords;
 
 // Ensure strictly normalized canonical URLs (https apex, no www, trailing slash) matching Google Search Console sitemap standards
 const siteOrigin = "https://mahindralifespaceshomes.in";
 const rawPath = Astro.url.pathname.replace(/\/+$/, "");
 const path = rawPath === "/index.html" ? "" : rawPath;
-const isNoindex = noindex || path === "/404" || path === "/404.html";
+const isNoindex = noindex || noindexFollow || path === "/404" || path === "/404.html";
+const robotsDirective = (noindex || path === "/404" || path === "/404.html") ? "noindex, nofollow" : "noindex, follow";
 
 function normalizeCanonical(input?: string): string {
   if (!input) {
@@ -329,61 +359,18 @@ const baseSchema = {
       "@id": "https://mahindralifespaceshomes.in/#project",
       "name": "Mahindra Rivenza",
       "alternateName": [
-        "Mahindra Rivenza Pune",
-        "Mahindra and Mahindra Rivenza",
-        "Mahindra & Mahindra Rivenza",
-        "Mahindra and Mahindra Rivenza Banner Annexe",
-        "Mahindra and Mahindra Rivenza Baner Annexe",
-        "Mahindra and Mahindra Rivenza Mahalunge",
-        "Mahindra & Mahindra Rivenza Banner Annexe",
-        "Mahindra & Mahindra Rivenza Mahalunge",
-        "Mahindra Rivenza Banner Annexe",
-        "Mahindra Rivenza Banner Annex",
-        "Mahindra Rivenza Baner Annexe",
-        "Mahindra Banner Annexe",
-        "Mahindra Banner Annex",
-        "Mahindra Baner Annexe",
-        "Mahinra Rivenza",
-        "Mahinra Mahalunge",
-        "Mahinra Banner Annexe",
-        "Mahinra Baner Annex",
-        "Mahinra Pune",
-        "Mahinra Lifespaces",
-        "Mahindra & Mahindra Lifespaces",
-        "Mahindra and Mahindra Lifespaces",
-        "Mahindra Rivenze",
-        "Mahindra Riveza",
-        "Mahinfra Revenza",
-        "Mahinfra Rivenze",
-        "Mahinfra Rivenza",
-        "Mahindra Revenza",
-        "Mahindra Revenze",
-        "Mahinfra Revenza Pune",
-        "Mahinfra Rivenza Pune",
-        "Mahindra Revenza Pune",
-        "Mahindra Rivenze Pune",
-        "Mahindra Riveza Pune",
-        "Mahindra Rivenze Mahalunge",
-        "Mahindra Riveza Mahalunge",
-        "Mahinfra Revenza Mahalunge",
-        "Mahindra Revenza Mahalunge",
-        "Mahindra Rivenze Baner Annex",
-        "Mahindra Riveza Baner Annex",
-        "Mahinfra Revenza Baner Annex",
-        "Mahindra Revenza Baner Annex",
-        "Mahindra Rivenza Baner Annex",
+        "Mahindra Lifespaces Rivenza Mahalunge Project",
+        "Mahindra Lifespaces Rivenza Mahalunge",
+        "Mahindra Rivenza Mahalunge Project",
+        "Mahindra Lifespaces Mahalunge Project",
         "Mahindra Rivenza Mahalunge",
-        "Mahindra Lifespaces Rivenza",
-        "Mahindra Mahalunge",
-        "Mahinfra Mahalunge",
+        "Mahindra Rivenza Baner Annex",
+        "Mahindra Rivenza Baner Annexe",
+        "Mahindra Rivenza Pune",
         "Mahindra Lifespaces Mahalunge",
-        "Mahinfra Lifespaces",
-        "Mahindra Lifespaces Mahalunge Pune",
-        "Mahindra Mahalunge Pune",
+        "Mahindra Lifespaces Rivenza",
         "Mahindra Rivenza Phase 1",
-        "Mahindra Rivenza Phase 2",
-        "Mahindra New Launch Mahalunge",
-        "Mahindra 13.46 Acres Mahalunge"
+        "Mahindra Rivenza Phase 2"
       ],
       "description": "Mahindra Rivenza by Mahindra Lifespaces is the most premium 13.46-acre master development and luxury benchmark in Baner Annex / Mahalunge, off Baner-Hinjawadi Road, West Pune. Features 9+ acres of landscaped greens, 2.65 Lakh+ sq.ft amenity spaces including ~44,000 sq.ft ultra-luxury clubhouse with sunken aqua bar pool, and luxury 2, 3 & 4 BHK residences starting ₹90 Lakhs*. Phase 1 (1,236 units) RERA PR1261012602102; Phase 2 RERA PM1261012602103.",
       "slogan": "The Most Premium Residential Landmark in Baner Annex & Pune Real Estate",
@@ -407,7 +394,7 @@ const baseSchema = {
       "paymentAccepted": "Bank Transfer, Cheque, Home Loan, NRE/NRO Remittance",
       "hasMap": "https://www.google.com/maps/place/Mahindra+Rivenza/@18.5623125,73.7273125,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2bd23899c4255:0xd1c64c7ae74e9a5!8m2!3d18.5623125!4d73.7273125!16s%2Fg%2F11ysgj1zl9",
       "map": "https://www.google.com/maps/place/Mahindra+Rivenza/@18.5623125,73.7273125,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2bd23899c4255:0xd1c64c7ae74e9a5!8m2!3d18.5623125!4d73.7273125!16s%2Fg%2F11ysgj1zl9",
-      "keywords": "Mahindra Rivenza, most premium project in Baner Annex, most luxury project in Pune, luxury apartments in Pune, luxury flats in Baner Annex, ultra luxury 3 BHK in Pune, presidential 4 BHK sky villas Pune, best residential project in West Pune, flats in Mahalunge Pune, premium gated community Pune",
+      "keywords": "Mahindra Lifespaces Rivenza Mahalunge Project, Mahindra Lifespaces Rivenza, Mahindra Rivenza Mahalunge, Mahindra Rivenza, most premium project in Baner Annex, most luxury project in Pune, luxury apartments in Pune, luxury flats in Baner Annex, ultra luxury 3 BHK in Pune, presidential 4 BHK sky villas Pune, best residential project in West Pune, flats in Mahalunge Pune, premium gated community Pune",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "HP6G+WWF Baner Annex, off Baner-Hinjawadi Road, Pune, Nande",
@@ -631,9 +618,9 @@ const baseSchema = {
       "@type": ["RealEstateAgent", "LocalBusiness"],
       "@id": "https://mahindralifespaceshomes.in/#agent",
       "name": "Mahindra Rivenza Partner Advisory Desk",
-      "legalName": "PropSmart Realty",
+      "legalName": "Authorized Channel Partner",
       "alternateName": [
-        "PropSmart Realty",
+        "Authorized Channel Partner",
         "Mahindra Rivenza Advisory Desk",
         "Mahindra Rivenza Experience Center"
       ],
@@ -791,16 +778,8 @@ const baseSchema = {
       <>
         <link rel="canonical" href={canonicalUrl} />
 
-        <!-- Google Global & Multi-Region NRI Targeting Hreflang Tags -->
+        <!-- Google Regional & Default Hreflang Tags -->
         <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-US" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-GB" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-AE" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-SG" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-CA" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-AU" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-QA" href={canonicalUrl} />
-        <link rel="alternate" hreflang="en-SA" href={canonicalUrl} />
         <link rel="alternate" hreflang="en" href={canonicalUrl} />
         <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
@@ -818,14 +797,14 @@ const baseSchema = {
     <meta name="revisit-after" content="1 days" />
     {isNoindex ? (
       <>
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="googlebot" content="noindex, nofollow" />
-        <meta name="bingbot" content="noindex, nofollow" />
-        <meta name="slurp" content="noindex, nofollow" />
-        <meta name="duckduckbot" content="noindex, nofollow" />
-        <meta name="yandex" content="noindex, nofollow" />
-        <meta name="baiduspider" content="noindex, nofollow" />
-        <meta name="applebot" content="noindex, nofollow" />
+        <meta name="robots" content={robotsDirective} />
+        <meta name="googlebot" content={robotsDirective} />
+        <meta name="bingbot" content={robotsDirective} />
+        <meta name="slurp" content={robotsDirective} />
+        <meta name="duckduckbot" content={robotsDirective} />
+        <meta name="yandex" content={robotsDirective} />
+        <meta name="baiduspider" content={robotsDirective} />
+        <meta name="applebot" content={robotsDirective} />
       </>
     ) : (
       <>
@@ -853,9 +832,9 @@ const baseSchema = {
 
     <!-- Geo-Targeting & Local Search Signals for West Pune Micro-Market Domination -->
     <meta name="geo.region" content="IN-MH" />
-    <meta name="geo.placename" content="Mahalunge, Baner Annex, Pune, Maharashtra 412115" />
-    <meta name="geo.position" content="18.5775;73.7438" />
-    <meta name="ICBM" content="18.5775, 73.7438" />
+    <meta name="geo.placename" content="Mahindra Rivenza, Baner Annex, Mahalunge, Pune, Maharashtra 412115" />
+    <meta name="geo.position" content="18.562313;73.727313" />
+    <meta name="ICBM" content="18.562313, 73.727313" />
 
     <!-- DNS Prefetch, Conserved Preconnect & Responsive LCP Preload -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -919,6 +898,31 @@ const baseSchema = {
     {processedCustomSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(processedCustomSchema)} />
     )}
+
+    <!-- Speculation Rules API: Zero-Latency Prerendering for Core Money & Ecosystem Hubs -->
+    <script
+      type="speculationrules"
+      is:inline
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            urls: [
+              "/mahindra-rivenza/",
+              "/pricing/",
+              "/floor-plans/",
+              "/baner-annex/",
+              "/mahalunge-pune/",
+              "/pune-real-estate/",
+              "/brand/",
+              "/articles/",
+              "/faq/",
+              "/site-visit/",
+            ],
+            eagerness: "moderate",
+          },
+        ],
+      })}
+    />
 
     <style is:global>
       :root {

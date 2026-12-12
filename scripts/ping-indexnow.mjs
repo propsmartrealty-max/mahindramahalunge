@@ -69,19 +69,48 @@ let urlList = [
   `https://${HOST}/disclaimer/`,
 ];
 
-// Extract all URLs from generated dist/sitemap*.xml if available
+function isHtmlIndexable(localHtmlPath) {
+  try {
+    if (!fs.existsSync(localHtmlPath)) return false;
+    const head = fs.readFileSync(localHtmlPath, "utf8").slice(0, 12000);
+    return !/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head);
+  } catch (_) {
+    return false;
+  }
+}
+
+// Filter fallback list to indexable pages when dist/ exists
+if (fs.existsSync(distDir)) {
+  urlList = urlList.filter((u) => {
+    const p = new URL(u).pathname;
+    const htmlPath = p === "/" ? path.join(distDir, "index.html") : path.join(distDir, p, "index.html");
+    return isHtmlIndexable(htmlPath);
+  });
+}
+
+// Extract indexable URLs from active sitemaps listed in dist/sitemap-index.xml
 try {
   if (fs.existsSync(distDir)) {
-    const sitemapFiles = fs
-      .readdirSync(distDir)
-      .filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"));
+    const indexXmlPath = path.join(distDir, "sitemap-index.xml");
+    let sitemapFiles = [];
+    if (fs.existsSync(indexXmlPath)) {
+      const indexXml = fs.readFileSync(indexXmlPath, "utf8");
+      sitemapFiles = [...indexXml.matchAll(/<loc>https:\/\/[^/]+\/([^<]+\.xml)<\/loc>/g)].map((m) => m[1]);
+    } else {
+      sitemapFiles = fs.readdirSync(distDir).filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"));
+    }
     for (const file of sitemapFiles) {
-      const xml = fs.readFileSync(path.join(distDir, file), "utf8");
-      const locMatches = [
-        ...xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g),
-      ].map((m) => m[1]);
+      const filePath = path.join(distDir, file);
+      if (!fs.existsSync(filePath)) continue;
+      const xml = fs.readFileSync(filePath, "utf8");
+      const locMatches = [...xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)].map((m) => m[1]);
       for (const loc of locMatches) {
-        if (!urlList.includes(loc)) urlList.push(loc);
+        if (loc.endsWith(".xml") || loc.includes("/images/") || loc.includes("/videos/")) continue;
+        const p = new URL(loc).pathname;
+        const htmlPath = p === "/" ? path.join(distDir, "index.html") : path.join(distDir, p, "index.html");
+        if (isHtmlIndexable(htmlPath) && !urlList.includes(loc)) {
+          urlList.push(loc);
+        }
       }
     }
   }

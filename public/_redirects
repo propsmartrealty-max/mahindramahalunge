@@ -385,14 +385,24 @@ http://mahindralifespaceshomes.in/ https://mahindralifespaceshomes.in/ 301!
 
 # Slug migration & typo-correction redirects
 /mahindra-rivenza-banner-annexe /baner-annex/ 301
-/mahindra-rivenza-banner-annexe/* /baner-annex/:splat 301
+/mahindra-rivenza-banner-annexe/* /baner-annex/ 301
 /mahindra-mahalunge /mahalunge-pune/ 301
-/mahindra-mahalunge/* /mahalunge-pune/:splat 301
+/mahindra-mahalunge/* /mahalunge-pune/ 301
 /mahindra-and-mahindra-rivenza /mahindra-rivenza/ 301
-/mahindra-and-mahindra-rivenza/* /mahindra-rivenza/:splat 301
+/mahindra-and-mahindra-rivenza/* /mahindra-rivenza/ 301
 /mahinra-rivenza /mahindra-rivenza/ 301
-/mahinra-rivenza/* /mahindra-rivenza/:splat 301
+/mahinra-rivenza/* /mahindra-rivenza/ 301
 /mahindra-revenza /mahindra-rivenza/ 301
-/mahindra-revenza/* /mahindra-rivenza/:splat 301
+/mahindra-revenza/* /mahindra-rivenza/ 301
 /banner-annexe /baner-annex/ 301
-/banner-annexe/* /baner-annex/:splat 301
+/banner-annexe/* /baner-annex/ 301
+
+# Retired comparison pages -> Comparison Hub
+/articles/krisala-hiranandani-township-pune-vs-mahindra-rivenza /compare/ 301
+/articles/krisala-hiranandani-township-pune-vs-mahindra-rivenza/ /compare/ 301
+/compare/mahindra-rivenza-vs-krisala-hiranandani-township-pune /compare/ 301
+/compare/mahindra-rivenza-vs-krisala-hiranandani-township-pune/ /compare/ 301
+/compare/mahindra-rivenza-vs-hiranandani-township-pune /compare/ 301
+/compare/mahindra-rivenza-vs-hiranandani-township-pune/ /compare/ 301
+/compare/mahindra-rivenza-vs-krisala-pune /compare/ 301
+/compare/mahindra-rivenza-vs-krisala-pune/ /compare/ 301
