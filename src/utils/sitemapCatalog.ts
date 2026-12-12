@@ -33,8 +33,26 @@ export interface SitemapEntry {
   images?: SitemapImage[];
 }
 
+import { execSync } from "node:child_process";
+
 export const BASE_URL = "https://mahindralifespaceshomes.in";
-export const CURRENT_DATE = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
+
+function resolveStableLastmod(): string {
+  if (process.env.SITE_LASTMOD && /^\d{4}-\d{2}-\d{2}$/.test(process.env.SITE_LASTMOD)) {
+    return process.env.SITE_LASTMOD;
+  }
+  try {
+    const gitDate = execSync("git log -1 --format=%cs", { stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(gitDate)) {
+      return gitDate;
+    }
+  } catch (_) {}
+  return new Date().toISOString().split("T")[0];
+}
+
+export const CURRENT_DATE = resolveStableLastmod(); // Stable YYYY-MM-DD from latest commit or SITE_LASTMOD
 
 import { schoolData } from "../data/pSeoSchools";
 import { nriPortalsData } from "../data/pSeoNriPortals";

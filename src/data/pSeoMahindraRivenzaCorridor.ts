@@ -4038,4 +4038,42 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     ],
     ctaText: "Read Full Buyer Reviews & Request Price Sheet",
   },
+  {
+    slug: "mahindra-rivenza-mahalunge-vs-pride-world-city",
+    topic: "Rivenza vs Pride World City",
+    h1: "Mahindra Rivenza Mahalunge vs Pride World City Charholi [2026]",
+    metaTitle: "Mahindra Rivenza Mahalunge vs Pride World City [2026]",
+    metaDescription:
+      "Compare Mahindra Lifespaces Rivenza Mahalunge vs Pride World City Charholi. West Pune IT hub vs East Pune, 2-4 BHK prices from ₹90L*, ROI & metro access.",
+    badge: "2026 Buyer Comparison • Pune",
+    summary:
+      "A comprehensive comparison between the Mahindra Lifespaces Rivenza Mahalunge project (West Pune IT corridor) and Pride World City Charholi (North-East Pune) for domestic and global NRI buyers.",
+    keyStats: [
+      { label: "Location", value: "Mahalunge vs Charholi", color: "text-white" },
+      { label: "Hinjewadi Drive", value: "7 Mins vs 50 Mins", color: "text-emerald-400" },
+      { label: "Rivenza Price", value: "Starts ₹90L*", color: "text-gold-400" },
+      { label: "Rental Yield", value: "4.8% – 5.4%", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "West Pune Tech Hub vs North-East Airport Corridor",
+        paragraphs: [
+          "While Pride World City Charholi targets buyers near Pune Airport and Chakan, Mahindra Rivenza Mahalunge sits directly inside West Pune's premier IT and lifestyle triangle — 7 minutes from Hinjewadi Phase 1 and 8 minutes from Balewadi High Street.",
+          "With PMRDA Town Planning Scheme 1, Pune Metro Line 3, IGBC Gold pre-certification, and a ~44,000 sq.ft. clubhouse, Mahindra Rivenza delivers higher executive rental demand and stronger long-term capital liquidity.",
+        ],
+        highlights: [
+          "60%+ of Pune's white-collar IT workforce resides and works in West Pune",
+          "13.46-acre low-density biophilic township with 9+ acres of landscaped greens",
+          "Verified MahaRERA registrations PR1261012602102 & PM1261012602103",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which is better for investment: Mahindra Rivenza Mahalunge or Pride World City?",
+        a: "Mahindra Rivenza Mahalunge offers stronger IT-driven rental yields (4.8%–5.4%) and Metro Line 3 connectivity in West Pune compared to Charholi in North-East Pune.",
+      },
+    ],
+    ctaText: "Download Rivenza vs Pride World City Scorecard",
+  },
 ];

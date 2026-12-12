@@ -357,3 +357,13 @@
 /*.json
   Cache-Control: public, max-age=3600, s-maxage=3600
   Content-Type: application/json; charset=utf-8
+
+# Prevent indexation of error pages and API endpoints
+/404.html
+  X-Robots-Tag: noindex, nofollow
+
+/404/
+  X-Robots-Tag: noindex, nofollow
+
+/api/*
+  X-Robots-Tag: noindex, nofollow

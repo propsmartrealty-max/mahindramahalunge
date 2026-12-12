@@ -1069,8 +1069,7 @@ export const comparisonData: ComparisonItem[] = [
     competitorName: "Pride World City Charholi",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Pride World City: West Pune vs East Pune",
-    metaTitle:
-      "Mahindra Rivenza vs Pride World City Charholi | West vs East Pune",
+    metaTitle: "Mahindra Rivenza vs Pride World City Charholi [2026]",
     metaDescription:
       "Compare Mahindra Rivenza (West Pune IT Hub) vs Pride World City (Charholi / Airport). Commute analysis, rental yields, IT employment drivers, and appreciation.",
     summaryVerdict:
@@ -1784,5 +1783,109 @@ export const comparisonData: ComparisonItem[] = [
         a: "Baner core has become saturated with traffic and narrow roads. Baner Annex offers planned 36m wide boulevards, cleaner air, and 3x larger amenity spaces at lower ticket sizes."
       }
     ]
-  }
+  },
+  {
+    slug: "mahindra-rivenza-mahalunge-vs-pride-world-city-pune",
+    competitorName: "Pride World City Pune",
+    competitorType: "Project",
+    h1: "Mahindra Rivenza Mahalunge vs Pride World City Pune: Global Buyer & ROI Guide",
+    metaTitle: "Mahindra Rivenza Mahalunge vs Pride World City Pune [2026]",
+    metaDescription:
+      "Compare Mahindra Lifespaces Rivenza Mahalunge vs Pride World City Pune for domestic & NRI buyers. West Pune IT hub vs Charholi, pricing from ₹90L* & ROI.",
+    summaryVerdict:
+      "For global NRI investors and Pune IT professionals, Mahindra Rivenza Mahalunge outperforms Pride World City Charholi on tenant depth, Metro Line 3 connectivity, IGBC Gold Net Zero credentials, and proximity to Hinjewadi Phase 1 and Balewadi High Street.",
+    prosMahindra: [
+      "7 minutes to Hinjewadi IT Park Phase 1 (400,000+ tech workforce) via Mula River Bridge",
+      "PMRDA Town Planning Scheme 1 with 36m DP roads and Pune Metro Line 3 access",
+      "IGBC Gold pre-certified & Net Zero Waste to Landfill by Mahindra Lifespaces",
+      "4.8%–5.4% projected rental yield with strong NRI & corporate executive demand",
+    ],
+    prosCompetitor: [
+      "Large 400-acre township footprint in Charholi (North-East Pune)",
+      "Proximity to Pune International Airport (Lohegaon)",
+    ],
+    metrics: [
+      {
+        feature: "Primary Employment Driver",
+        mahindra: "Hinjewadi IT Park & Baner-Balewadi Tech Hub",
+        competitor: "Lohegaon Airport & Chakan/Bhosari Industrial Belt",
+        winner: "Mahindra",
+      },
+      {
+        feature: "Starting Price (2 BHK)",
+        mahindra: "₹90 Lakhs* (635–747 sq.ft. carpet)",
+        competitor: "₹75–88 Lakhs* (Charholi peripheral pricing)",
+        winner: "Tie",
+      },
+      {
+        feature: "Green Certification",
+        mahindra: "Pre-Certified IGBC Gold & Net Zero Waste",
+        competitor: "Standard Township Development",
+        winner: "Mahindra",
+      },
+      {
+        feature: "Clubhouse & Open Space",
+        mahindra: "~44,000 sq.ft. Clubhouse + 9+ Acres Greens (70%+ Open)",
+        competitor: "Multi-sector Township Amenities",
+        winner: "Mahindra",
+      },
+    ],
+    faqs: [
+      {
+        q: "Should NRI and IT buyers choose Mahindra Rivenza Mahalunge or Pride World City Charholi?",
+        a: "If your priority is high-salaried IT tenant demand, Pune Metro Line 3 access, and West Pune appreciation near Baner and Hinjewadi, Mahindra Rivenza Mahalunge offers stronger rental yield and resale liquidity.",
+      },
+      {
+        q: "How does Mahindra Rivenza Mahalunge compare to Pride World City on developer trust?",
+        a: "Mahindra Rivenza is developed by Mahindra Lifespace Developers Ltd. (NSE: MAHLIFE, Mahindra Group) with MahaRERA PR1261012602102 & PM1261012602103 and 70% escrow compliance.",
+      },
+    ],
+  },
+  {
+    slug: "pride-world-city-charholi-vs-mahindra-lifespaces-mahalunge",
+    competitorName: "Pride World City Charholi",
+    competitorType: "Project",
+    h1: "Pride World City Charholi vs Mahindra Lifespaces Rivenza Mahalunge",
+    metaTitle: "Pride World City vs Mahindra Lifespaces Rivenza Mahalunge",
+    metaDescription:
+      "Head-to-head comparison: Pride World City Charholi vs Mahindra Lifespaces Rivenza Mahalunge. Compare location, 2/3/4 BHK layouts, MahaRERA & appreciation.",
+    summaryVerdict:
+      "Homebuyers evaluating Pride World City in Charholi frequently cross-shop Mahindra Lifespaces Rivenza in Mahalunge for its superior West Pune social infrastructure, 7-minute Hinjewadi commute, and low-density 13.46-acre biophilic master plan.",
+    prosMahindra: [
+      "Direct connectivity to Baner, Balewadi High Street, Aundh & Wakad",
+      "1,236 Phase 1 residences across 13.46 acres with 9+ acres landscaped greens",
+      "4 BHK furnished show residence open daily at Mahalunge sales gallery",
+      "Pre-approved home loans from SBI, HDFC, ICICI & Axis Bank",
+    ],
+    prosCompetitor: [
+      "Established multi-phase township in North-East Pune",
+      "Lower entry ticket size in outer Charholi",
+    ],
+    metrics: [
+      {
+        feature: "Micro-Market Prestige",
+        mahindra: "Baner Annex / Mahalunge (West Pune)",
+        competitor: "Charholi Budruk (North-East Pune)",
+        winner: "Mahindra",
+      },
+      {
+        feature: "Hinjewadi IT Park Commute",
+        mahindra: "7 Minutes via Mula River Bridge",
+        competitor: "45–60 Minutes across city traffic",
+        winner: "Mahindra",
+      },
+      {
+        feature: "MahaRERA Transparency",
+        mahindra: "PR1261012602102 & PM1261012602103",
+        competitor: "Sector-wise RERA filings",
+        winner: "Tie",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the best West Pune alternative to Pride World City Charholi?",
+        a: "Mahindra Lifespaces Rivenza in Mahalunge / Baner Annex is the leading West Pune alternative, offering 2, 3 & 4 BHK residences starting ₹90 Lakhs* with 7-minute Hinjewadi connectivity.",
+      },
+    ],
+  },
 ];

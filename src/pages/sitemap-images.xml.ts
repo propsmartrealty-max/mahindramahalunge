@@ -1,10 +1,25 @@
 import type { APIRoute } from "astro";
 import { ALL_SITEMAP_ENTRIES, generateUrlset } from "../utils/sitemapCatalog";
 
+const INDEXABLE_CATEGORIES = new Set([
+  "core",
+  "residences",
+  "comparisons",
+  "projects",
+  "articles",
+  "nri",
+  "floorplans",
+  "stories",
+]);
+
 export const GET: APIRoute = async () => {
-  // Filter only entries that have image metadata
+  // Filter only indexable entries that have image metadata (never noindex doorway pages)
   const entriesWithImages = ALL_SITEMAP_ENTRIES.filter(
-    (e) => e.images && e.images.length > 0,
+    (e) =>
+      INDEXABLE_CATEGORIES.has(e.category) &&
+      !e.url.includes("/google-keywords-planner") &&
+      e.images &&
+      e.images.length > 0,
   );
   const xml = generateUrlset(entriesWithImages);
 

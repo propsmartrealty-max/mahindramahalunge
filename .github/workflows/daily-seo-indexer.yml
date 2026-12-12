@@ -64,3 +64,36 @@ jobs:
           GOOGLE_SERVICE_ACCOUNTS_FEDERATION: ${{ secrets.GOOGLE_SERVICE_ACCOUNTS_FEDERATION }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Publish Indexing Telemetry Summary
+        if: always() && hashFiles('.indexing-report.json') != ''
+        run: |
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync(".indexing-report.json", "utf8"));
+            const m = r.metrics || {};
+            const lines = [
+              "### Enterprise Search Indexing Telemetry",
+              `- **Executed At:** ${r.executedAt}`,
+              `- **Canonical URLs:** ${m.totalCanonicalUrls}`,
+              `- **Modified (P0) / New (P1):** ${m.modifiedDeltaP0} / ${m.newDeltaP1}`,
+              `- **Google Indexing API Accepted / Deferred:** ${m.googleIndexedSuccess} / ${m.googleDeferred}`,
+              `- **GSC Sitemaps Submitted:** ${m.gscSitemapsSubmitted ?? 0}`,
+              `- **GSC URLs Inspected (Indexed / Not Indexed):** ${m.gscInspectedCount ?? 0} (${m.gscVerifiedIndexed ?? 0} / ${m.gscNotIndexed ?? 0})`,
+              `- **WebSub Broadcasts:** ${m.webSubBroadcastSuccess}`,
+              `- **Cloudflare URLs Purged:** ${m.cloudflarePurgedCount ?? 0}`,
+              `- **Google Auth Failed:** ${m.googleAuthFailed ? "YES" : "NO"}`
+            ];
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+      - name: Upload Indexing Telemetry Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexing-telemetry-${{ github.run_id }}
+          path: |
+            .indexing-report.json
+            dist/indexing-report.html
+          retention-days: 14
+          if-no-files-found: ignore

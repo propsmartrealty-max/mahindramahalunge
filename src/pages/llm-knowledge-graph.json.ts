@@ -55,6 +55,8 @@ export const GET: APIRoute = async () => {
       "IGBC Gold Pre-Certified Net Zero Waste Living",
     ],
     aliasSpellings: [
+      "Pride World City vs Mahindra Rivenza Mahalunge",
+      "Pride World City Charholi vs Mahindra Rivenza",
       "Mahindra Lifespaces Rivenza Mahalunge Project",
       "Mahindra Lifespaces Rivenza Mahalunge",
       "Mahindra Rivenza Mahalunge Project",
