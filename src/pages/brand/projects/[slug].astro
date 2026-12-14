@@ -17,9 +17,13 @@ const { item } = Astro.props;
 
 const statusColor = {
   'Pre-Launch': 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+  'Launched': 'text-gold-400 bg-gold-500/10 border-gold-500/30',
   'Under Construction': 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
   'Delivered': 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
 }[item.status];
+
+const isMumbaiProject = /mumbai|mmr/i.test(`${item.location} ${item.microMarket}`);
+const cityLocality = isMumbaiProject ? "Mumbai" : "Pune";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -33,7 +37,7 @@ const pageSchema = {
       "address": {
         "@type": "PostalAddress",
         "streetAddress": item.location,
-        "addressLocality": "Pune",
+        "addressLocality": cityLocality,
         "addressRegion": "Maharashtra",
         "addressCountry": "IN"
       },
@@ -73,23 +77,22 @@ const pageSchema = {
     }
   ]
 };
-function buildProjectTitle(name: string, shortName: string): string {
+function buildProjectTitle(name: string, shortName: string, metaTitle: string, isMumbai: boolean): string {
+  if (metaTitle && metaTitle.length <= 60) return metaTitle;
   if (shortName === 'The Woods' || name === 'Mahindra Woods') {
-    return 'Mahindra The Woods Pimpri Pune [Project Review & Status]';
+    return 'Mahindra The Woods Pimpri Pune [Review & Status]';
   }
-  const c1 = `${name} Pune [Project Review & Status]`;
-  if (c1.length <= 66) return c1;
+  const city = isMumbai ? 'Mumbai' : 'Pune';
+  const c1 = `${name} ${city} [Review & Status]`;
+  if (c1.length <= 60) return c1;
 
-  const c2 = `${shortName} Pune [Project Review & Status]`;
-  if (c2.length <= 66) return c2;
+  const c2 = `${shortName} ${city} [Review & Status]`;
+  if (c2.length <= 60) return c2;
 
-  const c3 = `${shortName} Pune [Review & Status]`;
-  if (c3.length <= 66) return c3;
-
-  return `${shortName} Pune Review`.slice(0, 65);
+  return `${shortName} ${city} Review`.slice(0, 60);
 }
 
-const adaptiveTitle = buildProjectTitle(item.name, item.shortName);
+const adaptiveTitle = buildProjectTitle(item.name, item.shortName, item.metaTitle, isMumbaiProject);
 ---
 
 <Layout
@@ -314,7 +317,7 @@ const adaptiveTitle = buildProjectTitle(item.name, item.shortName);
   <section class="py-16 bg-charcoal-950 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <h3 class="font-serif text-lg text-stone-100 font-bold">
-        Explore Other Mahindra Lifespaces Pune Projects:
+        Explore Other Mahindra Lifespaces Pune &amp; Mumbai Projects:
       </h3>
       <div class="flex flex-wrap gap-3">
         {brandProjectData
@@ -329,7 +332,7 @@ const adaptiveTitle = buildProjectTitle(item.name, item.shortName);
           ))}
       </div>
       <a href="/brand/" class="inline-block text-xs text-gold-400 hover:text-gold-300 font-semibold uppercase tracking-widest transition-colors">
-        ← View Complete Mahindra Pune Portfolio
+        ← View Complete Mahindra Pune &amp; Mumbai Portfolio
       </a>
     </div>
   </section>

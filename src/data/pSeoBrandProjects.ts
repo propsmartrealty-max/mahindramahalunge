@@ -603,4 +603,338 @@ export const brandProjectData: BrandProjectItem[] = [
     image:
       "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
   },
+  {
+    slug: "mahindra-royale-pimpri-pune",
+    name: "Mahindra Royale",
+    shortName: "Mahindra Royale",
+    location: "Nehru Nagar, Pimpri, Pune 411018",
+    microMarket: "Pimpri-Chinchwad (PCMC)",
+    status: "Delivered",
+    landArea: "Established Multi-Tower Community",
+    typologies: ["2 BHK", "3 BHK Residences"],
+    unitsCount: "500+ Delivered Families",
+    deliveryYear: "Delivered with Occupation Certificate (OC)",
+    greenRating: "IGBC Certified Green Community",
+    h1: "Mahindra Royale Pimpri, Pune: Delivered 2 & 3 BHK Landmark",
+    metaTitle: "Mahindra Royale Pimpri Pune | Delivered 2 & 3 BHK",
+    metaDescription:
+      "Explore Mahindra Royale in Nehru Nagar, Pimpri, Pune. Delivered 2 & 3 BHK homes by Mahindra Lifespaces with OC, clubhouse & Pimpri Metro access.",
+    heroTagline:
+      "Delivered Landmark · OC Received · Nehru Nagar, Pimpri · Near Pimpri Metro",
+    distanceFromMahalunge: "14.8 km via Wakad–Pimpri Corridor",
+    transitHighlight:
+      "Minutes from Pimpri Metro Station, Old Mumbai-Pune Highway & Finolex Chowk",
+    keySpecs: [
+      { label: "Location", value: "Nehru Nagar, Pimpri, Pune 411018" },
+      { label: "Configuration", value: "2 BHK & 3 BHK Residences" },
+      { label: "Status", value: "Delivered (OC Received)" },
+      { label: "Green Rating", value: "IGBC Certified Green" },
+      { label: "Community", value: "500+ Resident Families" },
+      { label: "Transit", value: "Near Pimpri Metro Station" },
+    ],
+    amenityHighlights: [
+      "Grand Community Clubhouse & Indoor Fitness Centre",
+      "Swimming Pool, Kids Splash Zone & Landscaped Podium",
+      "Multi-Purpose Hall, Jogging Track & Amphitheatre",
+      "24x7 Gated Security with Rainwater Harvesting",
+    ],
+    investmentCase:
+      "Mahindra Royale is one of PCMC's most sought-after delivered Mahindra Lifespaces communities, offering immediate possession, strong resale liquidity, and steady corporate tenant demand near Pimpri-Bhosari industrial and IT hubs.",
+    rentalYield: "4.1% – 4.6%",
+    faqs: [
+      {
+        q: "Is Mahindra Royale Pimpri ready to move?",
+        a: "Yes, Mahindra Royale in Nehru Nagar, Pimpri is a fully delivered Mahindra Lifespaces community with Occupation Certificate (OC) and active resale/rental inventory.",
+      },
+      {
+        q: "How does Mahindra Royale compare to Mahindra Rivenza Mahalunge?",
+        a: "Mahindra Royale offers ready resale homes in Pimpri, whereas Mahindra Rivenza is Mahindra Lifespaces' newly launched 13.46-acre flagship in Baner Annex / Mahalunge starting ₹90 Lakhs*.",
+      },
+    ],
+    image: "/images/official/mahindra-rivenza-architectural-elevation.webp",
+  },
+  {
+    slug: "mahindra-vista-kandivali-east-mumbai",
+    name: "Mahindra Vista",
+    shortName: "Mahindra Vista",
+    location: "Kandivali East, Western Suburbs, Mumbai 400101",
+    microMarket: "Kandivali East (Western Suburbs, Mumbai)",
+    status: "Under Construction",
+    landArea: "Multi-Acre Biophilic High-Rise Township",
+    typologies: ["2 BHK", "3 BHK", "4 BHK Luxury Residences"],
+    unitsCount: "High-Rise Towers with Net-Zero Waste Engineering",
+    deliveryYear: "Phased Handover Under MahaRERA Schedule",
+    greenRating: "IGBC Platinum / Net-Zero Focused Design",
+    h1: "Mahindra Vista Kandivali East, Mumbai: 2, 3 & 4 BHK Net-Zero Living",
+    metaTitle: "Mahindra Vista Kandivali East Mumbai | 2, 3 & 4 BHK",
+    metaDescription:
+      "Explore Mahindra Vista in Kandivali East, Mumbai by Mahindra Lifespaces. 2, 3 & 4 BHK biophilic high-rise homes near Western Express Highway & Metro.",
+    heroTagline:
+      "Kandivali East, Mumbai · Net-Zero Focused · Near Western Express Highway & Metro",
+    distanceFromMahalunge: "138 km via Mumbai-Pune Expressway",
+    transitHighlight:
+      "Direct access to Western Express Highway, Mumbai Metro Line 7 & Kandivali Railway Station",
+    keySpecs: [
+      { label: "Location", value: "Kandivali East, Mumbai 400101" },
+      { label: "Configurations", value: "2, 3 & 4 BHK Residences" },
+      { label: "Status", value: "Under Construction" },
+      { label: "Sustainability", value: "Net-Zero Focused Biophilic Design" },
+      { label: "Highway Access", value: "Western Express Highway" },
+      { label: "Developer", value: "Mahindra Lifespaces (NSE: MAHLIFE)" },
+    ],
+    amenityHighlights: [
+      "Biophilic Podium Gardens & Elevated Wellness Decks",
+      "Resort-Style Swimming Pool, Clubhouse & Fitness Studio",
+      "Co-Working Lounges, Children's Play Zones & Indoor Games",
+      "Solar Micro-Grid, Rainwater Harvesting & Net-Zero Waste Systems",
+    ],
+    investmentCase:
+      "Mahindra Vista brings Mahindra Lifespaces' Net-Zero sustainability leadership to Kandivali East, one of Mumbai's highest-demand Western Suburb residential corridors anchored by Metro Line 7 and Thakur Complex social infrastructure.",
+    rentalYield: "3.2% – 3.8%",
+    faqs: [
+      {
+        q: "What configurations are offered at Mahindra Vista Kandivali East?",
+        a: "Mahindra Vista offers contemporary 2, 3, and 4 BHK residences with biophilic podium views and modern clubhouse amenities in Kandivali East, Mumbai.",
+      },
+      {
+        q: "How is connectivity from Mahindra Vista Mumbai?",
+        a: "Mahindra Vista connects seamlessly to the Western Express Highway, Mumbai Metro Line 7, and Kandivali Station, linking Bandra-Kurla Complex (BKC) and Andheri.",
+      },
+    ],
+    image: "/images/official/swimming-pool-sunken-aqua-bar.webp",
+  },
+  {
+    slug: "mahindra-beaconhill-mahalaxmi-mumbai",
+    name: "Mahindra BeaconHill",
+    shortName: "Mahindra BeaconHill",
+    location: "Mahalaxmi, South Mumbai 400011",
+    microMarket: "Mahalaxmi (South Mumbai)",
+    status: "Launched",
+    landArea: "South Mumbai Ultra-Luxury High-Rise",
+    typologies: ["3 BHK Luxury", "4 BHK Presidential Residences"],
+    unitsCount: "Boutique Ultra-Luxury South Mumbai Residences",
+    deliveryYear: "As per MahaRERA Sanctioned Timeline",
+    greenRating: "IGBC Certified Green Luxury Architecture",
+    h1: "Mahindra BeaconHill Mahalaxmi, Mumbai: 3 & 4 BHK South Mumbai Luxury",
+    metaTitle: "Mahindra BeaconHill Mahalaxmi Mumbai | 3 & 4 BHK Luxury",
+    metaDescription:
+      "Discover Mahindra BeaconHill in Mahalaxmi, South Mumbai by Mahindra Lifespaces. Ultra-luxury 3 & 4 BHK high-rise residences with sea & racecourse vistas.",
+    heroTagline:
+      "Mahalaxmi, South Mumbai · Ultra-Luxury 3 & 4 BHK · Panoramic City & Sea Views",
+    distanceFromMahalunge: "145 km via Atal Setu & Mumbai-Pune Expressway",
+    transitHighlight:
+      "Minutes from Coastal Road, Bandra-Worli Sea Link, Lower Parel & Mumbai Metro Line 3",
+    keySpecs: [
+      { label: "Location", value: "Mahalaxmi, South Mumbai 400011" },
+      { label: "Configurations", value: "3 BHK & 4 BHK Ultra-Luxury" },
+      { label: "Segment", value: "South Mumbai Trophy Residences" },
+      { label: "Transit", value: "Coastal Road & Metro Line 3" },
+      { label: "Green Rating", value: "IGBC Certified Green" },
+      { label: "Developer", value: "Mahindra Lifespaces (Mahindra Group)" },
+    ],
+    amenityHighlights: [
+      "Elevated Sky Lounge & Private Residents' Club",
+      "Infinity-Edge Pool, Wellness Spa & Fitness Pavilion",
+      "Private Concierge, Valet & Multi-Tier Security",
+      "Panoramic Views Toward Mahalaxmi Racecourse & Arabian Sea",
+    ],
+    investmentCase:
+      "Positioned in South Mumbai's prime Mahalaxmi–Worli–Lower Parel luxury triangle, Mahindra BeaconHill combines trophy-asset scarcity with Coastal Road and Metro Line 3 connectivity.",
+    rentalYield: "3.0% – 3.5%",
+    faqs: [
+      {
+        q: "Where is Mahindra BeaconHill located in Mumbai?",
+        a: "Mahindra BeaconHill is located in Mahalaxmi, South Mumbai, offering rapid access to Lower Parel, Worli Sea Link, and the Mumbai Coastal Road.",
+      },
+      {
+        q: "What apartment sizes are available at Mahindra BeaconHill?",
+        a: "Mahindra BeaconHill features spacious 3 BHK and 4 BHK ultra-luxury residences designed for South Mumbai CXO and NRI families.",
+      },
+    ],
+    image: "/images/official/mahindra-rivenza-architectural-elevation.webp",
+  },
+  {
+    slug: "mahindra-rainforest-kanjurmarg-west-mumbai",
+    name: "Mahindra Rainforest",
+    shortName: "Mahindra Rainforest",
+    location: "Off LBS Marg, Kanjurmarg West, Mumbai 400078",
+    microMarket: "Kanjurmarg West (Central Suburbs, Mumbai)",
+    status: "Under Construction",
+    landArea: "Biophilic Central Suburb Community",
+    typologies: ["2 BHK", "3 BHK Residences"],
+    unitsCount: "High-Rise Towers Surrounded by Urban Greens",
+    deliveryYear: "Phased MahaRERA Handover",
+    greenRating: "IGBC Green Certified Development",
+    h1: "Mahindra Rainforest Kanjurmarg West, Mumbai: 2 & 3 BHK Biophilic Homes",
+    metaTitle: "Mahindra Rainforest Kanjurmarg West Mumbai | 2 & 3 BHK",
+    metaDescription:
+      "Explore Mahindra Rainforest off LBS Marg, Kanjurmarg West, Mumbai. 2 & 3 BHK green residences near Powai, Eastern Express Highway & Metro Line 4/6.",
+    heroTagline:
+      "Kanjurmarg West, Mumbai · Off LBS Marg · Near Powai, JVLR & Metro Corridor",
+    distanceFromMahalunge: "136 km via Mumbai-Pune Expressway",
+    transitHighlight:
+      "Adjacent to LBS Marg, JVLR, Kanjurmarg Station & upcoming Metro Lines 4 and 6",
+    keySpecs: [
+      { label: "Location", value: "Kanjurmarg West, Mumbai 400078" },
+      { label: "Configurations", value: "2 BHK & 3 BHK Residences" },
+      { label: "Corridor", value: "LBS Marg – JVLR – Powai Belt" },
+      { label: "Transit", value: "Metro Lines 4 & 6 + Central Rail" },
+      { label: "Green Rating", value: "IGBC Certified Green" },
+      { label: "Developer", value: "Mahindra Lifespaces" },
+    ],
+    amenityHighlights: [
+      "Lush Rainforest-Themed Central Landscape & Miyawaki Greens",
+      "Modern Clubhouse, Swimming Pool & Gymnasium",
+      "Cross-Ventilated Layouts with Natural Daylight Optimization",
+      "Close to Powai IT Parks, Hiranandani & Vikhroli Commercial Hub",
+    ],
+    investmentCase:
+      "Kanjurmarg West sits at the junction of Powai, Vikhroli, and Bhandup, benefiting from Metro Line 4 (Wadala–Thane) and Metro Line 6 (Swami Samarth Nagar–Vikhroli) interchange connectivity.",
+    rentalYield: "3.4% – 4.0%",
+    faqs: [
+      {
+        q: "Why buy at Mahindra Rainforest Kanjurmarg West?",
+        a: "It offers Mahindra Lifespaces' signature green living off LBS Marg with immediate access to Powai, Vikhroli business parks, and upcoming Metro Lines 4 & 6.",
+      },
+    ],
+    image: "/images/official/yoga-lawn-biophilic-gardens.webp",
+  },
+  {
+    slug: "mahindra-vicino-andheri-east-mumbai",
+    name: "Mahindra Vicino",
+    shortName: "Mahindra Vicino",
+    location: "Suren Road, Andheri East, Mumbai 400093",
+    microMarket: "Andheri East (Western Suburbs, Mumbai)",
+    status: "Under Construction",
+    landArea: "Boutique Urban Luxury Enclave",
+    typologies: ["1 BHK", "2 BHK", "3 BHK Luxury Apartments"],
+    unitsCount: "Boutique High-Rise near WEH Metro",
+    deliveryYear: "Near-Possession / Phased Handover",
+    greenRating: "IGBC Green Certified",
+    h1: "Mahindra Vicino Andheri East, Mumbai: 1, 2 & 3 BHK Boutique Homes",
+    metaTitle: "Mahindra Vicino Andheri East Mumbai | 1, 2 & 3 BHK",
+    metaDescription:
+      "Explore Mahindra Vicino on Suren Road, Andheri East, Mumbai. 1, 2 & 3 BHK luxury apartments walking distance from WEH Metro, MIDC & Mumbai Airport.",
+    heroTagline:
+      "Suren Road, Andheri East · Walk to WEH Metro · Near MIDC, SEEPZ & Airport",
+    distanceFromMahalunge: "140 km via Mumbai-Pune Expressway",
+    transitHighlight:
+      "Walking access to Western Express Highway Metro, Gundavali Metro & Chhatrapati Shivaji Maharaj International Airport",
+    keySpecs: [
+      { label: "Location", value: "Suren Road, Andheri East, Mumbai" },
+      { label: "Configurations", value: "1, 2 & 3 BHK Residences" },
+      { label: "Employment Hub", value: "MIDC, SEEPZ & BKC Corridor" },
+      { label: "Metro Access", value: "WEH & Gundavali Metro Stations" },
+      { label: "Green Rating", value: "IGBC Certified Green" },
+      { label: "Developer", value: "Mahindra Lifespaces" },
+    ],
+    amenityHighlights: [
+      "Rooftop Sky Lounge & Landscaped Terrace Deck",
+      "Fitness Studio, Indoor Recreation & Co-Working Spaces",
+      "High-Speed Elevators & Multi-Level Security",
+      "10 Minutes to Mumbai International Airport Terminal 2",
+    ],
+    investmentCase:
+      "Located in Mumbai's busiest commercial and aviation hub, Mahindra Vicino commands strong corporate rental demand from MIDC, SEEPZ, and BKC executives.",
+    rentalYield: "3.5% – 4.2%",
+    faqs: [
+      {
+        q: "How far is Mahindra Vicino from Andheri Metro and Mumbai Airport?",
+        a: "Mahindra Vicino on Suren Road is within walking distance of Western Express Highway Metro Station and ~10 minutes from Terminal 2 Airport.",
+      },
+    ],
+    image: "/images/official/multipurpose-sports-arena.webp",
+  },
+  {
+    slug: "mahindra-alcove-chandivali-mumbai",
+    name: "Mahindra Alcove",
+    shortName: "Mahindra Alcove",
+    location: "Chandivali, Andheri-Powai Belt, Mumbai 400072",
+    microMarket: "Chandivali – Powai (Mumbai)",
+    status: "Under Construction",
+    landArea: "Green Suburban Community",
+    typologies: ["1 BHK", "2 BHK", "3 BHK Apartments"],
+    unitsCount: "Multi-Tower Residential Community",
+    deliveryYear: "Phased Delivery & Established Inventory",
+    greenRating: "IGBC Certified Green Living",
+    h1: "Mahindra Alcove Chandivali, Mumbai: 1, 2 & 3 BHK Near Powai",
+    metaTitle: "Mahindra Alcove Chandivali Mumbai | 1, 2 & 3 BHK",
+    metaDescription:
+      "Discover Mahindra Alcove in Chandivali near Powai & Saki Naka Metro, Mumbai. 1, 2 & 3 BHK green residences by Mahindra Lifespaces.",
+    heroTagline:
+      "Chandivali, Mumbai · Minutes from Powai Lake, Hiranandani & Saki Naka Metro",
+    distanceFromMahalunge: "137 km via Mumbai-Pune Expressway",
+    transitHighlight:
+      "Close to Saki Naka Metro Station, JVLR, Powai Business District & Mumbai Airport",
+    keySpecs: [
+      { label: "Location", value: "Chandivali, Mumbai 400072" },
+      { label: "Configurations", value: "1, 2 & 3 BHK Apartments" },
+      { label: "Adjacency", value: "Powai & Hiranandani Gardens" },
+      { label: "Metro Access", value: "Saki Naka & Marol Naka Metro" },
+      { label: "Green Rating", value: "IGBC Certified Green" },
+      { label: "Developer", value: "Mahindra Lifespaces" },
+    ],
+    amenityHighlights: [
+      "Central Landscaped Courtyard & Reflexology Pathways",
+      "Clubhouse, Swimming Pool & Gymnasium",
+      "Children's Play Park & Senior Citizen Seating Zones",
+      "Rapid Connectivity to Powai, Andheri East & BKC",
+    ],
+    investmentCase:
+      "Mahindra Alcove benefits from Powai's high-income corporate ecosystem while offering quieter green residential living with strong resale and rental absorption.",
+    rentalYield: "3.4% – 4.0%",
+    faqs: [
+      {
+        q: "What configurations does Mahindra Alcove Chandivali offer?",
+        a: "Mahindra Alcove features well-planned 1, 2, and 3 BHK homes near Powai and Saki Naka Metro in Mumbai.",
+      },
+    ],
+    image: "/images/official/floodlit-futsal-football-turf.webp",
+  },
+  {
+    slug: "mahindra-happinest-kalyan-mmr",
+    name: "Mahindra Happinest Kalyan",
+    shortName: "Happinest Kalyan",
+    location: "Bhiwandi-Kalyan Corridor, Kalyan West, MMR 421301",
+    microMarket: "Kalyan – Bhiwandi Corridor (MMR)",
+    status: "Under Construction",
+    landArea: "Integrated Value-Housing Township",
+    typologies: ["1 BHK", "1.5 BHK", "2 BHK", "3 BHK Smart Homes"],
+    unitsCount: "Happinest Kalyan & Kalyan 2 Multi-Tower Phases",
+    deliveryYear: "Delivered Phase 1 & Ongoing Phase 2",
+    greenRating: "IGBC Certified Sustainable Homes",
+    h1: "Mahindra Happinest Kalyan, MMR: 1, 1.5, 2 & 3 BHK Smart Homes",
+    metaTitle: "Mahindra Happinest Kalyan MMR | 1, 1.5, 2 & 3 BHK",
+    metaDescription:
+      "Explore Mahindra Happinest Kalyan & Kalyan 2 in MMR. Value-focused 1, 1.5, 2 & 3 BHK homes linked to Metro Line 5 & Metro Line 12 (Kalyan-Taloja).",
+    heroTagline:
+      "Kalyan-Bhiwandi Corridor, MMR · IGBC Green · Metro Line 5 & Kalyan-Taloja Line 12",
+    distanceFromMahalunge: "118 km via Mumbai-Pune Expressway",
+    transitHighlight:
+      "Connected to Kalyan Junction, Samruddhi Mahamarg, Metro Line 5 & Kalyan-Taloja Metro Line 12",
+    keySpecs: [
+      { label: "Location", value: "Kalyan-Bhiwandi Corridor, MMR" },
+      { label: "Configurations", value: "1, 1.5, 2 & 3 BHK Homes" },
+      { label: "Phases", value: "Happinest Kalyan & Kalyan 2" },
+      { label: "Transit", value: "Metro Line 5 & Line 12 (Taloja)" },
+      { label: "Green Rating", value: "IGBC Certified Green" },
+      { label: "Developer", value: "Mahindra Lifespaces" },
+    ],
+    amenityHighlights: [
+      "Large Central Green Lawns & Community Amphitheatre",
+      "Clubhouse, Gym, Multi-Sport Courts & Kids Play Zones",
+      "Senior Citizen Pavilions & Jogging Loops",
+      "Accessible Entry Pricing with Mahindra Group Construction Quality",
+    ],
+    investmentCase:
+      "Mahindra Happinest Kalyan & Kalyan 2 capture MMR's fastest-growing infrastructure belt anchored by Metro Line 5 (Thane–Bhiwandi–Kalyan) and Metro Line 12 connecting Kalyan to Taloja and Navi Mumbai.",
+    rentalYield: "3.8% – 4.5%",
+    faqs: [
+      {
+        q: "How is Mahindra Happinest Kalyan connected to Navi Mumbai and Taloja?",
+        a: "Kalyan connects directly toward Taloja and Navi Mumbai via the upcoming Mumbai Metro Line 12 (Kalyan–Dombivli–Taloja) corridor alongside Metro Line 5 to Thane.",
+      },
+    ],
+    image: "/images/official/master-plan-layout-cad.webp",
+  },
 ];

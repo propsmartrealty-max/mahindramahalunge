@@ -1277,6 +1277,14 @@ export const ARTICLES_SLUGS = [
     slug: "mahindra-rivenza-clubhouse-44000-sqft-amenities-lifestyle-guide",
     name: "Mahindra Rivenza ~44,000 Sq.Ft. Clubhouse & 50+ Amenities Guide",
   },
+  {
+    slug: "mahindra-lifespaces-mumbai-residential-projects-portfolio-2026",
+    name: "Mahindra Lifespaces Mumbai Residential Projects Portfolio 2026",
+  },
+  {
+    slug: "mahindra-lifespaces-pune-vs-mumbai-real-estate-investment-guide-2026",
+    name: "Mahindra Lifespaces Pune vs Mumbai Real Estate Investment Guide 2026",
+  },
 ];
 
 export const ARTICLES_PAGES: SitemapEntry[] = ARTICLES_SLUGS.map((item) => ({

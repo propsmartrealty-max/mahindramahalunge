@@ -35,6 +35,22 @@ const editorialArticles = [
       "Institutional analysis of Mahindra Pune projects by Mahindra Lifespaces: Mahindra Rivenza (Mahalunge/Baner Annexe), IvyLush (Kharadi), Citadel (Pimpri), and Happinest.",
   },
   {
+    slug: "mahindra-lifespaces-mumbai-residential-projects-portfolio-2026",
+    title:
+      "Mahindra Lifespaces Mumbai Residential Projects Portfolio (2026 Complete Guide)",
+    pubDate: "Mon, 14 Dec 2026 00:00:00 GMT",
+    description:
+      "Complete 2026 guide to Mahindra Lifespaces Mumbai & MMR projects: Vista Kandivali East, BeaconHill Mahalaxmi, Rainforest Kanjurmarg, Vicino Andheri East, Alcove & Happinest Kalyan.",
+  },
+  {
+    slug: "mahindra-lifespaces-pune-vs-mumbai-real-estate-investment-guide-2026",
+    title:
+      "Mahindra Lifespaces Pune vs. Mumbai: 2026 Capital & Rental Yield Guide",
+    pubDate: "Mon, 14 Dec 2026 00:00:00 GMT",
+    description:
+      "Compare Mahindra Pune (Rivenza Mahalunge, Citadel, IvyLush) vs Mumbai (Vista, BeaconHill, Vicino, Happinest) on rental yield, entry price, and Metro appreciation.",
+  },
+  {
     slug: "mahindra-lifespaces-13-acres-mahalunge-project-preview",
     title:
       "Mahindra Lifespaces Acquires 13.46 Acres in Mahalunge: ₹3,500 Cr Master Plan Preview",
