@@ -65,6 +65,7 @@ import { commuteMatrixData } from "../data/pSeoCommuteMatrix";
 import { techParkData } from "../data/pSeoTechParks";
 import { connectivityData } from "../data/pSeoConnectivity";
 import { rievenzaCorridorData } from "../data/pSeoMahindraRivenzaCorridor";
+import { brandProjectData } from "../data/pSeoBrandProjects";
 
 // Shared Project Images for Google Image Sitemap Indexation
 export const PRIMARY_IMAGES: SitemapImage[] = [
@@ -1125,13 +1126,15 @@ export const BRAND_PROJECTS_SLUGS = [
   { slug: "mahindra-woods-pimpri", name: "Mahindra The Woods Wakad Pimpri" },
 ];
 
-export const BRAND_PROJECTS_PAGES: SitemapEntry[] = BRAND_PROJECTS_SLUGS.map(
+export const BRAND_PROJECTS_PAGES: SitemapEntry[] = brandProjectData.map(
   (item) => ({
     url: `${BASE_URL}/brand/projects/${item.slug}/`,
     title: `${item.name} — Project Review, Amenities & Status`,
     category: "projects",
-    priority: 0.72,
+    priority: 0.78,
     changefreq: "weekly",
+    lastmod: CURRENT_DATE,
+    images: [PRIMARY_IMAGES[0]],
   }),
 );
 

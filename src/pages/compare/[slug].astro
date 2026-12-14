@@ -71,7 +71,9 @@ function buildCompareTitle(competitor: string): string {
   return `Rivenza vs ${cleanComp} [Starts ₹90L*]`.slice(0, 62);
 }
 
-const highCtrTitle = buildCompareTitle(item.competitorName);
+const highCtrTitle = item.metaTitle && item.metaTitle.length <= 60
+  ? item.metaTitle
+  : buildCompareTitle(item.competitorName);
 const highCtrDescription = `2026 head-to-head comparison: Mahindra Rivenza vs ${item.competitorName}. Compare prices, carpet area efficiency, 9+ acres greens, and MahaRERA compliance.`;
 ---
 
