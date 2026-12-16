@@ -387,6 +387,7 @@ export async function onRequest(context) {
     pathname.startsWith('/commute/') ||
     pathname.startsWith('/connectivity/') ||
     pathname.startsWith('/west-pune/') ||
+    pathname.startsWith('/flats-near-') ||
     pathname.startsWith('/google-keywords-planner');
 
   if (isErrorResponse || isPagesPreview) {
