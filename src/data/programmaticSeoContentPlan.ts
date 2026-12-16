@@ -316,8 +316,8 @@ export const programmaticContentPlan: {
       tierNumber: 16,
       tierName: "Mahindra Rivenza Mahalunge & Baner Annex Corridor Hubs",
       urlPattern: "/mahindra-rivenza/[slug]/",
-      currentCount: 77,
-      targetCount: 77,
+      currentCount: 92,
+      targetCount: 92,
       primaryIntent:
         "High-Intent Brand + Micro-Market (Mahalunge & Baner Annex) Conversion",
       schemaTypes: ["Product", "RealEstateAgent", "FAQPage", "BreadcrumbList"],

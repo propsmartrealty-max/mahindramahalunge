@@ -117,8 +117,18 @@ const pageSchema = {
   customSchema={pageSchema}
 >
   <!-- Hero Section with Live Flowing River Emblem -->
+  <article>
   <section class="pt-32 pb-20 bg-charcoal-950 border-b border-white/10 relative overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-stone-400">
+        <a href="/" class="hover:text-gold-400 transition-colors">Home</a>
+        <span>/</span>
+        <a href="/mahindra-rivenza/" class="hover:text-gold-400 transition-colors">Mahindra Rivenza</a>
+        <span>/</span>
+        <span class="text-gold-300">{item.topic}</span>
+      </nav>
       
       <!-- Badges Row -->
       <div class="flex flex-wrap items-center gap-3">
@@ -218,6 +228,30 @@ const pageSchema = {
               )}
             </div>
           ))}
+
+          <!-- Structured HTML Spec Table (Google Featured Snippet Optimized) -->
+          <div class="overflow-x-auto rounded-2xl border border-white/10 bg-charcoal-950">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-black/40 text-gold-300 uppercase text-[10px] tracking-wider">
+                <tr>
+                  <th class="p-3.5">Parameter</th>
+                  <th class="p-3.5">Mahindra Rivenza Mahalunge Specification</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-stone-300">
+                {item.keyStats.map((stat) => (
+                  <tr>
+                    <td class="p-3.5 font-semibold text-stone-100">{stat.label}</td>
+                    <td class="p-3.5">{stat.value}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td class="p-3.5 font-semibold text-stone-100">MahaRERA Registration</td>
+                  <td class="p-3.5">Phase 1: PR1261012602102 | Phase 2: PM1261012602103</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Right: Official Community Badge & River Waves Showcase -->
@@ -365,4 +399,5 @@ const pageSchema = {
 
     </div>
   </section>
+  </article>
 </Layout>

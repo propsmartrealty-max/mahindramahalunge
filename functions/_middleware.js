@@ -361,9 +361,7 @@ export async function onRequest(context) {
   const cfCity = request.headers.get('cf-ipcity') || 'Pune';
   const cfRay = request.headers.get('cf-ray') || 'edge';
 
-  // 7. Edge HTMLRewriter Transformations
-  // Note: Do not inject synthetic current-timestamp modified_time or duplicate geo tags
-  // that conflict with page-level canonical metadata and schema.org entities.
+  // 7. Edge HTMLRewriter Transformations (Core Web Vitals + Security + Edge Telemetry)
   class HeroImageRewriter {
     element(element) {
       element.setAttribute('fetchpriority', 'high');
@@ -372,9 +370,42 @@ export async function onRequest(context) {
     }
   }
 
-  // Instantiate Cloudflare native HTMLRewriter (only prioritize explicit LCP hero images)
+  class LazyImageRewriter {
+    element(element) {
+      if (!element.getAttribute('loading')) {
+        element.setAttribute('loading', 'lazy');
+      }
+      if (!element.getAttribute('decoding')) {
+        element.setAttribute('decoding', 'async');
+      }
+    }
+  }
+
+  class ExternalLinkHardener {
+    element(element) {
+      if (element.getAttribute('target') === '_blank') {
+        const rel = element.getAttribute('rel') || '';
+        const parts = new Set(rel.split(/\s+/).filter(Boolean));
+        parts.add('noopener');
+        parts.add('noreferrer');
+        element.setAttribute('rel', [...parts].join(' '));
+      }
+    }
+  }
+
+  const edgePop = (request.cf && request.cf.colo) ? String(request.cf.colo) : 'EDGE';
+  class HeadEdgeTelemetryRewriter {
+    element(element) {
+      element.append(`<meta name="x-edge-colo" content="${edgePop}" />`, { html: true });
+    }
+  }
+
+  // Instantiate Cloudflare native HTMLRewriter pipeline
   const transformedResponse = new HTMLRewriter()
     .on('img[fetchpriority="high"]', new HeroImageRewriter())
+    .on('img:not([fetchpriority="high"])', new LazyImageRewriter())
+    .on('a[href^="http"]', new ExternalLinkHardener())
+    .on('head', new HeadEdgeTelemetryRewriter())
     .transform(response);
 
   // 8. Build High-Performance Enterprise Edge Response Headers
@@ -460,6 +491,7 @@ export async function onRequest(context) {
   // Cloudflare Enterprise Cache-Tagging (Segmented by Ecosystem Cluster)
   const dynamicTags = ['mahindra-lifespaces', 'enterprise-edge', 'html-content'];
   if (pathname === '/' || pathname.startsWith('/mahindra-rivenza')) dynamicTags.push('mahindra-rivenza-core');
+  if (pathname.startsWith('/mahalunge-pune')) dynamicTags.push('mahindra-mahalunge-hub', 'micro-market-hub');
   if (pathname.startsWith('/brand')) dynamicTags.push('mahindra-brand-ecosystem', 'mahindra-pune-portfolio');
   if (pathname.startsWith('/baner-annex')) dynamicTags.push('mahindra-baner-annex', 'micro-market-hub');
   if (pathname.startsWith('/floor-plans')) dynamicTags.push('mahindra-floor-plans', 'rera-sanctioned-blueprints');

@@ -4076,4 +4076,536 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     ],
     ctaText: "Download Rivenza vs Pride World City Scorecard",
   },
+  {
+    slug: "mahindra-rivenza-igbc-gold-sustainability-features",
+    topic: "IGBC Gold Sustainability",
+    h1: "Mahindra Rivenza IGBC Gold & Net Zero Waste Engineering",
+    metaTitle: "Mahindra Rivenza IGBC Gold & Net Zero Sustainability",
+    metaDescription:
+      "Explore IGBC Gold pre-certified & Net Zero Waste engineering at Mahindra Rivenza Mahalunge. Solar micro-grids, rainwater harvesting & 9+ acres greens.",
+    badge: "IGBC Gold • Net Zero Waste",
+    summary:
+      "Mahindra Rivenza integrates solar energy harvesting, zero-waste composting, and 9+ acres of Miyawaki biophilic greens to lower monthly society maintenance and carbon footprint.",
+    keyStats: [
+      { label: "Certification", value: "IGBC Gold Pre-Cert", color: "text-emerald-400" },
+      { label: "Waste System", value: "Net Zero Landfill", color: "text-gold-400" },
+      { label: "Open Greens", value: "9+ Acres (70%+)", color: "text-white" },
+      { label: "Power Savings", value: "Solar Micro-Grid", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Lower Utility Bills & Future-Proof Green Architecture",
+        paragraphs: [
+          "Every tower at Mahindra Rivenza is oriented for passive solar shading and cross-ventilation, reducing daytime cooling loads across 2, 3, and 4 BHK homes.",
+          "On-site organic waste converters, STP greywater recycling for landscape irrigation, and EV charging bays ensure sustainable long-term operations.",
+        ],
+        highlights: [
+          "100% rainwater harvesting recharge pits across the 13.46-acre site",
+          "Low-VOC paints and high-efficiency double-glazed acoustic windows",
+          "EV charging infrastructure across covered basement parking levels",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What green certifications does Mahindra Rivenza hold?",
+        a: "Mahindra Rivenza is pre-certified IGBC Gold and engineered as a Net Zero Waste to Landfill residential township.",
+      },
+    ],
+    ctaText: "Download Sustainability & Green Specs Dossier",
+  },
+  {
+    slug: "mahindra-rivenza-mivan-aluform-construction-quality",
+    topic: "Mivan Aluform Construction",
+    h1: "Mahindra Rivenza Construction Quality: Monolithic Aluform Specs",
+    metaTitle: "Mahindra Rivenza Mivan Construction & Structural Specs",
+    metaDescription:
+      "Inspect Mahindra Rivenza's monolithic Aluform / Mivan construction quality, Zone-III seismic engineering, Kohler/Grohe fittings & vitrified flooring.",
+    badge: "Aluform Engineering • Zone-III",
+    summary:
+      "Built with precision monolithic aluminum formwork (Mivan) technology for superior wall finish, leak resistance, and accelerated slab-cycle delivery.",
+    keyStats: [
+      { label: "Technology", value: "Monolithic Aluform", color: "text-gold-400" },
+      { label: "Seismic Zone", value: "Zone-III Compliant", color: "text-white" },
+      { label: "Sanitaryware", value: "Grohe / Kohler", color: "text-emerald-400" },
+      { label: "Flooring", value: "Large-Format Vitrified", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Institutional Structural Integrity & Interior Finishes",
+        paragraphs: [
+          "Monolithic RCC shear-wall construction eliminates brick-wall joints, minimizing seepage and delivering smooth, durable interiors.",
+          "Residences feature anti-skid balcony tiles, branded CP & sanitary fittings, video door phones, and multi-tier access control.",
+        ],
+        highlights: [
+          "Faster floor-slab cycle supporting timely MahaRERA handover",
+          "Acoustic & thermal insulation across external facade walls",
+          "Dedicated fire-safety risers and pressurized refuge staircases",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Mahindra Rivenza use Mivan / Aluform construction?",
+        a: "Yes, Mahindra Rivenza uses monolithic aluminum formwork (Aluform/Mivan) RCC engineering for higher durability and cleaner finishes.",
+      },
+    ],
+    ctaText: "Request Complete Specifications Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-clubhouse-sunken-bar-pool-tour",
+    topic: "~44K Sq.Ft Clubhouse & Pool",
+    h1: "Mahindra Rivenza ~44,000 Sq.Ft. Clubhouse & Sunken Aqua Bar Pool",
+    metaTitle: "Mahindra Rivenza 44K Sq.Ft Clubhouse & Sunken Bar Pool",
+    metaDescription:
+      "Tour the ~44,000 sq.ft. multi-level clubhouse and temperature-regulated swimming pool with sunken aqua bar at Mahindra Rivenza Mahalunge.",
+    badge: "~44,000 Sq.Ft • Sunken Pool",
+    summary:
+      "Anchored by a ~44,000+ sq.ft. grand clubhouse and 2.65 Lakh+ sq.ft. of total amenity zones, Mahindra Rivenza delivers resort-grade hospitality every day.",
+    keyStats: [
+      { label: "Clubhouse", value: "~44,000+ Sq.Ft.", color: "text-gold-400" },
+      { label: "Amenity Zone", value: "2.65 Lakh+ Sq.Ft.", color: "text-white" },
+      { label: "Signature Pool", value: "Sunken Aqua Bar", color: "text-emerald-400" },
+      { label: "Total Amenities", value: "50+ Curated Zones", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Resort-Grade Social, Wellness & Co-Working Spaces",
+        paragraphs: [
+          "The clubhouse features a temperature-regulated resort pool with a sunken aqua bar, indoor badminton and squash courts, gymnasium, and banquet hall.",
+          "Dedicated co-working pods, reading lounges, and indoor games zones support hybrid IT professionals.",
+        ],
+        highlights: [
+          "Temperature-regulated swimming pool with kids splash deck",
+          "Spa, sauna, mindful yoga studio, and meditation decks",
+          "Private mini-theatre, celebration lawn, and café lounge",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How big is the clubhouse at Mahindra Rivenza?",
+        a: "Mahindra Rivenza features a ~44,000+ sq.ft. multi-level clubhouse within 2.65 Lakh+ sq.ft. of total lifestyle amenity spaces.",
+      },
+    ],
+    ctaText: "Download Clubhouse & Amenities Brochure",
+  },
+  {
+    slug: "mahindra-rivenza-futsal-sports-arena-amenities",
+    topic: "Futsal & Sports Arena",
+    h1: "Mahindra Rivenza Floodlit Futsal Turf & Championship Sports Arena",
+    metaTitle: "Mahindra Rivenza Futsal Turf & Sports Arena Amenities",
+    metaDescription:
+      "Explore floodlit futsal turf, multipurpose sports court, jogging tracks & indoor fitness zones at Mahindra Rivenza Mahalunge, Pune.",
+    badge: "Active Lifestyle • Sports Zone",
+    summary:
+      "Dedicated outdoor and indoor athletic infrastructure designed for families, youth, and fitness enthusiasts inside a vehicle-free podium.",
+    keyStats: [
+      { label: "Football Turf", value: "Floodlit Futsal", color: "text-emerald-400" },
+      { label: "Courts", value: "Multipurpose & Pickleball", color: "text-gold-400" },
+      { label: "Tracks", value: "Jogging & Cycling Loop", color: "text-white" },
+      { label: "Safety", value: "Vehicle-Free Podium", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "All-Weather Sports & Youth Recreation Infrastructure",
+        paragraphs: [
+          "Residents enjoy FIFA-grade floodlit futsal turf, half-basketball and pickleball courts, skating rink, and indoor table tennis and squash facilities.",
+          "Perimeter cycling and jogging loops wind through 9+ acres of landscaped greenery away from vehicular traffic.",
+        ],
+        highlights: [
+          "Evening floodlights for after-work matches",
+          "Dedicated kids adventure play park and climbing wall",
+          "Proximity to Balewadi Shree Shiv Chhatrapati Sports Complex",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What sports amenities are included at Mahindra Rivenza?",
+        a: "Mahindra Rivenza includes a floodlit futsal turf, multipurpose sports court, pickleball, indoor badminton/squash, swimming pool, and jogging loops.",
+      },
+    ],
+    ctaText: "Schedule Site Visit to Sports & Amenity Zone",
+  },
+  {
+    slug: "mahindra-rivenza-nri-fema-nre-nro-buying-guide",
+    topic: "NRI FEMA & NRE/NRO Guide",
+    h1: "Mahindra Rivenza NRI Buying Guide: FEMA, NRE/NRO & Repatriation",
+    metaTitle: "Mahindra Rivenza NRI Guide: FEMA, NRE/NRO & ROI [2026]",
+    metaDescription:
+      "Complete NRI property buying guide for Mahindra Rivenza Mahalunge: FEMA rules, NRE/NRO payments, POA, TDS & 4.8%–5.4% rental yields.",
+    badge: "Global NRI Desk • USD / AED / SGD",
+    summary:
+      "Seamless digital booking, virtual 3D show flat tours, and FEMA-compliant NRE/NRO remittance support for NRIs in UAE, USA, UK, Singapore, and Europe.",
+    keyStats: [
+      { label: "Compliance", value: "100% FEMA & RERA", color: "text-emerald-400" },
+      { label: "Remittance", value: "NRE / NRO / FCNR", color: "text-gold-400" },
+      { label: "Currencies", value: "USD, AED, EUR, SGD", color: "text-white" },
+      { label: "Est. Yield", value: "4.8% – 5.4% Gross", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "End-to-End Remote Allotment & Repatriation Clarity",
+        paragraphs: [
+          "NRIs and OCIs can purchase residential units at Mahindra Rivenza via NRE or NRO bank accounts without RBI prior permission under FEMA guidelines.",
+          "Our NRI desk coordinates video KYC, Power of Attorney (POA) registration, and pre-approved NRI home loans from SBI, HDFC, and ICICI.",
+        ],
+        highlights: [
+          "Live 3D virtual walkthrough of the 4 BHK show residence",
+          "Up to 80% NRI home loan eligibility with competitive interest rates",
+          "Strong tenant pipeline from Hinjewadi Phase 1 & Baner IT corridors",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can NRIs book a flat at Mahindra Rivenza remotely?",
+        a: "Yes. NRIs can complete unit selection, KYC, NRE/NRO token remittance, and Agreement for Sale via Power of Attorney remotely.",
+      },
+    ],
+    ctaText: "Connect with Global NRI Advisory Desk",
+  },
+  {
+    slug: "mahindra-rivenza-home-loan-emi-sbi-hdfc-icici",
+    topic: "Bank Loans & APF Codes",
+    h1: "Mahindra Rivenza Home Loans: SBI, HDFC, ICICI & Axis Bank Approvals",
+    metaTitle: "Mahindra Rivenza Home Loans: SBI, HDFC & ICICI Approved",
+    metaDescription:
+      "Check pre-approved home loan banks for Mahindra Rivenza Mahalunge: SBI, HDFC Bank, ICICI & Axis Bank. Compare EMI, LTV up to 80% & launch rates.",
+    badge: "APF Approved • Up to 80% LTV",
+    summary:
+      "Pre-approved project finance (APF) from India's top public and private banks ensures fast loan sanction and zero legal title friction.",
+    keyStats: [
+      { label: "Approved Banks", value: "SBI, HDFC, ICICI, Axis", color: "text-gold-400" },
+      { label: "Loan-to-Value", value: "Up to 80% Funding", color: "text-emerald-400" },
+      { label: "Sanction Time", value: "5–7 Working Days", color: "text-white" },
+      { label: "Tenure", value: "Up to 30 Years", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Fast-Track Mortgage Processing for Salaried & NRI Buyers",
+        paragraphs: [
+          "Because Mahindra Rivenza holds clear freehold title and MahaRERA registrations PR1261012602102 & PM1261012602103, banks waive repetitive property-legal checks.",
+          "Disbursements align strictly with construction-linked milestones, minimizing pre-EMI interest burden during early construction.",
+        ],
+        highlights: [
+          "Dedicated on-site bank relationship managers on weekends",
+          "Special corporate salary tie-up rates for Hinjewadi IT employees",
+          "Transparent processing with zero hidden brokerage",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which banks have approved home loans for Mahindra Rivenza?",
+        a: "Leading banks including SBI, HDFC Bank, ICICI Bank, Axis Bank, and Bank of Baroda have pre-approved Mahindra Rivenza.",
+      },
+    ],
+    ctaText: "Check Your Home Loan Eligibility & EMI",
+  },
+  {
+    slug: "mahindra-rivenza-stamp-duty-gst-registration-cost",
+    topic: "Stamp Duty, GST & Reg",
+    h1: "Mahindra Rivenza Stamp Duty, 5% GST & Registration Charges [2026]",
+    metaTitle: "Mahindra Rivenza Stamp Duty, GST & Registration Guide",
+    metaDescription:
+      "Calculate exact Maharashtra stamp duty (7%), women buyer rebate (6%), 5% GST & ₹30,000 registration charges for Mahindra Rivenza Mahalunge.",
+    badge: "Statutory Taxes • Pune 2026",
+    summary:
+      "Complete statutory tax breakdown for Pune homebuyers calculating the all-inclusive acquisition budget at Mahindra Rivenza.",
+    keyStats: [
+      { label: "GST Rate", value: "5% Non-Affordable", color: "text-white" },
+      { label: "Stamp Duty", value: "7% (6% Women)", color: "text-gold-400" },
+      { label: "Registration", value: "₹30,000 Capped", color: "text-emerald-400" },
+      { label: "Women Rebate", value: "1% Concession", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Exact Statutory Cost Calculation on Agreement Value",
+        paragraphs: [
+          "In Pune, residential under-construction properties attract 5% GST on agreement value, 7% Maharashtra stamp duty (6% when registered solely in a woman's name), and ₹30,000 registration fee.",
+          "Our unit-wise cost sheet itemizes every statutory line item upfront so buyers can plan down-payment and bank disbursement accurately.",
+        ],
+        highlights: [
+          "1% stamp duty saving for female homebuyers in Maharashtra",
+          "No GST on stamp duty or registration fees",
+          "Interactive Pune Stamp Duty Calculator available on portal",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the stamp duty and GST at Mahindra Rivenza Pune?",
+        a: "Mahindra Rivenza attracts 5% GST, 7% Maharashtra stamp duty (6% for women buyers), and a ₹30,000 registration fee.",
+      },
+    ],
+    ctaText: "Request All-Inclusive Tax & Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-10-90-clp-payment-plan",
+    topic: "CLP & Payment Plans",
+    h1: "Mahindra Rivenza Payment Plan: CLP Milestones & Launch Schemes",
+    metaTitle: "Mahindra Rivenza Payment Plan & CLP Milestones [2026]",
+    metaDescription:
+      "Understand Mahindra Rivenza's Construction-Linked Payment (CLP) schedule, booking token, agreement milestones & flexible launch schemes.",
+    badge: "CLP Schedule • RERA Escrow",
+    summary:
+      "Milestone-driven payment structure tied to verified excavation, plinth, slab casting, and finishing stages under MahaRERA escrow rules.",
+    keyStats: [
+      { label: "Booking Token", value: "Priority Allotment", color: "text-gold-400" },
+      { label: "Plan Type", value: "Construction-Linked", color: "text-white" },
+      { label: "Escrow Protection", value: "70% RERA Account", color: "text-emerald-400" },
+      { label: "Subvention", value: "Launch Offers Live", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Pay Only as Construction Progresses",
+        paragraphs: [
+          "Under the standard Construction-Linked Payment (CLP) plan, buyer installments are triggered only upon architect-certified structural milestones.",
+          "Early-stage Phase 1 buyers also gain access to priority floor selection and customized payment flexibility.",
+        ],
+        highlights: [
+          "Every demand letter backed by MahaRERA engineer certificates",
+          "Direct bank-to-escrow NEFT/RTGS or bank disbursement",
+          "Interactive CLP Milestone Calculator available online",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How does the Mahindra Rivenza payment plan work?",
+        a: "Payments follow a MahaRERA-compliant Construction-Linked Payment (CLP) schedule where installments align with plinth, slab, and finishing milestones.",
+      },
+    ],
+    ctaText: "Download Detailed Payment Milestone Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-pune-metro-line-3-connectivity",
+    topic: "Pune Metro Line 3 Access",
+    h1: "Mahindra Rivenza & Pune Metro Line 3 (Hinjewadi–Shivajinagar)",
+    metaTitle: "Mahindra Rivenza & Pune Metro Line 3 Connectivity Guide",
+    metaDescription:
+      "Discover how Pune Metro Line 3 (Maan–Hinjewadi–Balewadi–Shivajinagar) boosts commute speed & capital appreciation at Mahindra Rivenza Mahalunge.",
+    badge: "Metro Line 3 • Rapid Transit",
+    summary:
+      "Direct access to Hinjewadi Phase 1 and Balewadi Metro Line 3 stations puts Shivajinagar, University Chowk, and Civil Court within rapid rail reach.",
+    keyStats: [
+      { label: "Metro Line", value: "Line 3 (23.2 km)", color: "text-gold-400" },
+      { label: "Nearest Station", value: "7 Mins (Hinjewadi)", color: "text-emerald-400" },
+      { label: "Corridor", value: "Hinjewadi–Shivajinagar", color: "text-white" },
+      { label: "ROI Impact", value: "+15%–20% Uplift", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Car-Free Commuting Across West & Central Pune",
+        paragraphs: [
+          "The 23.2 km elevated Pune Metro Line 3 connects Megapolis Circle and Hinjewadi IT Park through Balewadi, Baner, and University Chowk to Shivajinagar.",
+          "Residents of Mahindra Rivenza reach Hinjewadi Phase 1 station in 7 minutes via the 4-lane Mula River Bridge.",
+        ],
+        highlights: [
+          "Interchange connectivity to Aqua & Purple Metro Lines at Civil Court",
+          "Eliminates peak-hour Baner Road and University Circle congestion",
+          "Proven metro-corridor rental premium for 2 & 3 BHK apartments",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How close is Mahindra Rivenza to Pune Metro Line 3?",
+        a: "Mahindra Rivenza is roughly 7 minutes from Hinjewadi Phase 1 Metro Station and 8–10 minutes from Balewadi Metro stations.",
+      },
+    ],
+    ctaText: "Explore Metro & Transit Connectivity Map",
+  },
+  {
+    slug: "mahindra-rivenza-mumbai-pune-expressway-connectivity",
+    topic: "Mumbai Expressway Access",
+    h1: "Mahindra Rivenza to Mumbai-Pune Expressway: 12-Min Seamless Access",
+    metaTitle: "Mahindra Rivenza to Mumbai-Pune Expressway Route [12 Mins]",
+    metaDescription:
+      "Fast 12-minute access from Mahindra Rivenza Mahalunge to the Mumbai-Pune Expressway (NH 48). Ideal for Mumbai buyers & weekend commuters.",
+    badge: "NH 48 & Expressway • 12 Mins",
+    summary:
+      "Positioned just minutes from the Wakad–Somatane Expressway entry, Mahindra Rivenza connects Mumbai, Navi Mumbai, and West Pune effortlessly.",
+    keyStats: [
+      { label: "Expressway", value: "12 Mins Drive", color: "text-emerald-400" },
+      { label: "To Mumbai", value: "~2 Hrs via Atal Setu", color: "text-gold-400" },
+      { label: "Lonavala", value: "40 Mins Drive", color: "text-white" },
+      { label: "Highway", value: "NH 48 Bypass", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "The Preferred Pune Home for Mumbai & Navi Mumbai Buyers",
+        paragraphs: [
+          "With Atal Setu (MTHL) and the Missing Link project cutting Mumbai–Pune travel time, Baner Annex / Mahalunge has become the first residential node entering Pune from Mumbai.",
+          "Buyers enjoy seamless weekend drives without crossing inner Pune city traffic.",
+        ],
+        highlights: [
+          "Direct exit access avoiding Chandani Chowk and Hinjewadi bottlenecks",
+          "2-hour connectivity to South Mumbai, BKC & Navi Mumbai Airport",
+          "High second-home and retirement appeal for Mumbai families",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How far is Mahindra Rivenza from the Mumbai-Pune Expressway?",
+        a: "Mahindra Rivenza is approximately 12 minutes from the Mumbai-Pune Expressway entry via Wakad / Somatane.",
+      },
+    ],
+    ctaText: "Get Driving Directions & Location Map",
+  },
+  {
+    slug: "mahindra-rivenza-it-professionals-hinjewadi-lifestyle",
+    topic: "IT Professionals Lifestyle",
+    h1: "Mahindra Rivenza for Hinjewadi & Baner IT Professionals [2026]",
+    metaTitle: "Mahindra Rivenza for IT Professionals | 7 Min Hinjewadi",
+    metaDescription:
+      "Why Hinjewadi, Baner & Balewadi tech leaders choose Mahindra Rivenza Mahalunge: 7-min commute, co-working pods, WFH study nooks & 44k clubhouse.",
+    badge: "Tech Workforce Hub • 7-Min Drive",
+    summary:
+      "Engineered for hybrid tech careers with 7-minute office commutes, fiber-ready WFH study alcoves, and resort-grade evening recovery.",
+    keyStats: [
+      { label: "Infosys / Wipro", value: "7–10 Mins Drive", color: "text-emerald-400" },
+      { label: "Balewadi High St", value: "8 Mins Drive", color: "text-gold-400" },
+      { label: "WFH Ready", value: "Co-Working + Study", color: "text-white" },
+      { label: "Rental Demand", value: "400K+ IT Workforce", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Reclaim 90 Minutes Every Day on Your Hinjewadi Commute",
+        paragraphs: [
+          "Living at Mahindra Rivenza saves up to 90 minutes of daily highway traffic compared to residing in Kothrud, Karve Nagar, or Viman Nagar.",
+          "Clubhouse co-working lounges and quiet 9+ acre green trails make remote workdays productive and restorative.",
+        ],
+        highlights: [
+          "7 mins to Hinjewadi Phase 1; 12–15 mins to Phase 2 & 3",
+          "8 mins to Balewadi High Street restaurants and Panchshil Business Park",
+          "Strong resale liquidity among incoming IT executives",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Rivenza good for Hinjewadi IT employees?",
+        a: "Yes. It is just 7 minutes from Hinjewadi Phase 1 via the Mula River Bridge and includes co-working spaces and WFH-friendly layouts.",
+      },
+    ],
+    ctaText: "Explore 2 & 3 BHK Homes for IT Families",
+  },
+  {
+    slug: "mahindra-rivenza-senior-citizen-family-friendly-design",
+    topic: "Senior & Family Living",
+    h1: "Mahindra Rivenza Senior-Friendly & Multi-Generational Community",
+    metaTitle: "Mahindra Rivenza Senior Citizen & Family-Friendly Living",
+    metaDescription:
+      "Discover vehicle-free podium walkways, reflexology paths, medical proximity & 3-4 BHK multi-generational homes at Mahindra Rivenza Mahalunge.",
+    badge: "Vehicle-Free Podium • Multi-Gen",
+    summary:
+      "Thoughtfully designed for three-generation families with 70%+ open vehicle-free greens, step-free ramps, and 10-minute access to Jupiter & Manipal Hospitals.",
+    keyStats: [
+      { label: "Podium Design", value: "Vehicle-Free Surface", color: "text-emerald-400" },
+      { label: "Jupiter Hospital", value: "10 Mins Drive", color: "text-gold-400" },
+      { label: "Schools", value: "5–12 Mins Access", color: "text-white" },
+      { label: "Open Space", value: "9+ Acres Greens", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Safe, Accessible & Peaceful Living for Parents and Children",
+        paragraphs: [
+          "By routing vehicular movement into basement levels, the entire 9+ acre landscaped podium remains safe for morning walks, senior citizen sit-outs, and children's play.",
+          "Leading multi-specialty hospitals (Jupiter, Manipal, Ruby Hall) and international schools (Mercedes-Benz, Orchid, Vibgyor) are within 5–12 minutes.",
+        ],
+        highlights: [
+          "Anti-skid bathroom tiles and step-free lobby elevators",
+          "Reflexology pathways, yoga lawn, and shaded gazebos",
+          "24x7 CCTV perimeter security and gated visitor management",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Rivenza safe and accessible for senior citizens?",
+        a: "Yes. It features a vehicle-free landscaped podium, step-free elevator lobbies, dedicated senior seating zones, and 10-minute access to Jupiter & Manipal Hospitals.",
+      },
+    ],
+    ctaText: "Book a Family Tour of the Township",
+  },
+  {
+    slug: "mahindra-rivenza-pet-friendly-biophilic-park-living",
+    topic: "Biophilic & Pet-Friendly",
+    h1: "Mahindra Rivenza Biophilic Parks, Miyawaki Trails & Pet-Friendly Zones",
+    metaTitle: "Mahindra Rivenza Biophilic Parks & Pet-Friendly Living",
+    metaDescription:
+      "Explore 9+ acres of biophilic greens, Miyawaki forest trails, riverfront breezes & pet-friendly open parks at Mahindra Rivenza Mahalunge.",
+    badge: "9+ Acres Greens • Biophilic",
+    summary:
+      "Over 70% open landscaped sanctuary along the Mula River bio-corridor with native flora, sensory gardens, and dedicated pet-friendly walking trails.",
+    keyStats: [
+      { label: "Green Cover", value: "9+ Acres Landscaped", color: "text-emerald-400" },
+      { label: "Open Ratio", value: "70%+ Open Space", color: "text-gold-400" },
+      { label: "Forest Zone", value: "Miyawaki Trails", color: "text-white" },
+      { label: "Microclimate", value: "Mula River Breeze", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Nature-First Urbanism in West Pune",
+        paragraphs: [
+          "Mahindra Rivenza's master plan preserves natural drainage contours and introduces native Miyawaki plantations that cool ambient temperatures.",
+          "Pet owners and nature lovers benefit from dedicated open lawns, shaded walking trails, and proximity to the Mahalunge–Mula riverfront belt.",
+        ],
+        highlights: [
+          "Dedicated pet-friendly park zone away from kids' tot-lots",
+          "Organic butterfly gardens and herb planters",
+          "Quiet balcony sit-outs overlooking central green courts",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How much open green space does Mahindra Rivenza have?",
+        a: "Mahindra Rivenza dedicates over 9+ acres (70%+ of the 13.46-acre master plan) to landscaped biophilic greens and open spaces.",
+      },
+    ],
+    ctaText: "Download Master Landscape Plan",
+  },
+  {
+    slug: "mahindra-rivenza-vs-baner-balewadi-ready-flats",
+    topic: "Rivenza vs Core Baner Resale",
+    h1: "Mahindra Rivenza Mahalunge vs 10-Year-Old Baner & Balewadi Resale Flats",
+    metaTitle: "Mahindra Rivenza vs Baner-Balewadi Resale Flats [2026]",
+    metaDescription:
+      "Compare buying a new-launch home at Mahindra Rivenza (₹90L*) vs older resale flats in Baner & Balewadi: price, clubhouse, parking & ROI.",
+    badge: "Price Arbitrage • 2026 Audit",
+    summary:
+      "Why smart Pune homebuyers choose brand-new IGBC Gold homes at Mahindra Rivenza over aging ₹1.40 Cr+ resale inventory in congested core Baner.",
+    keyStats: [
+      { label: "Rivenza Entry", value: "Starts ₹90 Lakhs*", color: "text-gold-400" },
+      { label: "Core Baner Rate", value: "₹12,500–₹15,000/sf", color: "text-white" },
+      { label: "Clubhouse", value: "~44K Sq.Ft vs Minimal", color: "text-emerald-400" },
+      { label: "Drive Gap", value: "Only 8 Mins Apart", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Modern Amenities & Higher Appreciation at 30–40% Lower Entry",
+        paragraphs: [
+          "Standalone 10–15-year-old buildings in Baner and Balewadi often lack EV charging, large clubhouses, and visitor parking while demanding 100% upfront resale cash.",
+          "Just 8 minutes away, Mahindra Rivenza offers a brand-new 13.46-acre gated township with construction-linked payments and higher 5-year appreciation headroom.",
+        ],
+        highlights: [
+          "30%–40% lower ticket size for comparable 2 & 3 BHK carpet areas",
+          "Full 80% bank loan funding without old-building valuation haircuts",
+          "5-year structural warranty & MahaRERA buyer protections",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Rivenza better value than buying resale in Baner?",
+        a: "Yes. At ₹90L* starting price, Mahindra Rivenza delivers a 13.46-acre IGBC Gold community and ~44,000 sq.ft. clubhouse just 8 minutes from Balewadi High Street.",
+      },
+    ],
+    ctaText: "Compare Cost Sheet vs Core Baner",
+  },
 ];
