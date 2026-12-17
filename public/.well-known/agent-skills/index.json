@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "mahindra-rivenza-lookup",
+      "type": "skill-md",
+      "description": "Query verified configurations, pricing, floor plans, clubhouse amenities, connectivity, and MahaRERA details for Mahindra Rivenza in Mahalunge, Baner Annex, Pune.",
+      "url": "https://mahindralifespaceshomes.in/.well-known/agent-skills/mahindra-rivenza-lookup/SKILL.md",
+      "digest": "sha256:ee48f0adb46ec164c228fc4a88669b0048cbc3920001a3b43f4f54de2e4ded1d"
+    },
+    {
+      "name": "mahindra-pune-portfolio",
+      "type": "skill-md",
+      "description": "Explore Mahindra Lifespaces residential projects across Pune and Mumbai, including Mahindra Citadel, Mahindra IvyLush, Mahindra Happinest Tathawade, and West Pune comparisons.",
+      "url": "https://mahindralifespaceshomes.in/.well-known/agent-skills/mahindra-pune-portfolio/SKILL.md",
+      "digest": "sha256:b048d7ae839681657c61d46dba061a0cf1511cc964f21573b33193b7e69770db"
+    }
+  ]
+}

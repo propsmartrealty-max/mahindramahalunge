@@ -325,7 +325,8 @@ export async function onRequest(context) {
       pathname === '/.well-known/openid-configuration' ||
       pathname === '/.well-known/oauth-authorization-server' ||
       pathname === '/.well-known/jwks.json' ||
-      pathname === '/.well-known/agent-card.json'
+      pathname === '/.well-known/agent-card.json' ||
+      pathname === '/.well-known/agent-skills/index.json'
     ) {
       const oauthHeaders = new Headers(response.headers);
       oauthHeaders.set('Content-Type', 'application/json; charset=utf-8');
