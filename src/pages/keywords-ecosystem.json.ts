@@ -19,6 +19,7 @@ import {
   punePropertyVlogAllKeywords,
   fourSupremePillars,
   googleKeywordPlannerResearchMatrix,
+  fivePillarKeywordDatabase,
 } from "../data/mahindraKeywordsEcosystem";
 
 export const GET: APIRoute = async () => {
@@ -33,6 +34,7 @@ export const GET: APIRoute = async () => {
     generatedAt: new Date().toISOString(),
     fourSupremePillars: fourSupremePillars,
     googleKeywordPlannerMatrix: googleKeywordPlannerResearchMatrix,
+    fivePillarKeywordDatabase: fivePillarKeywordDatabase,
     metrics: {
       totalDeduplicatedPermutations: allMahindraKeywordPermutations.length,
       mahindraAndMahindraPillarsCount: mahindraAndMahindraRivenzaPillars.length,

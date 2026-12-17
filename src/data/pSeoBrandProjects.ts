@@ -937,4 +937,182 @@ export const brandProjectData: BrandProjectItem[] = [
     ],
     image: "/images/official/master-plan-layout-cad.webp",
   },
+  {
+    slug: "mahindra-retreat-salisbury-park-pune",
+    name: "Mahindra Retreat",
+    shortName: "Mahindra Retreat",
+    location: "Salisbury Park, Gultekdi, Pune 411037",
+    microMarket: "Central / South Pune (Salisbury Park)",
+    status: "Delivered",
+    landArea: "Established Boutique Luxury Enclave",
+    typologies: ["2 BHK", "3 BHK Residences"],
+    unitsCount: "Delivered Boutique Community",
+    deliveryYear: "Delivered Legacy Landmark",
+    greenRating: "IGBC Green Living Standards",
+    h1: "Mahindra Retreat Salisbury Park, Pune: Delivered Legacy Residences",
+    metaTitle: "Mahindra Retreat Salisbury Park Pune | Delivered Legacy Homes",
+    metaDescription:
+      "Explore Mahindra Retreat in Salisbury Park, Pune — a delivered legacy residential community by Mahindra Lifespaces near Market Yard, Camp & Swargate.",
+    heroTagline:
+      "Salisbury Park, Pune · Delivered Legacy Community · Central Pune Connectivity",
+    distanceFromMahalunge: "17.5 km via University Road & Tilak Road",
+    transitHighlight:
+      "Minutes from Swargate Metro Station, Pune Camp, Koregaon Park & Satara Road",
+    keySpecs: [
+      { label: "Location", value: "Salisbury Park, Pune 411037" },
+      { label: "Configuration", value: "2 BHK & 3 BHK Residences" },
+      { label: "Status", value: "Delivered Legacy Project" },
+      { label: "Connectivity", value: "Near Swargate Metro & Camp" },
+      { label: "Developer", value: "Mahindra Lifespaces" },
+    ],
+    amenityHighlights: [
+      "Lush Mature Landscaping & Quiet Residential Streets",
+      "Community Clubhouse, Fitness Zone & Kids Play Area",
+      "24x7 Gated Security & Power Backup",
+    ],
+    investmentCase:
+      "Mahindra Retreat demonstrates Mahindra Lifespaces' multi-decade delivery legacy in Central Pune's Salisbury Park, commanding enduring resale value and low-vacancy family demand.",
+    rentalYield: "3.6% – 4.1%",
+    faqs: [
+      {
+        q: "Where is Mahindra Retreat located in Pune?",
+        a: "Mahindra Retreat is a delivered residential enclave in Salisbury Park, Pune 411037, close to Swargate Metro and Pune Camp.",
+      },
+    ],
+    image: "/images/official/yoga-lawn-biophilic-gardens.webp",
+  },
+  {
+    slug: "mahindra-le-mirage-boat-club-road-pune",
+    name: "Mahindra Le Mirage",
+    shortName: "Mahindra Le Mirage",
+    location: "Boat Club Road, Sangamwadi, Pune 411001",
+    microMarket: "Central Pune (Boat Club Road)",
+    status: "Delivered",
+    landArea: "Ultra-Prime Central Pune Address",
+    typologies: ["3 BHK", "4 BHK Luxury Residences"],
+    unitsCount: "Boutique Ultra-Luxury Enclave",
+    deliveryYear: "Delivered Flagship Legacy",
+    greenRating: "Low-Density Heritage Enclave",
+    h1: "Mahindra Le Mirage Boat Club Road, Pune: Ultra-Prime Legacy Homes",
+    metaTitle: "Mahindra Le Mirage Boat Club Road Pune | Luxury Residences",
+    metaDescription:
+      "Discover Mahindra Le Mirage on Boat Club Road, Pune — a delivered ultra-prime Mahindra Lifespaces address near Koregaon Park & Bund Garden Metro.",
+    heroTagline:
+      "Boat Club Road, Pune · Delivered Ultra-Prime Address · Near Koregaon Park",
+    distanceFromMahalunge: "16.2 km via Baner Road & Shivajinagar",
+    transitHighlight:
+      "Walking distance to Bund Garden Metro Station, Koregaon Park & Pune Railway Station",
+    keySpecs: [
+      { label: "Location", value: "Boat Club Road, Pune 411001" },
+      { label: "Configuration", value: "3 BHK & 4 BHK Luxury" },
+      { label: "Status", value: "Delivered Legacy Landmark" },
+      { label: "Adjacency", value: "Koregaon Park & Bund Garden" },
+      { label: "Developer", value: "Mahindra Lifespaces" },
+    ],
+    amenityHighlights: [
+      "Prestigious Boat Club Road Address with Mature Tree Canopy",
+      "Spacious Floor Plates & High-Privacy Resident Community",
+      "24x7 Security & Dedicated Covered Parking",
+    ],
+    investmentCase:
+      "Boat Club Road is Pune's blue-chip residential micro-market; Mahindra Le Mirage holds trophy scarcity value alongside newer Mahindra Lifespaces launches like Mahindra Rivenza Mahalunge.",
+    rentalYield: "3.5% – 4.0%",
+    faqs: [
+      {
+        q: "Is Mahindra Le Mirage on Boat Club Road delivered?",
+        a: "Yes, Mahindra Le Mirage is a delivered ultra-prime legacy residential development by Mahindra Lifespaces on Boat Club Road, Pune.",
+      },
+    ],
+    image: "/images/official/mahindra-rivenza-architectural-elevation.webp",
+  },
+  {
+    slug: "mahindra-citadel-bastion-sanctum-pimpri",
+    name: "Mahindra Citadel Bastion & Codename Sanctum",
+    shortName: "Citadel Bastion & Sanctum",
+    location: "Vallabh Nagar, Pimpri, Pune 411018",
+    microMarket: "Pimpri-Chinchwad (PCMC)",
+    status: "Under Construction",
+    landArea: "9.66 Acres Integrated Township Phases",
+    typologies: ["2 BHK", "3 BHK", "4 BHK Residences"],
+    unitsCount: "Bastion Phase 1/2, Tower L & Codename Sanctum",
+    deliveryYear: "Phased Handover Under MahaRERA",
+    reraNumber: "P52100047468 / P52100051877",
+    greenRating: "IGBC Certified Green Township",
+    h1: "Mahindra Citadel Bastion & Codename Sanctum Pimpri: 2, 3 & 4 BHK",
+    metaTitle: "Mahindra Citadel Bastion & Sanctum Pimpri | 2, 3 & 4 BHK",
+    metaDescription:
+      "Explore Mahindra Citadel Bastion, Phase 3 Towers & Codename Sanctum in Vallabh Nagar, Pimpri, Pune. 2, 3 & 4 BHK homes near Sant Tukaram Metro.",
+    heroTagline:
+      "Vallabh Nagar, Pimpri · Bastion & Sanctum Phases · Walk to Metro Station",
+    distanceFromMahalunge: "14.2 km via Mumbai-Pune Highway",
+    transitHighlight:
+      "Direct walking access to Sant Tukaram Nagar Metro Station on Old Mumbai-Pune Highway",
+    keySpecs: [
+      { label: "Location", value: "Vallabh Nagar, Pimpri, Pune" },
+      { label: "Phases", value: "Bastion, Phase 3 & Sanctum" },
+      { label: "Configuration", value: "2, 3 & 4 BHK Homes" },
+      { label: "MahaRERA", value: "P52100047468 / P52100051877" },
+      { label: "Transit", value: "Sant Tukaram Metro Station" },
+    ],
+    amenityHighlights: [
+      "53,000+ Sq.Ft. Dual Clubhouses & Half-Olympic Pool",
+      "Private Cinema Lounge, Co-Working Pods & Sports Courts",
+      "Zero-Step Podium Walkways & IGBC Green Engineering",
+    ],
+    investmentCase:
+      "Mahindra Citadel's Bastion and Codename Sanctum phases offer direct Metro connectivity in PCMC, complementing Mahindra Rivenza's West Pune IT-corridor leadership in Mahalunge.",
+    rentalYield: "4.2% – 4.8%",
+    faqs: [
+      {
+        q: "What is the difference between Mahindra Citadel and Mahindra Rivenza?",
+        a: "Mahindra Citadel (Bastion & Sanctum) is a 9.66-acre transit-oriented community in Pimpri (PCMC) near Sant Tukaram Metro, while Mahindra Rivenza is a 13.46-acre biophilic township in Mahalunge / Baner Annex (West Pune) 7 minutes from Hinjewadi Phase 1.",
+      },
+    ],
+    image: "/images/official/swimming-pool-sunken-aqua-bar.webp",
+  },
+  {
+    slug: "mahindra-ivylush-phase-2-codename-crown-kharadi",
+    name: "Mahindra IvyLush Phase 2 & Codename Crown",
+    shortName: "IvyLush Phase 2 & Crown",
+    location: "Kharadi Annex / Wagholi, East Pune 412207",
+    microMarket: "East Pune (Kharadi Annex)",
+    status: "Under Construction",
+    landArea: "5.4 Acres Biophilic East Pune Township",
+    typologies: ["2 BHK", "3 BHK", "4 BHK Luxury"],
+    unitsCount: "Towers A–E (Phase 1 & Phase 2 / Codename Crown)",
+    deliveryYear: "March – August 2030 (MahaRERA)",
+    reraNumber: "P52100055146 / P52100055147",
+    greenRating: "IGBC Pre-Certified Platinum",
+    h1: "Mahindra IvyLush Phase 2 & Codename Crown Kharadi Annex, Pune",
+    metaTitle: "Mahindra IvyLush Phase 2 & Codename Crown Kharadi Pune",
+    metaDescription:
+      "Explore Mahindra IvyLush Phase 2 & Codename Crown in Kharadi Annex, East Pune. 2, 3 & 4 BHK biophilic homes near EON IT Park & WTC Pune.",
+    heroTagline:
+      "Kharadi Annex, East Pune · Phase 2 & Codename Crown · Near EON IT Park",
+    distanceFromMahalunge: "24.5 km via Kharadi Bypass",
+    transitHighlight:
+      "Minutes from EON Free Zone, World Trade Center (WTC) Kharadi, Viman Nagar & Pune Airport",
+    keySpecs: [
+      { label: "Location", value: "Kharadi Annex, East Pune" },
+      { label: "Phases", value: "Phase 2 & Codename Crown" },
+      { label: "Configuration", value: "2, 3 & 4 BHK Residences" },
+      { label: "MahaRERA", value: "P52100055146 / P52100055147" },
+      { label: "IT Hub", value: "EON IT Park & WTC Pune" },
+    ],
+    amenityHighlights: [
+      "22,000 Sq.Ft. Dual Clubhouses & Camping Machan",
+      "Rooftop Infinity Views, Adventure Zone & Work Pods",
+      "IGBC Platinum Pre-Certified Biophilic Master Plan",
+    ],
+    investmentCase:
+      "Mahindra IvyLush Phase 2 & Codename Crown anchor East Pune's EON IT Park rental engine, balancing Mahindra Lifespaces' West Pune flagship at Mahindra Rivenza Mahalunge.",
+    rentalYield: "4.4% – 5.0%",
+    faqs: [
+      {
+        q: "How close is Mahindra IvyLush Phase 2 to EON IT Park Kharadi?",
+        a: "Mahindra IvyLush Phase 2 & Codename Crown are located in Kharadi Annex, just minutes from EON Free Zone and World Trade Center (WTC) Pune.",
+      },
+    ],
+    image: "/images/official/floodlit-futsal-football-turf.webp",
+  },
 ];

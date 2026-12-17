@@ -103,6 +103,170 @@ export const fourSupremePillars = [
 ];
 
 // ==============================================================================
+// 1C. STRUCTURED 5-PILLAR MASTER KEYWORD-TO-URL DATABASE (ANTI-CANNIBALIZATION)
+// 1-to-1 Canonical Mapping: Keyword | Project | Location | Config | Intent | URL
+// ==============================================================================
+export interface StructuredKeywordMapping {
+  keyword: string;
+  projectOrDeveloper: string;
+  location: string;
+  configuration: string;
+  searchIntent: "Transactional" | "Commercial" | "Navigational" | "Informational";
+  primaryOrSecondary: "Primary" | "Secondary";
+  suggestedLandingPage: string;
+  classification: "Transactional" | "Blog / Guide";
+  priority: "P1 - Highest" | "P2 - High" | "P3 - Medium";
+  seoTitle: string;
+}
+
+export const fivePillarKeywordDatabase: StructuredKeywordMapping[] = [
+  {
+    keyword: "Mahindra Rivenza",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Baner Annexe, Mahalunge, Pune",
+    configuration: "2, 3 & 4 BHK",
+    searchIntent: "Navigational",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "Mahindra Rivenza | Mahalunge, Baner Annex Pune [₹90L*]",
+  },
+  {
+    keyword: "Mahindra Rivenza Mahalunge",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Mahalunge, Pune",
+    configuration: "2, 3 & 4 BHK",
+    searchIntent: "Transactional",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/mahindra-rivenza/mahindra-rivenza-mahalunge-project-overview/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "Mahindra Lifespaces Rivenza Mahalunge Project [₹90L*]",
+  },
+  {
+    keyword: "Mahindra Rivenza price",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Baner Annexe, Mahalunge, Pune",
+    configuration: "2, 3 & 4 BHK",
+    searchIntent: "Transactional",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/pricing/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "Mahindra Rivenza Mahalunge Price List & Cost Sheet [₹90L*]",
+  },
+  {
+    keyword: "Mahindra Rivenza floor plan",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Baner Annexe, Mahalunge, Pune",
+    configuration: "2, 3 & 4 BHK",
+    searchIntent: "Transactional",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/floor-plans/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "Mahindra Rivenza Floor Plans: 2, 3 & 4 BHK Layouts PDF",
+  },
+  {
+    keyword: "Mahindra Rivenza 2 BHK",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Mahalunge, Pune",
+    configuration: "2 BHK",
+    searchIntent: "Transactional",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/residences/2-bhk/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "2 BHK Flats in Mahindra Rivenza Mahalunge | Starts ₹90L*",
+  },
+  {
+    keyword: "Mahindra Rivenza 3 BHK",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Mahalunge, Pune",
+    configuration: "3 BHK",
+    searchIntent: "Transactional",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/residences/3-bhk/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "3 BHK Flats in Mahindra Rivenza Mahalunge | From ₹1.31Cr*",
+  },
+  {
+    keyword: "Mahindra Rivenza 4 BHK",
+    projectOrDeveloper: "Mahindra Rivenza",
+    location: "Mahalunge, Pune",
+    configuration: "4 BHK",
+    searchIntent: "Transactional",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/residences/4-bhk/",
+    classification: "Transactional",
+    priority: "P1 - Highest",
+    seoTitle: "4 BHK Sky Villas Mahindra Rivenza Mahalunge | ₹2.20Cr*",
+  },
+  {
+    keyword: "Mahindra Lifespaces Pune projects",
+    projectOrDeveloper: "Mahindra Lifespaces",
+    location: "Pune & PCMC",
+    configuration: "All Configurations",
+    searchIntent: "Commercial",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/brand/projects/",
+    classification: "Transactional",
+    priority: "P2 - High",
+    seoTitle: "Mahindra Lifespaces Projects: Pune & Mumbai [2026]",
+  },
+  {
+    keyword: "Mahindra Citadel Pimpri",
+    projectOrDeveloper: "Mahindra Citadel",
+    location: "Vallabh Nagar, Pimpri, Pune",
+    configuration: "1, 2, 3 & 4 BHK",
+    searchIntent: "Commercial",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/brand/projects/mahindra-citadel-pimpri-metro/",
+    classification: "Transactional",
+    priority: "P2 - High",
+    seoTitle: "Mahindra Citadel Pune [Project Review & Status]",
+  },
+  {
+    keyword: "Mahindra IvyLush Kharadi Annex",
+    projectOrDeveloper: "Mahindra IvyLush",
+    location: "Kharadi Annex, East Pune",
+    configuration: "2, 3 & 4 BHK",
+    searchIntent: "Commercial",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/brand/projects/mahindra-ivylush-kharadi-annex/",
+    classification: "Transactional",
+    priority: "P2 - High",
+    seoTitle: "Mahindra IvyLush Pune [Project Review & Status]",
+  },
+  {
+    keyword: "West Pune real estate",
+    projectOrDeveloper: "West Pune Market",
+    location: "Mahalunge, Baner, Balewadi, Hinjewadi, Wakad",
+    configuration: "2, 3 & 4 BHK",
+    searchIntent: "Informational",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/articles/west-pune-real-estate-complete-2026-guide/",
+    classification: "Blog / Guide",
+    priority: "P2 - High",
+    seoTitle: "West Pune Real Estate Guide 2026 [Property Rates & ROI]",
+  },
+  {
+    keyword: "Pune real estate market 2026",
+    projectOrDeveloper: "Pune Real Estate",
+    location: "Pune & PCMC",
+    configuration: "All Configurations",
+    searchIntent: "Commercial",
+    primaryOrSecondary: "Primary",
+    suggestedLandingPage: "/pune-real-estate/",
+    classification: "Transactional",
+    priority: "P2 - High",
+    seoTitle: "Pune Real Estate 2026 | Mahindra Rivenza Mahalunge [₹90L*]",
+  },
+];
+
+// ==============================================================================
 // 1B. GOOGLE KEYWORD PLANNER RESEARCH & INTELLIGENCE MATRIX
 // Verified Keyword Planner metrics: Avg Monthly Searches, Competition, CPC & Intent
 // ==============================================================================
