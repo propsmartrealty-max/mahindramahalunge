@@ -1,0 +1,88 @@
+{
+  "name": "Mahindra Rivenza & Mahindra Lifespaces Pune Agent",
+  "version": "1.0.0",
+  "description": "Official AI-ready real estate information and search agent for Mahindra Rivenza (Baner Annex, Mahalunge, Pune) and Mahindra Lifespaces Pune & Mumbai residential projects.",
+  "url": "https://mahindralifespaceshomes.in/",
+  "provider": {
+    "organization": "Mahindra Lifespaces Mahalunge Showcase",
+    "url": "https://mahindralifespaceshomes.in/"
+  },
+  "documentationUrl": "https://mahindralifespaceshomes.in/llms.txt",
+  "supportedInterfaces": [
+    {
+      "url": "https://mahindralifespaceshomes.in/",
+      "protocolBinding": "HTTP+JSON",
+      "transport": "HTTP+JSON"
+    },
+    {
+      "url": "https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com/mcp",
+      "protocolBinding": "MCP",
+      "transport": "SSE"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json",
+    "text/html"
+  ],
+  "skills": [
+    {
+      "id": "mahindra-rivenza-project-details",
+      "name": "Mahindra Rivenza Project & Configuration Lookup",
+      "description": "Retrieve verified specifications, 2/3/4 BHK configurations, carpet areas, indicative pricing from ₹90L*, 44,000+ sq.ft clubhouse amenities, and MahaRERA details for Mahindra Rivenza in Mahalunge, Baner Annex, Pune.",
+      "tags": [
+        "mahindra-rivenza",
+        "mahalunge",
+        "baner-annex",
+        "pune-real-estate",
+        "2bhk",
+        "3bhk",
+        "4bhk"
+      ],
+      "examples": [
+        "What are the 2, 3, and 4 BHK configurations and starting prices at Mahindra Rivenza Mahalunge?",
+        "List the clubhouse and sustainability features of Mahindra Rivenza."
+      ]
+    },
+    {
+      "id": "west-pune-connectivity-and-comparisons",
+      "name": "West Pune Connectivity & Project Comparisons",
+      "description": "Compare Mahindra Rivenza against Mahalunge, Baner, Balewadi, Hinjewadi IT Park, and Wakad developments, including Metro Line 3 transit distances and Pride World City comparisons.",
+      "tags": [
+        "hinjewadi",
+        "baner",
+        "balewadi",
+        "wakad",
+        "comparison",
+        "metro-line-3"
+      ],
+      "examples": [
+        "How far is Mahindra Rivenza from Hinjewadi IT Park Phase 1 and Balewadi High Street?"
+      ]
+    },
+    {
+      "id": "mahindra-lifespaces-portfolio",
+      "name": "Mahindra Lifespaces Pune & Mumbai Portfolio",
+      "description": "Explore Mahindra Lifespaces developments across Pune and Mumbai including Mahindra Citadel, Mahindra IvyLush, Mahindra Happinest Tathawade, and Mumbai residences.",
+      "tags": [
+        "mahindra-lifespaces",
+        "citadel",
+        "ivylush",
+        "happinest",
+        "mumbai"
+      ],
+      "examples": [
+        "Which Mahindra Lifespaces projects are available in Pune and Mumbai?"
+      ]
+    }
+  ]
+}
