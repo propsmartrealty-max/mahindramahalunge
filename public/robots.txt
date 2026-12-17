@@ -469,6 +469,7 @@ Disallow: /
 # 10. Default Directive for All Other Compliant Crawlers
 # ------------------------------------------------------------------------------
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /_astro/
 Allow: /images/
