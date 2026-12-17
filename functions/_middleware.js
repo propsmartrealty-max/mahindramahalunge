@@ -361,6 +361,111 @@ export async function onRequest(context) {
   const cfCity = request.headers.get('cf-ipcity') || 'Pune';
   const cfRay = request.headers.get('cf-ray') || 'edge';
 
+  // 6b. Markdown for Agents (Content Negotiation: Accept: text/markdown)
+  const acceptHeader = (request.headers.get('accept') || '').toLowerCase();
+  const wantsMarkdown = acceptHeader.includes('text/markdown') && response.status < 400;
+
+  if (wantsMarkdown) {
+    const rawHtml = await response.text();
+    const decodeEntities = (str) =>
+      str
+        .replace(/&amp;/gi, '&')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;|&#x27;|&apos;/gi, "'")
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&ndash;/gi, '–')
+        .replace(/&mdash;/gi, '—')
+        .replace(/&rsquo;|&lsquo;/gi, "'")
+        .replace(/&rdquo;|&ldquo;/gi, '"')
+        .replace(/&bull;/gi, '•')
+        .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+
+    const titleMatch = rawHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const descMatch =
+      rawHtml.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) ||
+      rawHtml.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+    const canonicalMatch =
+      rawHtml.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)["']/i) ||
+      rawHtml.match(/<link[^>]+href=["']([^"']*)["'][^>]+rel=["']canonical["']/i);
+
+    const pageTitle = decodeEntities((titleMatch ? titleMatch[1] : 'Mahindra Rivenza Mahalunge').replace(/\s+/g, ' ').trim());
+    const pageDesc = decodeEntities((descMatch ? descMatch[1] : '').replace(/\s+/g, ' ').trim());
+    const canonicalUrl = canonicalMatch ? canonicalMatch[1].trim() : `https://mahindralifespaceshomes.in${pathname}`;
+
+    const mainMatch =
+      rawHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) ||
+      rawHtml.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i) ||
+      rawHtml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+    let contentHtml = mainMatch ? mainMatch[1] : rawHtml;
+
+    contentHtml = contentHtml
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<(script|style|noscript|svg|template|nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+      .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, lvl, inner) => `\n\n${'#'.repeat(Number(lvl))} ${inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n\n`)
+      .replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, text) => {
+        const label = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!label) return '';
+        const absHref = href.startsWith('/') ? `https://mahindralifespaceshomes.in${href}` : href;
+        return `[${label}](${absHref})`;
+      })
+      .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, inner) => `**${inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}**`)
+      .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, inner) => `*${inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}*`)
+      .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, inner) => `\`${inner.replace(/<[^>]+>/g, '').trim()}\``)
+      .replace(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi, (_, row) => {
+        const cells = [];
+        row.replace(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi, (__, ___, cell) => {
+          cells.push(cell.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+          return '';
+        });
+        return cells.length ? `\n| ${cells.join(' | ')} |` : '\n';
+      })
+      .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, inner) => `\n- ${inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`)
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(p|div|section|article|blockquote|ul|ol|table|thead|tbody)>/gi, '\n\n')
+      .replace(/<[^>]+>/g, ' ');
+
+    const bodyText = decodeEntities(contentHtml)
+      .split('\n')
+      .map((line) => line.replace(/[ \t]{2,}/g, ' ').trim())
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
+    const frontmatter = [
+      '---',
+      `title: "${pageTitle.replace(/"/g, '\\"')}"`,
+      ...(pageDesc ? [`description: "${pageDesc.replace(/"/g, '\\"')}"`] : []),
+      `url: "${canonicalUrl}"`,
+      '---',
+      '',
+    ].join('\n');
+
+    const markdown = `${frontmatter}${bodyText}\n`;
+    const estimatedTokens = String(Math.max(1, Math.ceil(markdown.length / 4)));
+
+    const mdHeaders = new Headers();
+    mdHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
+    mdHeaders.set('x-markdown-tokens', estimatedTokens);
+    mdHeaders.set('Vary', 'Accept, Accept-Encoding');
+    mdHeaders.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+    mdHeaders.set('Cache-Tag', 'mahindra-lifespaces, markdown-for-agents');
+    mdHeaders.set('X-Content-Type-Options', 'nosniff');
+    mdHeaders.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+    mdHeaders.set('X-Edge-SEO-Engine', 'Cloudflare-Enterprise-Rivenza-v5.0');
+    mdHeaders.set('X-Edge-Bot-Classification', botCategory);
+    mdHeaders.set('X-Edge-Timestamp', currentIsoTimestamp);
+    mdHeaders.set('Link', `<${canonicalUrl}>; rel="canonical"`);
+    mdHeaders.set('X-Robots-Tag', isPagesPreview ? 'noindex, nofollow' : 'index, follow');
+
+    return new Response(markdown, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: mdHeaders,
+    });
+  }
+
   // 7. Edge HTMLRewriter Transformations (Core Web Vitals + Security + Edge Telemetry)
   class HeroImageRewriter {
     element(element) {
@@ -512,7 +617,7 @@ export async function onRequest(context) {
     'Cache-Control',
     'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400'
   );
-  modifiedHeaders.set('Vary', 'Accept-Encoding');
+  modifiedHeaders.set('Vary', 'Accept, Accept-Encoding');
 
   // Edge Telemetry & Global Anycast PoP Headers
   if (request.cf) {
