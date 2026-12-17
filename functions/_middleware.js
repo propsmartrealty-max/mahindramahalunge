@@ -73,7 +73,7 @@ export async function onRequest(context) {
   if (LEGACY_REDIRECTS[normalizedPath]) {
     normalizedPath = LEGACY_REDIRECTS[normalizedPath];
   }
-  if (!isApiRoute && !isStaticFile && !normalizedPath.endsWith('/')) {
+  if (!isApiRoute && !isStaticFile && !normalizedPath.startsWith('/.well-known/') && !normalizedPath.endsWith('/')) {
     normalizedPath = `${normalizedPath}/`;
   }
 
