@@ -11,7 +11,7 @@ const editorialArticles = [
       "The ultimate guide to Mahindra Rivenza: 13.46 acres, 1,236 residences across Phase 1, ₹90L* launch pricing, 44,000 sq.ft clubhouse, and MahaRERA numbers PR1261012602102 and PM1261012602103.",
   },
   {
-    slug: "mahindra-mahalunge-master-township-guide-2026",
+    slug: "mahindra-rivenza-mahalunge-master-township-guide-2026",
     title:
       "Mahindra Mahalunge: Complete Project Review, Pricing & PMRDA Infrastructure 2026",
     pubDate: "Wed, 04 Nov 2026 00:00:00 GMT",
@@ -19,7 +19,7 @@ const editorialArticles = [
       "In-depth buyer review of Mahindra Mahalunge: PMRDA Town Planning Scheme 1, 4-lane river bridge to Hinjewadi, and competitive benchmarking against Godrej and VTP.",
   },
   {
-    slug: "mahindra-baner-annexe-luxury-apartments-pune",
+    slug: "mahindra-rivenza-baner-annexe-luxury-apartments-pune",
     title:
       "Mahindra Baner Annexe: Luxury 2, 3 & 4 BHK Residences, Rates & Location Advantage",
     pubDate: "Wed, 04 Nov 2026 00:00:00 GMT",
@@ -27,7 +27,7 @@ const editorialArticles = [
       "Discover why Mahindra Baner Annexe delivers a 42% price arbitrage over central Baner with 8-minute connectivity to Balewadi High Street and 2.65 lakh sq.ft. of amenities.",
   },
   {
-    slug: "mahindra-pune-residential-projects-ecosystem",
+    slug: "mahindra-rivenza-and-mahindra-pune-residential-ecosystem",
     title:
       "Mahindra Pune: Complete Real Estate Portfolio, Upcoming Launches & Track Record 2026",
     pubDate: "Wed, 04 Nov 2026 00:00:00 GMT",
@@ -35,7 +35,7 @@ const editorialArticles = [
       "Institutional analysis of Mahindra Pune projects by Mahindra Lifespaces: Mahindra Rivenza (Mahalunge/Baner Annexe), IvyLush (Kharadi), Citadel (Pimpri), and Happinest.",
   },
   {
-    slug: "mahindra-lifespaces-mumbai-residential-projects-portfolio-2026",
+    slug: "mahindra-rivenza-and-mahindra-lifespaces-mumbai-projects-2026",
     title:
       "Mahindra Lifespaces Mumbai Residential Projects Portfolio (2026 Complete Guide)",
     pubDate: "Mon, 14 Dec 2026 00:00:00 GMT",
@@ -43,7 +43,7 @@ const editorialArticles = [
       "Complete 2026 guide to Mahindra Lifespaces Mumbai & MMR projects: Vista Kandivali East, BeaconHill Mahalaxmi, Rainforest Kanjurmarg, Vicino Andheri East, Alcove & Happinest Kalyan.",
   },
   {
-    slug: "mahindra-lifespaces-pune-vs-mumbai-real-estate-investment-guide-2026",
+    slug: "mahindra-rivenza-pune-vs-mumbai-real-estate-investment-2026",
     title:
       "Mahindra Lifespaces Pune vs. Mumbai: 2026 Capital & Rental Yield Guide",
     pubDate: "Mon, 14 Dec 2026 00:00:00 GMT",
@@ -51,7 +51,7 @@ const editorialArticles = [
       "Compare Mahindra Pune (Rivenza Mahalunge, Citadel, IvyLush) vs Mumbai (Vista, BeaconHill, Vicino, Happinest) on rental yield, entry price, and Metro appreciation.",
   },
   {
-    slug: "mahindra-lifespaces-13-acres-mahalunge-project-preview",
+    slug: "mahindra-rivenza-13-acres-mahalunge-project-preview",
     title:
       "Mahindra Lifespaces Acquires 13.46 Acres in Mahalunge: ₹3,500 Cr Master Plan Preview",
     pubDate: "Mon, 20 Oct 2025 00:00:00 GMT",
@@ -59,7 +59,7 @@ const editorialArticles = [
       "Detailed breakdown of Mahindra Lifespaces strategic acquisition in the Nande–Mahalunge corridor, featuring 2, 3 & 4 BHK future-ready sustainable residences.",
   },
   {
-    slug: "mahindra-mahalunge-vs-godrej-vtp-kolte-patil",
+    slug: "mahindra-rivenza-vs-godrej-vtp-kolte-patil",
     title:
       "Mahindra Mahalunge vs Godrej Hillside vs VTP Blue Waters vs Kolte Patil: The Definitive Comparison",
     pubDate: "Sun, 15 Jan 2026 00:00:00 GMT",
@@ -67,7 +67,7 @@ const editorialArticles = [
       "An objective head-to-head evaluation of land density, developer trust, construction quality, green ratings, and ROI across Mahalunges landmark developments.",
   },
   {
-    slug: "mahalunge-pin-code-connectivity-infrastructure-guide-2026",
+    slug: "mahindra-rivenza-mahalunge-pin-code-connectivity-infrastructure-guide-2026",
     title:
       "Mahalunge Pune Pin Code 411045: Infrastructure, DP Roads & Metro Line 3 Connectivity Guide",
     pubDate: "Mon, 16 Feb 2026 00:00:00 GMT",
@@ -75,7 +75,7 @@ const editorialArticles = [
       "Exhaustive locality dossier covering postal pin code 411045, PMRDA 36m DP road network, Hinjewadi-Mahalunge bridge, Metro Line 3, and Ring Road alignment.",
   },
   {
-    slug: "mahindra-lifespaces-pune-track-record-residential-legacy",
+    slug: "mahindra-rivenza-mahindra-lifespaces-pune-track-record-legacy",
     title:
       "Mahindra Lifespaces in Pune: A Proven Legacy of Delivered Trust Across Landmark Communities",
     pubDate: "Wed, 18 Feb 2026 00:00:00 GMT",
@@ -83,7 +83,7 @@ const editorialArticles = [
       "Discover Mahindra Lifespaces delivered Pune communities—from Antheia and Centralis to Happinest Tathawade and the upcoming 13.46-acre Mahalunge community.",
   },
   {
-    slug: "mahalunge-vs-baner-vs-hinjewadi",
+    slug: "mahindra-rivenza-mahalunge-vs-baner-vs-hinjewadi",
     title:
       "Mahalunge vs Baner vs Hinjewadi: Which Location Offers the Best ROI & Lifestyle?",
     pubDate: "Fri, 20 Feb 2026 00:00:00 GMT",
@@ -91,7 +91,7 @@ const editorialArticles = [
       "An objective comparative study of property prices, rental yields, civic infrastructure, and long-term capital appreciation across Punes golden triangle.",
   },
   {
-    slug: "pmrda-town-planning-scheme-mahalunge",
+    slug: "mahindra-rivenza-pmrda-town-planning-scheme-mahalunge",
     title:
       "PMRDA Town Planning Scheme at Mahalunge: 36M Roads, Metro 3 & Ring Road Impact",
     pubDate: "Mon, 23 Feb 2026 00:00:00 GMT",
@@ -99,7 +99,7 @@ const editorialArticles = [
       "How Punes flagship PMRDA model Town Planning Scheme is transforming Mahalunge into a world-class smart urban habitat with underground utility networks.",
   },
   {
-    slug: "mahalunge-property-prices-investment-trends",
+    slug: "mahindra-rivenza-mahalunge-property-prices-investment-trends",
     title:
       "Mahalunge Property Price Trends 2026: Historical Appreciation & 5-Year Forecast",
     pubDate: "Wed, 25 Feb 2026 00:00:00 GMT",
@@ -107,7 +107,7 @@ const editorialArticles = [
       "Comprehensive data on price per sq.ft., rental yield averages (4.2% - 5.5%), and the upcoming price inflection following Grade-A developer entries.",
   },
   {
-    slug: "schools-hospitals-it-parks-near-mahalunge",
+    slug: "mahindra-rivenza-schools-hospitals-it-parks-near-mahalunge",
     title:
       "Social Infrastructure in Mahalunge: Top International Schools, Hospitals & IT Tech Parks",
     pubDate: "Fri, 27 Feb 2026 00:00:00 GMT",
@@ -115,7 +115,7 @@ const editorialArticles = [
       "Explore proximity to Mahindra International School, DPS Pune, Symbiosis, Jupiter Hospital, and Hinjewadi IT Park Phases 1, 2, and 3.",
   },
   {
-    slug: "why-mahalunge-nande-maan-is-punes-next-billion-dollar-growth-corridor",
+    slug: "mahindra-rivenza-mahalunge-nande-maan-growth-corridor",
     title:
       "Why Nande-Mahalunge-Maan is Punes Next Billion-Dollar Residential Growth Corridor",
     pubDate: "Tue, 03 Mar 2026 00:00:00 GMT",
@@ -123,7 +123,7 @@ const editorialArticles = [
       "The confluence of geographic green belts, riverfront topography, IT tech job corridors, and institutional investments shaping the western horizon.",
   },
   {
-    slug: "mahindra-lifespaces-mahalunge-upcoming-project-guide",
+    slug: "mahindra-rivenza-mahalunge-upcoming-project-guide",
     title:
       "Mahindra Lifespaces Mahalunge: Upcoming Project Guide (13.46-Acre Acquisition & Pre-Launch Insights)",
     pubDate: "Thu, 05 Mar 2026 00:00:00 GMT",
@@ -131,7 +131,7 @@ const editorialArticles = [
       "Comprehensive overview of the upcoming 13.46-acre master development announced in October 2025: ₹3,500 Cr GDV, biophilic living, and pre-launch timeline.",
   },
   {
-    slug: "mahindra-lifespaces-acquires-land-in-nande-mahalunge-what-it-means",
+    slug: "mahindra-rivenza-nande-mahalunge-land-acquisition-guide",
     title:
       "Mahindra Lifespaces Acquires Land in Nande-Mahalunge: What It Means for Pune Real Estate",
     pubDate: "Sun, 08 Mar 2026 00:00:00 GMT",
@@ -139,7 +139,7 @@ const editorialArticles = [
       "Detailed economic analysis of Mahindras 13.46-acre acquisition, why the company selected Nande-Mahalunge, and its regional price appreciation impact.",
   },
   {
-    slug: "west-pune-real-estate-complete-2026-guide",
+    slug: "mahindra-rivenza-west-pune-real-estate-complete-2026-guide",
     title:
       "West Pune Real Estate: Complete 2026 Investment Guide & Emerging Micro-Markets",
     pubDate: "Wed, 11 Mar 2026 00:00:00 GMT",
@@ -147,7 +147,7 @@ const editorialArticles = [
       "Compare price rates per sq.ft., rental yields (4.2% - 5.5%), and capital growth across Hinjewadi, Baner, Wakad, Tathawade, and Mahalunge.",
   },
   {
-    slug: "nande-mahalunge-maan-real-estate-guide",
+    slug: "mahindra-rivenza-nande-mahalunge-maan-real-estate-guide",
     title:
       "Nande–Mahalunge–Maan Real Estate Guide: PMRDA Town Planning, Inner Ring Road & IT Corridor Hubs",
     pubDate: "Sat, 14 Mar 2026 00:00:00 GMT",
@@ -155,7 +155,7 @@ const editorialArticles = [
       "How Nande, Mahalunge, and Maan form West Punes strategic growth triangle with PMRDA Town Planning Scheme 1 and Hinjewadi river bridges.",
   },
   {
-    slug: "pune-inner-ring-road-and-west-pune-real-estate",
+    slug: "mahindra-rivenza-pune-inner-ring-road-west-pune-real-estate",
     title:
       "Pune Inner Ring Road & West Pune Real Estate: Infrastructure Transformation in Mahalunge & Nande",
     pubDate: "Tue, 17 Mar 2026 00:00:00 GMT",
@@ -179,7 +179,7 @@ const editorialArticles = [
       "Comparative investment analysis of Mahindra Rivenza at Baner Annex / Mahalunge against core Baner and Hinjewadi Phase 1 micro-markets.",
   },
   {
-    slug: "flats-under-1-crore-in-west-pune",
+    slug: "mahindra-rivenza-flats-under-1-crore-in-west-pune",
     title:
       "Flats Under ₹1 Crore in West Pune: Best Investment & End-Use Options 2026",
     pubDate: "Tue, 21 Oct 2026 00:00:00 GMT",
@@ -187,7 +187,7 @@ const editorialArticles = [
       "Explore the best 2 BHK flats under ₹1 Crore in West Pune across Mahalunge, Tathawade, and Hinjewadi. Why Mahindra Rivenza at ₹90 Lakhs* offers institutional quality and top rental yields.",
   },
   {
-    slug: "luxury-flats-under-2-crore-in-pune",
+    slug: "mahindra-rivenza-luxury-flats-under-2-crore-in-pune",
     title:
       "Luxury Flats Under ₹2 Crore in Pune: 3 BHK Sky Suites & Resort Living 2026",
     pubDate: "Tue, 21 Oct 2026 00:00:00 GMT",
@@ -195,7 +195,7 @@ const editorialArticles = [
       "In-depth buyer guide for luxury 3 BHK flats under ₹2 Crore in Pune. Compare carpet area, green ratio, and ~44,000 sq.ft clubhouse at Mahindra Rivenza.",
   },
   {
-    slug: "flats-near-pune-metro-line-3",
+    slug: "mahindra-rivenza-flats-near-pune-metro-line-3",
     title:
       "Flats Near Pune Metro Line 3: Hinjewadi to Shivajinagar Property Growth Corridor",
     pubDate: "Tue, 21 Oct 2026 00:00:00 GMT",
@@ -203,7 +203,7 @@ const editorialArticles = [
       "How Pune Metro Line 3 connects Hinjewadi to Shivajinagar in 23 stations, driving 15% to 20% rental premiums and capital appreciation for residential communities like Mahindra Rivenza.",
   },
   {
-    slug: "ready-possession-vs-under-construction-pune",
+    slug: "mahindra-rivenza-ready-possession-vs-under-construction-pune",
     title:
       "Ready Possession vs Under Construction Flats in Pune: Which Offers Higher ROI in 2026?",
     pubDate: "Tue, 21 Oct 2026 00:00:00 GMT",
@@ -219,7 +219,7 @@ const editorialArticles = [
       "Comprehensive buyer breakdown of Mahindra Rivenza cost sheet in Baner Annex, Mahalunge, Pune. Detailed analysis of 2, 3 & 4 BHK base prices, 7% stamp duty, 5% GST, and CLP payment schedules.",
   },
   {
-    slug: "rent-vs-buy-in-hinjewadi-mahalunge-2026",
+    slug: "mahindra-rivenza-rent-vs-buy-hinjewadi-mahalunge-2026",
     title:
       "Rent vs Buy in Hinjewadi-Mahalunge 2026: 10-Year Financial Model for IT Professionals",
     pubDate: "Wed, 21 Oct 2026 00:00:00 GMT",
@@ -235,7 +235,7 @@ const editorialArticles = [
       "Exhaustive legal and regulatory evaluation of Mahindra Rivenza by Mahindra Lifespaces at Baner Annex (Mahalunge), Pune. Verifies MahaRERA numbers PR1261012602102 and PM1261012602103.",
   },
   {
-    slug: "hinjewadi-mahalunge-bridge-connectivity-status-2026",
+    slug: "mahindra-rivenza-hinjewadi-mahalunge-bridge-connectivity-status-2026",
     title:
       "Hinjewadi-Mahalunge Mula River Bridge Status 2026: Route Map, Commute Impact & Real Estate Boom",
     pubDate: "Wed, 21 Oct 2026 00:00:00 GMT",

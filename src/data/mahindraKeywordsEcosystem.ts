@@ -69,34 +69,34 @@ export const fourSupremePillars = [
   },
   {
     keyword: "Mahindra Mahalunge",
-    slug: "mahindra-mahalunge-master-township-guide-2026",
+    slug: "mahindra-rivenza-mahalunge-master-township-guide-2026",
     category: "Township & Micro-Market",
     intent: "Commercial & High Intent Informational",
     searchVolumeCategory: "High Volume Local Search",
     targetRank: "#1 on Google.com & Google India",
-    canonicalHub: "/articles/mahindra-mahalunge-master-township-guide-2026/",
+    canonicalHub: "/articles/mahindra-rivenza-mahalunge-master-township-guide-2026/",
     metaSnippet:
       "Comprehensive buyer guide to Mahindra Mahalunge: Discover Mahindra Lifespaces' 13.46-acre master development in PMRDA TP Scheme 1 with direct Mula River bridge connectivity to Hinjewadi Phase 1.",
   },
   {
     keyword: "Mahindra Baner Annexe",
-    slug: "mahindra-baner-annexe-luxury-apartments-pune",
+    slug: "mahindra-rivenza-baner-annexe-luxury-apartments-pune",
     category: "Corridor & Luxury Positioning",
     intent: "Commercial & High Purchase Intent",
     searchVolumeCategory: "High Purchasing Power Search",
     targetRank: "#1 on Google.com & Google India",
-    canonicalHub: "/articles/mahindra-baner-annexe-luxury-apartments-pune/",
+    canonicalHub: "/articles/mahindra-rivenza-baner-annexe-luxury-apartments-pune/",
     metaSnippet:
       "Mahindra Baner Annexe delivers ultra-luxury 2, 3 & 4 BHK residences located 7 mins from Balewadi High Street with ~44,000 sq.ft clubhouses and IGBC Gold net-zero living.",
   },
   {
     keyword: "Mahindra Pune",
-    slug: "mahindra-pune-residential-projects-ecosystem",
+    slug: "mahindra-rivenza-and-mahindra-pune-residential-ecosystem",
     category: "Corporate Brand & Portfolio",
     intent: "Branded Authority & Institutional Trust",
     searchVolumeCategory: "Massive Brand Umbrella Search",
     targetRank: "#1 on Google.com & Google India",
-    canonicalHub: "/articles/mahindra-pune-residential-projects-ecosystem/",
+    canonicalHub: "/articles/mahindra-rivenza-and-mahindra-pune-residential-ecosystem/",
     metaSnippet:
       "Explore Mahindra Pune by Mahindra Lifespace Developers Limited: 25+ years track record, 6 landmark communities including Mahindra Antheia, Nestlings, Citadel, and the newly launched Mahindra Rivenza.",
   },
@@ -247,7 +247,7 @@ export const fivePillarKeywordDatabase: StructuredKeywordMapping[] = [
     configuration: "2, 3 & 4 BHK",
     searchIntent: "Informational",
     primaryOrSecondary: "Primary",
-    suggestedLandingPage: "/articles/west-pune-real-estate-complete-2026-guide/",
+    suggestedLandingPage: "/articles/mahindra-rivenza-west-pune-real-estate-complete-2026-guide/",
     classification: "Blog / Guide",
     priority: "P2 - High",
     seoTitle: "West Pune Real Estate Guide 2026 [Property Rates & ROI]",
@@ -318,7 +318,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 145.0,
     intent: "Commercial",
     category: "Township & Micro-Market",
-    targetUrl: "/articles/mahindra-mahalunge-master-township-guide-2026/",
+    targetUrl: "/articles/mahindra-rivenza-mahalunge-master-township-guide-2026/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -332,7 +332,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 172.5,
     intent: "Commercial",
     category: "Corridor & Luxury Search",
-    targetUrl: "/articles/mahindra-baner-annexe-luxury-apartments-pune/",
+    targetUrl: "/articles/mahindra-rivenza-baner-annexe-luxury-apartments-pune/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -346,7 +346,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 128.0,
     intent: "Navigational",
     category: "Corporate Umbrella",
-    targetUrl: "/articles/mahindra-pune-residential-projects-ecosystem/",
+    targetUrl: "/articles/mahindra-rivenza-and-mahindra-pune-residential-ecosystem/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -374,7 +374,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 185.0,
     intent: "Commercial",
     category: "Supreme Brand Corridor",
-    targetUrl: "/articles/mahindra-baner-annexe-luxury-apartments-pune/",
+    targetUrl: "/articles/mahindra-rivenza-baner-annexe-luxury-apartments-pune/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -388,7 +388,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 142.0,
     intent: "Commercial",
     category: "Corporate Umbrella",
-    targetUrl: "/articles/mahindra-pune-residential-projects-ecosystem/",
+    targetUrl: "/articles/mahindra-rivenza-and-mahindra-pune-residential-ecosystem/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -430,7 +430,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 178.0,
     intent: "Commercial",
     category: "Project + Micro-Market",
-    targetUrl: "/articles/mahindra-lifespaces-mahalunge-upcoming-project-guide/",
+    targetUrl: "/articles/mahindra-rivenza-mahalunge-upcoming-project-guide/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -472,7 +472,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 165.0,
     intent: "Commercial",
     category: "Mumbai Portfolio Hub",
-    targetUrl: "/articles/mahindra-lifespaces-mumbai-residential-projects-portfolio-2026/",
+    targetUrl: "/articles/mahindra-rivenza-and-mahindra-lifespaces-mumbai-projects-2026/",
     priorityTier: "P0 - Supreme Pillar",
   },
   {
@@ -814,7 +814,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 65.0,
     intent: "Informational",
     category: "Infrastructure & Connectivity",
-    targetUrl: "/articles/hinjewadi-mahalunge-bridge-connectivity-status-2026/",
+    targetUrl: "/articles/mahindra-rivenza-hinjewadi-mahalunge-bridge-connectivity-status-2026/",
     priorityTier: "P3 - Transit & Micro-Market",
   },
   {
@@ -3686,7 +3686,7 @@ export const naturalLanguageGeoQuestions: GeoQuestionAnswer[] = [
     answer:
       "Mahalunge is directly linked to Hinjewadi Phase 1 via the newly operational 4-lane Mula River Bridge, enabling a signal-free 7-minute drive that completely avoids highway congestion at Bhumkar Chowk and Wakad flyover.",
     category: "Location",
-    url: "/articles/hinjewadi-mahalunge-bridge-connectivity-status-2026/",
+    url: "/articles/mahindra-rivenza-hinjewadi-mahalunge-bridge-connectivity-status-2026/",
     badge: "4-Lane River Bridge",
   },
   {
@@ -4416,27 +4416,27 @@ export const punePropertyVlogMasterEcosystem = {
       title:
         "Why Mahalunge Is Emerging as a Residential Destination in West Pune",
       targetKeyword: "Mahalunge real estate",
-      url: "/articles/why-mahalunge-nande-maan-is-punes-next-billion-dollar-growth-corridor/",
+      url: "/articles/mahindra-rivenza-mahalunge-nande-maan-growth-corridor/",
     },
     {
       title: "Top 10 Residential Projects in Mahalunge Pune",
       targetKeyword: "Projects in Mahalunge",
-      url: "/articles/mahindra-mahalunge-vs-godrej-vtp-kolte-patil/",
+      url: "/articles/mahindra-rivenza-vs-godrej-vtp-kolte-patil/",
     },
     {
       title: "Baner Annex vs Mahalunge: Which Is Better for Homebuyers?",
       targetKeyword: "Baner Annex vs Mahalunge",
-      url: "/articles/mahalunge-vs-baner-vs-hinjewadi/",
+      url: "/articles/mahindra-rivenza-mahalunge-vs-baner-vs-hinjewadi/",
     },
     {
       title: "Why IT Professionals Prefer Homes Near Hinjewadi",
       targetKeyword: "Flats near Hinjewadi",
-      url: "/articles/schools-hospitals-it-parks-near-mahalunge/",
+      url: "/articles/mahindra-rivenza-schools-hospitals-it-parks-near-mahalunge/",
     },
     {
       title: "Mahindra Lifespaces: Developer Profile and Pune Projects",
       targetKeyword: "Mahindra Lifespaces Pune",
-      url: "/articles/mahindra-lifespaces-pune-track-record-residential-legacy/",
+      url: "/articles/mahindra-rivenza-mahindra-lifespaces-pune-track-record-legacy/",
     },
     {
       title: "Mahindra Rivenza: Complete Project Review",
@@ -4451,17 +4451,17 @@ export const punePropertyVlogMasterEcosystem = {
     {
       title: "Best Residential Locations Near Hinjewadi IT Park",
       targetKeyword: "Residential locations Hinjewadi",
-      url: "/articles/schools-hospitals-it-parks-near-mahalunge/",
+      url: "/articles/mahindra-rivenza-schools-hospitals-it-parks-near-mahalunge/",
     },
     {
       title: "Mahalunge Property Price Trends and Investment Outlook",
       targetKeyword: "Mahalunge property rates",
-      url: "/articles/mahalunge-property-prices-investment-trends/",
+      url: "/articles/mahindra-rivenza-mahalunge-property-prices-investment-trends/",
     },
     {
       title: "Best New Launch Residential Projects in West Pune",
       targetKeyword: "New launch projects Pune West",
-      url: "/articles/west-pune-real-estate-complete-2026-guide/",
+      url: "/articles/mahindra-rivenza-west-pune-real-estate-complete-2026-guide/",
     },
   ],
 

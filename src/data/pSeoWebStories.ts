@@ -387,7 +387,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "pune-real-estate-buyers-guide-2026",
+    slug: "mahindra-rivenza-pune-real-estate-buyers-guide-2026",
     title:
       "Pune Real Estate Home Buyers Guide 2026: Stamp Duty, RERA & Bank Loans",
     metaTitle: "Pune Home Buyers Guide 2026 | Stamp Duty, RERA & Loans",
@@ -460,7 +460,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "pune-it-professionals-home-buying-guide",
+    slug: "mahindra-rivenza-pune-it-professionals-home-buying-guide",
     title: "Hinjewadi Techies Home Buying Guide: Short Commutes & Rental Yield",
     metaTitle: "Home Buying Guide for Hinjewadi IT Professionals | Pune 2026",
     metaDescription:
@@ -532,7 +532,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "nri-investors-guide-pune-real-estate",
+    slug: "mahindra-rivenza-nri-investors-guide-pune-real-estate",
     title:
       "Global NRI Real Estate Guide: Investing in Pune from UAE, USA & Singapore",
     metaTitle:
@@ -606,7 +606,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "mahalunge-baner-vs-hinjewadi-price-trends",
+    slug: "mahindra-rivenza-mahalunge-baner-vs-hinjewadi-price-trends",
     title:
       "West Pune Micro-Market Battle: Mahalunge vs Baner vs Hinjewadi Price Trends",
     metaTitle: "Mahalunge vs Baner vs Hinjewadi Price Trends | Pune 2026",
@@ -680,7 +680,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "2bhk-vs-3bhk-pune-buyers-decision-matrix",
+    slug: "mahindra-rivenza-2bhk-vs-3bhk-pune-buyers-decision-matrix",
     title: "2 BHK vs 3 BHK in Pune: Which Configuration Offers Higher ROI?",
     metaTitle: "2 BHK vs 3 BHK in Pune Real Estate | Buyer Decision Matrix",
     metaDescription:
@@ -752,7 +752,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "vastu-compliant-homes-pune-buyers-checklist",
+    slug: "mahindra-rivenza-vastu-compliant-homes-pune-buyers-checklist",
     title:
       "Vastu-Compliant Home Buying in Pune: Science, Layouts & Floor Plans",
     metaTitle: "Vastu Compliant Homes in Pune | Layouts & Buying Guide",
@@ -825,7 +825,7 @@ export const webStoriesData: WebStoryItem[] = [
     ],
   },
   {
-    slug: "mahindra-lifespaces-green-homes-pune",
+    slug: "mahindra-rivenza-mahindra-lifespaces-green-homes-pune",
     title: "Mahindra Lifespaces Net Zero Vision & Biophilic Living in Pune",
     metaTitle: "Mahindra Lifespaces Pune Legacy | Net Zero & Green Homes",
     metaDescription:

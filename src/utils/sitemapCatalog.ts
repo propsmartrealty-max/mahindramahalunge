@@ -1076,19 +1076,19 @@ export const RIVENZA_CORRIDOR_PAGES: SitemapEntry[] = rievenzaCorridorData.map(
 // 08. EDITORIAL ARTICLES & MARKET GUIDES (/articles/*)
 export const ARTICLES_SLUGS = [
   {
-    slug: "why-mahalunge-nande-maan-is-punes-next-billion-dollar-growth-corridor",
+    slug: "mahindra-rivenza-mahalunge-nande-maan-growth-corridor",
     name: "Why Mahalunge-Nande-Maan is Pune’s Next Billion-Dollar Corridor",
   },
   {
-    slug: "mahindra-lifespaces-acquires-land-in-nande-mahalunge-what-it-means",
+    slug: "mahindra-rivenza-nande-mahalunge-land-acquisition-guide",
     name: "Mahindra Lifespaces Acquires 13.46 Acres in Nande-Mahalunge",
   },
   {
-    slug: "mahalunge-pin-code-connectivity-infrastructure-guide-2026",
+    slug: "mahindra-rivenza-mahalunge-pin-code-connectivity-infrastructure-guide-2026",
     name: "Mahalunge Pin Code 412115 Connectivity & Infrastructure Guide",
   },
   {
-    slug: "mahindra-lifespaces-pune-track-record-residential-legacy",
+    slug: "mahindra-rivenza-mahindra-lifespaces-pune-track-record-legacy",
     name: "Mahindra Lifespaces Pune Residential Track Record & Delivery Legacy",
   },
   {
@@ -1096,11 +1096,11 @@ export const ARTICLES_SLUGS = [
     name: "Mahindra Rivenza Launch Price & Carpet Area Analysis 2026",
   },
   {
-    slug: "mahindra-lifespaces-13-acres-mahalunge-project-preview",
+    slug: "mahindra-rivenza-13-acres-mahalunge-project-preview",
     name: "Mahindra Lifespaces 13.46 Acres Mahalunge Township Project Preview",
   },
   {
-    slug: "mahindra-lifespaces-mahalunge-upcoming-project-guide",
+    slug: "mahindra-rivenza-mahalunge-upcoming-project-guide",
     name: "Mahindra Lifespaces Mahalunge Upcoming Project Complete Guide",
   },
   {
@@ -1108,51 +1108,51 @@ export const ARTICLES_SLUGS = [
     name: "Mahindra Rivenza vs Baner vs Hinjewadi Rental Yield & ROI Analysis",
   },
   {
-    slug: "pune-inner-ring-road-and-west-pune-real-estate",
+    slug: "mahindra-rivenza-pune-inner-ring-road-west-pune-real-estate",
     name: "Pune Inner Ring Road Impact on West Pune Real Estate Appreciation",
   },
   {
-    slug: "mahindra-mahalunge-vs-godrej-vtp-kolte-patil",
+    slug: "mahindra-rivenza-vs-godrej-vtp-kolte-patil",
     name: "Mahindra Mahalunge vs Godrej vs VTP vs Kolte Patil Developer Comparison",
   },
   {
-    slug: "mahalunge-property-prices-investment-trends",
+    slug: "mahindra-rivenza-mahalunge-property-prices-investment-trends",
     name: "Mahalunge Property Prices & 5-Year Capital Appreciation Trends",
   },
   {
-    slug: "schools-hospitals-it-parks-near-mahalunge",
+    slug: "mahindra-rivenza-schools-hospitals-it-parks-near-mahalunge",
     name: "Top Schools, Hospitals & IT Parks Within 15 Mins of Mahalunge",
   },
   {
-    slug: "west-pune-real-estate-complete-2026-guide",
+    slug: "mahindra-rivenza-west-pune-real-estate-complete-2026-guide",
     name: "West Pune Real Estate Complete 2026 Buyer & Investor Guide",
   },
   {
-    slug: "nande-mahalunge-maan-real-estate-guide",
+    slug: "mahindra-rivenza-nande-mahalunge-maan-real-estate-guide",
     name: "Nande-Mahalunge-Maan Micro-Market Comprehensive Investment Guide",
   },
   {
-    slug: "pmrda-town-planning-scheme-mahalunge",
+    slug: "mahindra-rivenza-pmrda-town-planning-scheme-mahalunge",
     name: "PMRDA Town Planning Scheme (TPS) Mahalunge Infrastructure Masterplan",
   },
   {
-    slug: "mahalunge-vs-baner-vs-hinjewadi",
+    slug: "mahindra-rivenza-mahalunge-vs-baner-vs-hinjewadi",
     name: "Mahalunge vs Baner vs Hinjewadi Comprehensive Location Comparison",
   },
   {
-    slug: "flats-under-1-crore-in-west-pune",
+    slug: "mahindra-rivenza-flats-under-1-crore-in-west-pune",
     name: "Flats Under 1 Crore in West Pune: Best Projects & 2 BHK Guide",
   },
   {
-    slug: "luxury-flats-under-2-crore-in-pune",
+    slug: "mahindra-rivenza-luxury-flats-under-2-crore-in-pune",
     name: "Luxury Flats Under 2 Crore in Pune: 3 BHK Price Analysis",
   },
   {
-    slug: "flats-near-pune-metro-line-3",
+    slug: "mahindra-rivenza-flats-near-pune-metro-line-3",
     name: "Flats Near Pune Metro Line 3 Hinjewadi-Shivajinagar",
   },
   {
-    slug: "ready-possession-vs-under-construction-pune",
+    slug: "mahindra-rivenza-ready-possession-vs-under-construction-pune",
     name: "Ready Possession vs Under Construction Flats in Pune",
   },
   {
@@ -1160,7 +1160,7 @@ export const ARTICLES_SLUGS = [
     name: "Mahindra Rivenza Cost Sheet Breakdown & All-Inclusive Pricing 2026",
   },
   {
-    slug: "rent-vs-buy-in-hinjewadi-mahalunge-2026",
+    slug: "mahindra-rivenza-rent-vs-buy-hinjewadi-mahalunge-2026",
     name: "Rent vs Buy in Hinjewadi-Mahalunge 2026: 10-Year Financial Model",
   },
   {
@@ -1168,7 +1168,7 @@ export const ARTICLES_SLUGS = [
     name: "Mahindra Rivenza MahaRERA Compliance, Milestones & Escrow Security",
   },
   {
-    slug: "hinjewadi-mahalunge-bridge-connectivity-status-2026",
+    slug: "mahindra-rivenza-hinjewadi-mahalunge-bridge-connectivity-status-2026",
     name: "Hinjewadi-Mahalunge Mula River Bridge Status 2026: Route Map & Commute Impact",
   },
   {
@@ -1204,11 +1204,11 @@ export const ARTICLES_SLUGS = [
     name: "Mahindra Rivenza ~44,000 Sq.Ft. Clubhouse & 50+ Amenities Guide",
   },
   {
-    slug: "mahindra-lifespaces-mumbai-residential-projects-portfolio-2026",
+    slug: "mahindra-rivenza-and-mahindra-lifespaces-mumbai-projects-2026",
     name: "Mahindra Lifespaces Mumbai Residential Projects Portfolio 2026",
   },
   {
-    slug: "mahindra-lifespaces-pune-vs-mumbai-real-estate-investment-guide-2026",
+    slug: "mahindra-rivenza-pune-vs-mumbai-real-estate-investment-2026",
     name: "Mahindra Lifespaces Pune vs Mumbai Real Estate Investment Guide 2026",
   },
 ];
