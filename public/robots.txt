@@ -348,6 +348,26 @@ Allow: /llms-full.txt
 Allow: /llm-knowledge-graph.json
 Allow: /keywords-ecosystem.json
 Allow: /9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a.txt
+
+User-agent: Cloudflare-AI-Search
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/llms.txt
+Allow: /.well-known/llms-full.txt
+Allow: /llm-knowledge-graph.json
+Allow: /keywords-ecosystem.json
+Allow: /pune-property-vlog-ecosystem.json
+
+User-agent: Cloudflare-AutoRAG
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/llms.txt
+Allow: /.well-known/llms-full.txt
+Allow: /llm-knowledge-graph.json
+Allow: /keywords-ecosystem.json
+Allow: /pune-property-vlog-ecosystem.json
 Allow: /indexnow-key.txt
 Allow: /indexnow.txt
 Allow: /.well-known/indexnow-key.txt

@@ -18,7 +18,7 @@ const MICROSOFT_BING_REGEX = /bingbot|bingpreview|msnbot|slurp|microsoft-search/
 const APPLE_BOT_REGEX = /applebot|applebot-extended/i;
 const SEARCH_BOT_REGEX = /googlebot|google-inspectiontool|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|applebot|storebot-google|naverbot|yeti|seznam/i;
 const SOCIAL_BOT_REGEX = /facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|pinterest|slackbot|discordbot/i;
-const AI_CRAWLER_REGEX = /gptbot|chatgpt-user|claudebot|claude-searchbot|claude-user|anthropic-ai|perplexitybot|perplexity-user|applebot|google-extended|google-notebooklm|oai-searchbot|deepseekbot|meta-externalagent|meta-externalfetcher|mistralbot|cohere-ai|grokbot|xai-bot|amazonbot|youbot/i;
+const AI_CRAWLER_REGEX = /gptbot|chatgpt-user|claudebot|claude-searchbot|claude-user|anthropic-ai|perplexitybot|perplexity-user|applebot|google-extended|google-notebooklm|oai-searchbot|deepseekbot|meta-externalagent|meta-externalfetcher|mistralbot|cohere-ai|grokbot|xai-bot|amazonbot|youbot|cloudflare-ai-search|cloudflare-autorag/i;
 const BAD_SCRAPER_REGEX = /bytespider|petalbot|mj12bot|dotbot|zoominfobot|semrushbot|ahrefsbot|aspiegelbot|megaindex|seekport|ccbot/i;
 
 // Enterprise Vulnerability Scanner & Exploit Toolkit Signatures
