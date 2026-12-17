@@ -321,6 +321,22 @@ export async function onRequest(context) {
   // If not an HTML document, return with edge cache headers
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) {
+    if (
+      pathname === '/.well-known/openid-configuration' ||
+      pathname === '/.well-known/oauth-authorization-server' ||
+      pathname === '/.well-known/jwks.json'
+    ) {
+      const oauthHeaders = new Headers(response.headers);
+      oauthHeaders.set('Content-Type', 'application/json; charset=utf-8');
+      oauthHeaders.set('Access-Control-Allow-Origin', '*');
+      oauthHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      oauthHeaders.set('X-Content-Type-Options', 'nosniff');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: oauthHeaders,
+      });
+    }
     if (pathname === '/.well-known/api-catalog') {
       const catHeaders = new Headers(response.headers);
       catHeaders.set('Content-Type', 'application/linkset+json; charset=utf-8');
