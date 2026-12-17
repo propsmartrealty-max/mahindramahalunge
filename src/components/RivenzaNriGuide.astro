@@ -1,0 +1,64 @@
+---
+interface Props {
+  country?: string;
+}
+const { country = "Global" } = Astro.props;
+---
+<section class="mt-10 pt-8 border-t border-white/10 space-y-8" aria-label="Mahindra Rivenza NRI Investment Matrix">
+  <div class="space-y-3">
+    <h2 class="font-serif text-2xl font-bold text-white">
+      Mahindra Rivenza Mahalunge: {country} NRI Investment &amp; Connectivity Snapshot
+    </h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Spread across 13.46 acres in Baner Annex (Nande–Mahalunge), Mahindra Rivenza combines 9+ acres of biophilic open greens, a 44,000+ sq. ft. clubhouse, and Net Zero Waste IGBC Gold engineering. For {country} NRIs, institutional Mahindra Lifespaces governance ensures transparent MahaRERA escrow protection, hassle-free Power of Attorney (PoA) registration, and strong corporate leasing demand from Hinjewadi IT Park, Baner, and Balewadi High Street.
+    </p>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full text-left text-xs sm:text-sm text-stone-300">
+      <thead class="bg-white/[0.04] text-gold-300 uppercase text-[11px] tracking-wider">
+        <tr>
+          <th class="px-4 py-3">Typology</th>
+          <th class="px-4 py-3">Indicative Entry</th>
+          <th class="px-4 py-3">Est. Monthly Rent (INR)</th>
+          <th class="px-4 py-3">NRI Funding Route</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/10">
+        <tr>
+          <td class="px-4 py-3 font-medium text-white">2 BHK Residences</td>
+          <td class="px-4 py-3 text-gold-300">Starts ₹90 Lakhs*</td>
+          <td class="px-4 py-3">₹28,000 – ₹35,000</td>
+          <td class="px-4 py-3">NRE / NRO / FCNR + NRI Home Loan</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-white">3 BHK Luxury Residences</td>
+          <td class="px-4 py-3 text-gold-300">On Request (Pre-Launch)</td>
+          <td class="px-4 py-3">₹38,000 – ₹52,000</td>
+          <td class="px-4 py-3">NRE / NRO / PoA Bank Disbursement</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-white">4 BHK Signature Homes</td>
+          <td class="px-4 py-3 text-gold-300">On Request (Limited)</td>
+          <td class="px-4 py-3">₹55,000 – ₹75,000</td>
+          <td class="px-4 py-3">NRE / Direct Wire + Repatriable</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-stone-300">
+    <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+      <h3 class="font-semibold text-white text-sm">1. FEMA Repatriation</h3>
+      <p>Purchases funded via inward NRE/FCNR remittances allow full principal repatriation and rental income repatriation under RBI FEMA rules.</p>
+    </div>
+    <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+      <h3 class="font-semibold text-white text-sm">2. Remote KYC &amp; PoA</h3>
+      <p>Video site walkthroughs, digital allotment, and embassy-attested Power of Attorney support enable end-to-end remote closing from {country}.</p>
+    </div>
+    <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+      <h3 class="font-semibold text-white text-sm">3. Zero-Vacancy Corridor</h3>
+      <p>8–12 minutes from Rajiv Gandhi Infotech Park (Hinjewadi Phase 1–3) and Balewadi High Street ensures consistent IT tenant absorption.</p>
+    </div>
+  </div>
+</section>
