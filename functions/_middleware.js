@@ -321,6 +321,18 @@ export async function onRequest(context) {
   // If not an HTML document, return with edge cache headers
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) {
+    if (pathname === '/.well-known/api-catalog') {
+      const catHeaders = new Headers(response.headers);
+      catHeaders.set('Content-Type', 'application/linkset+json; charset=utf-8');
+      catHeaders.set('Access-Control-Allow-Origin', '*');
+      catHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      catHeaders.set('X-Content-Type-Options', 'nosniff');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: catHeaders,
+      });
+    }
     if (pathname.endsWith('.xml') || contentType.includes('xml')) {
       const xmlHeaders = new Headers(response.headers);
       xmlHeaders.set('Content-Type', 'application/xml; charset=utf-8');
@@ -456,7 +468,14 @@ export async function onRequest(context) {
     mdHeaders.set('X-Edge-SEO-Engine', 'Cloudflare-Enterprise-Rivenza-v5.0');
     mdHeaders.set('X-Edge-Bot-Classification', botCategory);
     mdHeaders.set('X-Edge-Timestamp', currentIsoTimestamp);
-    mdHeaders.set('Link', `<${canonicalUrl}>; rel="canonical"`);
+    mdHeaders.set(
+      'Link',
+      `<${canonicalUrl}>; rel="canonical", ` +
+      `</.well-known/api-catalog>; rel="api-catalog", ` +
+      `</.well-known/ai-plugin.json>; rel="service-desc", ` +
+      `</llms.txt>; rel="service-doc", ` +
+      `</llm-knowledge-graph.json>; rel="describedby"`
+    );
     mdHeaders.set('X-Robots-Tag', isPagesPreview ? 'noindex, nofollow' : 'index, follow');
 
     return new Response(markdown, {
@@ -551,6 +570,10 @@ export async function onRequest(context) {
     modifiedHeaders.set(
       'Link',
       `<${canonicalUrl}>; rel="canonical", ` +
+      `</.well-known/api-catalog>; rel="api-catalog", ` +
+      `</.well-known/ai-plugin.json>; rel="service-desc", ` +
+      `</llms.txt>; rel="service-doc", ` +
+      `</llm-knowledge-graph.json>; rel="describedby", ` +
       `<https://pubsubhubbub.appspot.com/>; rel="hub", ` +
       `<https://mahindralifespaceshomes.in/rss.xml>; rel="self", ` +
       `<https://fonts.gstatic.com>; rel="preconnect"; crossorigin, ` +

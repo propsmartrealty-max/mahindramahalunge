@@ -1,0 +1,33 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://mahindralifespaceshomes.in/",
+      "service-desc": [
+        {
+          "href": "https://mahindralifespaceshomes.in/.well-known/ai-plugin.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mahindralifespaceshomes.in/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://mahindralifespaceshomes.in/llms-full.txt",
+          "type": "text/plain"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://mahindralifespaceshomes.in/llm-knowledge-graph.json",
+          "type": "application/ld+json"
+        },
+        {
+          "href": "https://mahindralifespaceshomes.in/keywords-ecosystem.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
