@@ -1,0 +1,38 @@
+{
+  "protocol": {
+    "name": "acp",
+    "version": "2026-01-30"
+  },
+  "merchant": {
+    "name": "Mahindra Rivenza — Mahindra Lifespaces Mahalunge Showcase",
+    "url": "https://mahindralifespaceshomes.in/",
+    "country": "IN",
+    "currency": "INR"
+  },
+  "api_base_url": "https://mahindralifespaceshomes.in",
+  "transports": [
+    "rest",
+    "mcp"
+  ],
+  "capabilities": {
+    "services": [
+      "catalog",
+      "pricing",
+      "site-visit-booking",
+      "brochure-request"
+    ],
+    "payment_methods": [
+      "bank_transfer",
+      "upi",
+      "home_loan_escrow"
+    ]
+  },
+  "endpoints": {
+    "catalog": "https://mahindralifespaceshomes.in/google-shopping.xml",
+    "pricing": "https://mahindralifespaceshomes.in/pricing/",
+    "booking": "https://mahindralifespaceshomes.in/site-visit/",
+    "contact": "https://mahindralifespaceshomes.in/contact/",
+    "mcp": "https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com/mcp"
+  },
+  "documentation_url": "https://mahindralifespaceshomes.in/llms.txt"
+}
