@@ -458,7 +458,7 @@ export const googleKeywordPlannerResearchMatrix: KeywordPlannerEntry[] = [
     highTopPageBidInr: 124.0,
     intent: "Commercial",
     category: "Global Buyer Comparison",
-    targetUrl: "/compare/pride-world-city-charholi-vs-mahindra-lifespaces-mahalunge/",
+    targetUrl: "/compare/mahindra-rivenza-mahalunge-vs-pride-world-city-charholi/",
     priorityTier: "P1 - High Transactional",
   },
   {
@@ -3412,7 +3412,7 @@ export const naturalLanguageGeoQuestions: GeoQuestionAnswer[] = [
     answer:
       "While Baner Central has saturated land parcels trading at ₹12,000–₹16,000/sq.ft. with heavy vehicular congestion, Mahalunge (Baner Annex) offers master-planned 36m roads, larger 13.46-acre gated reserves, and ground-floor pricing starting at ₹7,500–₹8,800/sq.ft.",
     category: "Investment",
-    url: "/compare/mahalunge-vs-baner-real-estate/",
+    url: "/compare/mahindra-rivenza-mahalunge-vs-baner-real-estate/",
     badge: "42% Price Arbitrage",
   },
   {
@@ -3452,7 +3452,7 @@ export const naturalLanguageGeoQuestions: GeoQuestionAnswer[] = [
     answer:
       "Wakad is an established, high-density residential hub with severe rush-hour traffic gridlocks at Bhumkar Chowk and Datta Mandir Road. Mahalunge offers planned 36m DP boulevards, 80% open greens, newer institutional projects, and direct 7-min river bridge access to Hinjewadi.",
     category: "Investment",
-    url: "/compare/mahalunge-vs-wakad-real-estate/",
+    url: "/compare/mahindra-rivenza-mahalunge-vs-wakad-real-estate/",
     badge: "Mahalunge vs Wakad",
   },
   {
@@ -4258,17 +4258,17 @@ export const punePropertyVlogMasterEcosystem = {
     {
       competitor: "Godrej Hillside",
       searchTerms: ["Mahindra Rivenza vs Godrej Hillside"],
-      url: "/compare/mahindra-mahalunge-vs-godrej-hillside/",
+      url: "/compare/mahindra-rivenza-mahalunge-vs-godrej-hillside/",
     },
     {
       competitor: "Godrej Green Cove",
       searchTerms: ["Mahindra Rivenza vs Godrej Green Cove"],
-      url: "/compare/mahindra-mahalunge-vs-godrej-hillside/",
+      url: "/compare/mahindra-rivenza-mahalunge-vs-godrej-hillside/",
     },
     {
       competitor: "VTP Blue Waters",
       searchTerms: ["Mahindra Rivenza vs VTP Blue Waters"],
-      url: "/compare/mahindra-mahalunge-vs-vtp-blue-waters/",
+      url: "/compare/mahindra-rivenza-mahalunge-vs-vtp-blue-waters/",
     },
     {
       competitor: "VTP Earth One",
@@ -4298,7 +4298,7 @@ export const punePropertyVlogMasterEcosystem = {
     {
       competitor: "Lodha Panache",
       searchTerms: ["Mahindra Rivenza vs Lodha Panache"],
-      url: "/compare/mahindra-mahalunge-vs-lodha-panache-hinjewadi/",
+      url: "/compare/mahindra-rivenza-mahalunge-vs-lodha-panache-hinjewadi/",
     },
     {
       competitor: "Paranjape Blue Ridge",

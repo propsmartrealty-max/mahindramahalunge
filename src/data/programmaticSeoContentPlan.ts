@@ -66,12 +66,12 @@ export const programmaticContentPlan: {
         "High-Intent Decision-Stage Buyer Research & Fact-Checking",
       schemaTypes: ["Article", "FAQPage", "BreadcrumbList"],
       sampleUrls: [
-        "/compare/mahindra-mahalunge-vs-godrej-hillside/",
-        "/compare/mahindra-mahalunge-vs-vtp-blue-waters/",
-        "/compare/mahindra-mahalunge-vs-kolte-patil-life-republic/",
+        "/compare/mahindra-rivenza-mahalunge-vs-godrej-hillside/",
+        "/compare/mahindra-rivenza-mahalunge-vs-vtp-blue-waters/",
+        "/compare/mahindra-rivenza-mahalunge-vs-kolte-patil-life-republic/",
         "/compare/mahindra-citadel-vs-runwal-elixir-pimpri/",
-        "/compare/mahindra-mahalunge-vs-kolte-patil-24k-majestic/",
-        "/compare/mahalunge-vs-baner-real-estate/",
+        "/compare/mahindra-rivenza-mahalunge-vs-kolte-patil-24k-majestic/",
+        "/compare/mahindra-rivenza-mahalunge-vs-baner-real-estate/",
       ],
       keywordFormula:
         "Mahindra Rivenza vs [Competitor Project] + 8-Point Scorecard + Price Disparity",

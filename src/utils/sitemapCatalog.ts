@@ -907,27 +907,27 @@ export const CONNECTIVITY_PAGES: SitemapEntry[] = connectivityData.map(
 // 06. COMPETITIVE COMPARISON MATRIX (/compare/*)
 export const COMPARISONS_SLUGS = [
   {
-    slug: "mahindra-mahalunge-vs-godrej-hillside",
+    slug: "mahindra-rivenza-mahalunge-vs-godrej-hillside",
     name: "Mahindra Rivenza vs Godrej Hillside Mahalunge",
   },
   {
-    slug: "mahindra-mahalunge-vs-vtp-blue-waters",
+    slug: "mahindra-rivenza-mahalunge-vs-vtp-blue-waters",
     name: "Mahindra Rivenza vs VTP Blue Waters Mahalunge",
   },
   {
-    slug: "mahindra-mahalunge-vs-kolte-patil-life-republic",
+    slug: "mahindra-rivenza-mahalunge-vs-kolte-patil-life-republic",
     name: "Mahindra Rivenza vs Kolte Patil Life Republic Hinjewadi",
   },
   {
-    slug: "mahindra-mahalunge-vs-lodha-panache-hinjewadi",
+    slug: "mahindra-rivenza-mahalunge-vs-lodha-panache-hinjewadi",
     name: "Mahindra Rivenza vs Lodha Panache Hinjewadi",
   },
   {
-    slug: "mahalunge-vs-wakad-real-estate",
+    slug: "mahindra-rivenza-mahalunge-vs-wakad-real-estate",
     name: "Mahalunge vs Wakad Real Estate Comparison",
   },
   {
-    slug: "mahalunge-vs-baner-real-estate",
+    slug: "mahindra-rivenza-mahalunge-vs-baner-real-estate",
     name: "Mahalunge vs Baner Real Estate Price & ROI Comparison",
   },
   {
@@ -943,15 +943,15 @@ export const COMPARISONS_SLUGS = [
     name: "Mahindra Happinest Tathawade vs Rohan Ananta",
   },
   {
-    slug: "mahindra-lifespaces-vs-godrej-properties-pune",
+    slug: "mahindra-rivenza-lifespaces-vs-godrej-properties-pune",
     name: "Mahindra Lifespaces vs Godrej Properties Pune Track Record",
   },
   {
-    slug: "mahindra-mahalunge-vs-megapolis-hinjewadi",
+    slug: "mahindra-rivenza-mahalunge-vs-megapolis-hinjewadi",
     name: "Mahindra Rivenza vs Megapolis Hinjewadi Phase 3",
   },
   {
-    slug: "mahindra-mahalunge-vs-shapoorji-pallonji-sensorium",
+    slug: "mahindra-rivenza-mahalunge-vs-shapoorji-pallonji-sensorium",
     name: "Mahindra Rivenza vs Shapoorji Pallonji Sensorium Hinjewadi",
   },
   {
@@ -959,7 +959,7 @@ export const COMPARISONS_SLUGS = [
     name: "Mahindra Citadel vs Runwal Elixir Pimpri",
   },
   {
-    slug: "mahindra-mahalunge-vs-kolte-patil-24k-majestic",
+    slug: "mahindra-rivenza-mahalunge-vs-kolte-patil-24k-majestic",
     name: "Mahindra Rivenza vs Kolte Patil 24K Majestic",
   },
   {

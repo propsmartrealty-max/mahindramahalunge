@@ -4608,4 +4608,220 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     ],
     ctaText: "Compare Cost Sheet vs Core Baner",
   },
+  {
+    slug: "mahindra-riveza-mahalunge-pune",
+    topic: "Mahindra Rivenza (Riveza) Official Portal",
+    h1: "Mahindra Rivenza (Mahindra Riveza) Mahalunge, Baner Annex Pune",
+    metaTitle: "Mahindra Rivenza (Riveza) Mahalunge Pune | ₹90L* 2, 3 & 4 BHK",
+    metaDescription: "Searching for Mahindra Riveza Pune or Mahindra Rivenza Mahalunge? View official 2, 3 & 4 BHK floor plans, 13.46-acre master plan, ~44,000 sq.ft clubhouse & pricing.",
+    badge: "Official Project Guide • Baner Annex",
+    summary: "Homebuyers searching for Mahindra Rivenza, Mahindra Riveza, or Mahindra Lifespace Rivenza in Mahalunge, Baner Annex Pune get direct access to RERA-compliant floor plans, 9+ acres of landscaped greens, and indicative launch pricing starting ₹90L*.",
+    keyStats: [
+      { label: "Official Name", value: "Mahindra Rivenza", color: "text-gold-400" },
+      { label: "Land Parcel", value: "13.46 Acres (9+ Ac Greens)", color: "text-emerald-400" },
+      { label: "Phase 1 Scale", value: "1,236 Units (2, 3, 4 BHK)", color: "text-white" },
+      { label: "Clubhouse", value: "44,000+ Sq. Ft.", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Official Mahindra Rivenza Project Overview in Baner Annex, Mahalunge",
+        paragraphs: [
+          "Mahindra Rivenza by Mahindra Lifespaces Developers Ltd. spans 13.46 acres in Nande-Mahalunge (Baner Annex), West Pune, offering spacious 2, 3, and 4 BHK homes.",
+          "With 9+ acres dedicated to biophilic landscaped open spaces, Net Zero Waste engineering, and a 44,000+ sq. ft. clubhouse, it stands as West Pune's flagship sustainable residential launch.",
+        ],
+        highlights: [
+          "2, 3 & 4 BHK configurations starting at ₹90 Lakhs*",
+          "5–12 mins to Hinjewadi Phase 1, Balewadi High Street & Baner",
+          "IGBC Gold pre-certified Net Zero Waste residential community",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Riveza the same project as Mahindra Rivenza in Mahalunge?",
+        a: "Yes. Mahindra Rivenza is the official spelling of Mahindra Lifespaces' 13.46-acre residential project in Baner Annex, Mahalunge, Pune.",
+      },
+    ],
+    ctaText: "Download Official Mahindra Rivenza Brochure",
+  },
+  {
+    slug: "mahindra-rivenza-2-bhk-floor-plan-price",
+    topic: "Mahindra Rivenza 2 BHK Price & Floor Plan",
+    h1: "Mahindra Rivenza 2 BHK Flats in Mahalunge: Floor Plan & Price",
+    metaTitle: "Mahindra Rivenza 2 BHK Price & Floor Plan | Mahalunge Pune",
+    metaDescription: "Check Mahindra Rivenza 2 BHK flats in Mahalunge, Baner Annex Pune. View carpet area, Vastu floor plan, all-inclusive cost sheet & home loan EMI from ₹90L*.",
+    badge: "2 BHK Configuration • High Rental Yield",
+    summary: "Mahindra Rivenza 2 BHK apartments in Mahalunge, Baner Annex deliver efficient zero-wastage layouts designed for IT professionals working in Hinjewadi, Baner, and Balewadi.",
+    keyStats: [
+      { label: "Indicative Price", value: "Starts ₹90 Lakhs*", color: "text-gold-400" },
+      { label: "Rental Potential", value: "₹28K–₹35K / Month", color: "text-emerald-400" },
+      { label: "IT Hub Drive", value: "8 Mins Hinjewadi Ph-1", color: "text-white" },
+      { label: "Clubhouse Access", value: "44,000+ Sq. Ft.", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "2 BHK Layout Efficiency & Payment Schedule",
+        paragraphs: [
+          "Every 2 BHK residence at Mahindra Rivenza features cross-ventilated rooms, wide balcony decks overlooking 9+ acres of greens, and dedicated work-from-home nooks.",
+          "Construction-linked payment plans and pre-approved SBI, HDFC, and ICICI home loans make 2 BHK ownership accessible with minimal upfront burden.",
+        ],
+        highlights: [
+          "Optimal carpet-to-usable efficiency with zero dead corridors",
+          "Strong tenant demand from Hinjewadi & Baner GCC employees",
+          "Full access to swimming pool, gym, pickleball & co-working lounge",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the starting price of a 2 BHK flat in Mahindra Rivenza?",
+        a: "Indicative 2 BHK residences at Mahindra Rivenza start from ₹90 Lakhs* onwards, with detailed cost sheets available on request.",
+      },
+    ],
+    ctaText: "Request 2 BHK Floor Plan & Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-3-bhk-floor-plan-price",
+    topic: "Mahindra Rivenza 3 BHK Price & Floor Plan",
+    h1: "Mahindra Rivenza 3 BHK Luxury Flats in Mahalunge & Baner Annex",
+    metaTitle: "Mahindra Rivenza 3 BHK Price & Floor Plan | Baner Annex Pune",
+    metaDescription: "Explore spacious 3 BHK luxury flats at Mahindra Rivenza Mahalunge, Baner Annex Pune. Corner layouts, deck views, 44,000+ sq.ft clubhouse & investment ROI.",
+    badge: "3 BHK Family Residences • Best Seller",
+    summary: "Designed for upgrading West Pune families, Mahindra Rivenza 3 BHK apartments combine expansive living-dining rooms, master suites, and panoramic views over 9+ acres of biophilic landscapes.",
+    keyStats: [
+      { label: "Typology", value: "Spacious & Luxury 3 BHK", color: "text-gold-400" },
+      { label: "Green Cover", value: "9+ Acres Landscaped", color: "text-emerald-400" },
+      { label: "Sports & Club", value: "44,000+ Sq. Ft.", color: "text-white" },
+      { label: "Connectivity", value: "Baner-Hinjewadi Link", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Why West Pune Families Upgrade to Mahindra Rivenza 3 BHK",
+        paragraphs: [
+          "Compared to cramped standalone 3 BHK flats in Baner or Wakad, Mahindra Rivenza provides resort-grade open spaces, badminton and squash courts, jogging tracks, and dedicated kids' play zones.",
+          "Proximity to top schools in Baner-Balewadi and multi-specialty hospitals ensures effortless everyday convenience.",
+        ],
+        highlights: [
+          "Dual-aspect ventilation and sun-lit balcony decks",
+          "Covered car parking and EV charging provisions",
+          "Net Zero Waste IGBC Gold sustainable engineering",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Mahindra Rivenza offer spacious 3 BHK flats near Hinjewadi IT Park?",
+        a: "Yes. Mahindra Rivenza in Mahalunge, Baner Annex offers spacious 3 BHK luxury residences within 8–12 minutes of Hinjewadi IT Park and Balewadi High Street.",
+      },
+    ],
+    ctaText: "Download 3 BHK CAD Floor Plan",
+  },
+  {
+    slug: "mahindra-rivenza-4-bhk-luxury-price",
+    topic: "Mahindra Rivenza 4 BHK Luxury Residences",
+    h1: "Mahindra Rivenza 4 BHK Luxury Residences Near Baner, West Pune",
+    metaTitle: "Mahindra Rivenza 4 BHK Luxury Flats | Baner Annex Pune",
+    metaDescription: "Discover ultra-spacious 4 BHK luxury residences at Mahindra Rivenza in Baner Annex, Mahalunge, Pune. Private decks, 44,000+ sq.ft clubhouse & IGBC Gold living.",
+    badge: "4 BHK Signature Residences • Limited Inventory",
+    summary: "Mahindra Rivenza 4 BHK residences cater to senior executives, business owners, and NRI buyers seeking estate-sized privacy inside a 13.46-acre Mahindra Lifespaces gated township.",
+    keyStats: [
+      { label: "Typology", value: "4 BHK Luxury Residences", color: "text-gold-400" },
+      { label: "Township Scale", value: "13.46 Acres", color: "text-emerald-400" },
+      { label: "Lifestyle Hub", value: "44,000+ Sq.Ft Club", color: "text-white" },
+      { label: "Sustainability", value: "IGBC Gold • Net Zero", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Signature 4 BHK Living Near Baner & Balewadi High Street",
+        paragraphs: [
+          "Enjoy multi-generational comfort with generous bedroom suites, expansive entertaining decks, and uninterrupted views across 9+ acres of landscaped gardens.",
+          "Located right off the Baner-Mahalunge corridor, 4 BHK owners enjoy fast access to Mumbai-Bangalore Highway (NH-48) and Pune Metro Line 3.",
+        ],
+        highlights: [
+          "Low-density tower positioning with panoramic green views",
+          "Private lifestyle zones including sunken bar, library & stargazing decks",
+          "NRI-friendly FEMA/NRE/NRO documentation support",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Are 4 BHK luxury apartments available in Mahindra Rivenza?",
+        a: "Yes. Mahindra Rivenza includes signature 4 BHK luxury residences in Baner Annex, Mahalunge, Pune.",
+      },
+    ],
+    ctaText: "Book Private 4 BHK Preview",
+  },
+  {
+    slug: "mahindra-rivenza-maharera-registration-details",
+    topic: "Mahindra Rivenza MahaRERA & Legal Due Diligence",
+    h1: "Mahindra Rivenza MahaRERA Details, Escrow & Legal Checklist",
+    metaTitle: "Mahindra Rivenza MahaRERA Registration & Legal Details Pune",
+    metaDescription: "Verify Mahindra Rivenza MahaRERA compliance, 70% RERA escrow protection, land title clarity across 13.46 acres in Nande-Mahalunge & possession schedule.",
+    badge: "MahaRERA Verified • Buyer Protection",
+    summary: "Mahindra Lifespaces Developers Ltd. upholds strict MahaRERA transparency, clear freehold land title across 13.46 acres in Nande-Mahalunge, and regulated construction-linked milestones.",
+    keyStats: [
+      { label: "Developer", value: "Mahindra Lifespaces", color: "text-gold-400" },
+      { label: "Escrow Rule", value: "70% MahaRERA Escrow", color: "text-emerald-400" },
+      { label: "Location", value: "Nande-Mahalunge, Pune", color: "text-white" },
+      { label: "Warranty", value: "5-Year Structural", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Why Institutional RERA Compliance Protects Homebuyers",
+        paragraphs: [
+          "With a publicly listed Mahindra Group developer, buyers benefit from audited escrow governance, standardized carpet-area disclosures, and clear possession timelines.",
+          "All agreement values, GST, stamp duty, and registration schedules are shared transparently prior to allotment.",
+        ],
+        highlights: [
+          "Transparent RERA carpet area vs balcony area breakdown",
+          "Sanctioned PMRDA & IGBC Gold green building approvals",
+          "Approved by leading PSU and private-sector mortgage banks",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How can buyers verify Mahindra Rivenza MahaRERA details?",
+        a: "Official MahaRERA registration numbers, sanctioned plans, and phase schedules are provided in the official project dossier and on the Maharashtra RERA portal.",
+      },
+    ],
+    ctaText: "View MahaRERA & Legal Dossier",
+  },
+  {
+    slug: "mahindra-rivenza-vs-mahindra-citadel-pune",
+    topic: "Mahindra Rivenza vs Mahindra Citadel Comparison",
+    h1: "Mahindra Rivenza Mahalunge vs Mahindra Citadel Pimpri: 2026 Guide",
+    metaTitle: "Mahindra Rivenza vs Mahindra Citadel Pune: Which to Buy?",
+    metaDescription: "Compare Mahindra Rivenza (Baner Annex, Mahalunge) vs Mahindra Citadel (Vallabh Nagar, Pimpri) on price, IT park commute, appreciation ROI & lifestyle.",
+    badge: "Portfolio Comparison • West vs PCMC",
+    summary: "Choosing between Mahindra Rivenza in West Pune's IT corridor (Mahalunge/Baner Annex) and Mahindra Citadel in Pimpri-Chinchwad depends on your workplace commute, budget, and 5-year appreciation goals.",
+    keyStats: [
+      { label: "Rivenza Location", value: "Baner Annex, Mahalunge", color: "text-gold-400" },
+      { label: "Citadel Location", value: "Vallabh Nagar, Pimpri", color: "text-white" },
+      { label: "IT Corridor", value: "Rivenza (Hinjewadi/Baner)", color: "text-emerald-400" },
+      { label: "Metro Access", value: "Both Metro-Connected", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "West Pune IT Growth vs Central PCMC Connectivity",
+        paragraphs: [
+          "Mahindra Rivenza is purpose-built for Hinjewadi IT Park, Baner, and Balewadi professionals seeking a 13.46-acre biophilic township with high rental yields and PMRDA Town Planning appreciation.",
+          "Mahindra Citadel serves central Pimpri-Chinchwad buyers wanting direct Old Mumbai-Pune Highway and Vallabh Nagar Metro access.",
+        ],
+        highlights: [
+          "Rivenza offers 9+ acres open greens & ~44,000 sq.ft clubhouse",
+          "Both projects carry Mahindra Lifespaces' IGBC & build-quality pedigree",
+          "Higher West Pune white-collar tenant demand supports Rivenza yields",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the main difference between Mahindra Rivenza and Mahindra Citadel?",
+        a: "Mahindra Rivenza is located in Baner Annex, Mahalunge (ideal for Hinjewadi/Baner IT professionals), whereas Mahindra Citadel is in Vallabh Nagar, Pimpri (ideal for PCMC & central Pune commuters).",
+      },
+    ],
+    ctaText: "Compare Both Mahindra Projects",
+  },
 ];

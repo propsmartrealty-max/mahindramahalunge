@@ -19,7 +19,7 @@ export interface ComparisonItem {
 
 export const comparisonData: ComparisonItem[] = [
   {
-    slug: "mahindra-mahalunge-vs-godrej-hillside",
+    slug: "mahindra-rivenza-mahalunge-vs-godrej-hillside",
     competitorName: "Godrej Hillside Mahalunge",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Godrej Hillside: Head-to-Head 2026 Comparison",
@@ -89,7 +89,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-mahalunge-vs-vtp-blue-waters",
+    slug: "mahindra-rivenza-mahalunge-vs-vtp-blue-waters",
     competitorName: "VTP Blue Waters Mahalunge",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs VTP Blue Waters: Township vs Biophilic Sanctuary",
@@ -142,7 +142,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-mahalunge-vs-kolte-patil-life-republic",
+    slug: "mahindra-rivenza-mahalunge-vs-kolte-patil-life-republic",
     competitorName: "Kolte Patil Life Republic Hinjewadi",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Kolte Patil Life Republic: Location & ROI Analysis",
@@ -196,7 +196,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-mahalunge-vs-lodha-panache-hinjewadi",
+    slug: "mahindra-rivenza-mahalunge-vs-lodha-panache-hinjewadi",
     competitorName: "Lodha Panache Hinjewadi Phase 1",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Lodha Panache Hinjewadi: Price & Value Review",
@@ -249,7 +249,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahalunge-vs-wakad-real-estate",
+    slug: "mahindra-rivenza-mahalunge-vs-wakad-real-estate",
     competitorName: "Wakad Real Estate Micro-Market",
     competitorType: "Micro-Market",
     h1: "Mahalunge vs Wakad Real Estate: Where Should You Buy in 2026?",
@@ -303,7 +303,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahalunge-vs-baner-real-estate",
+    slug: "mahindra-rivenza-mahalunge-vs-baner-real-estate",
     competitorName: "Baner Real Estate Micro-Market",
     competitorType: "Micro-Market",
     h1: "Mahalunge vs Baner Real Estate: Price Disparity & Investment ROI",
@@ -517,7 +517,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-lifespaces-vs-godrej-properties-pune",
+    slug: "mahindra-rivenza-lifespaces-vs-godrej-properties-pune",
     competitorName: "Godrej Properties Pune",
     competitorType: "Micro-Market",
     h1: "Mahindra Lifespaces vs Godrej Properties Pune: Corporate Brand Comparison",
@@ -571,7 +571,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-mahalunge-vs-megapolis-hinjewadi",
+    slug: "mahindra-rivenza-mahalunge-vs-megapolis-hinjewadi",
     competitorName: "Megapolis Smart Homes Hinjewadi",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Megapolis Hinjewadi: 2026 West Pune Showdown",
@@ -641,7 +641,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-mahalunge-vs-shapoorji-pallonji-sensorium",
+    slug: "mahindra-rivenza-mahalunge-vs-shapoorji-pallonji-sensorium",
     competitorName: "Shapoorji Pallonji Sensorium Hinjewadi",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Shapoorji Pallonji Sensorium: Luxury Comparison 2026",
@@ -781,7 +781,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "mahindra-mahalunge-vs-kolte-patil-24k-majestic",
+    slug: "mahindra-rivenza-mahalunge-vs-kolte-patil-24k-majestic",
     competitorName: "Kolte Patil 24K Majestic Baner",
     competitorType: "Project",
     h1: "Mahindra Rivenza vs Kolte Patil 24K Majestic: Baner vs Mahalunge",
@@ -1842,7 +1842,7 @@ export const comparisonData: ComparisonItem[] = [
     ],
   },
   {
-    slug: "pride-world-city-charholi-vs-mahindra-lifespaces-mahalunge",
+    slug: "mahindra-rivenza-mahalunge-vs-pride-world-city-charholi",
     competitorName: "Pride World City Charholi",
     competitorType: "Project",
     h1: "Pride World City Charholi vs Mahindra Lifespaces Rivenza Mahalunge",

@@ -97,15 +97,15 @@ All 25 exact questions mapped directly into Google `FAQPage` schema on `https://
 13. **Aundh:** Historic premium residential market.
 
 #### 4. Head-to-Head Competitor Comparisons (Factual Benchmark)
-- `Mahindra Rivenza vs Godrej Hillside` (`/compare/mahindra-mahalunge-vs-godrej-hillside/`)
+- `Mahindra Rivenza vs Godrej Hillside` (`/compare/mahindra-rivenza-mahalunge-vs-godrej-hillside/`)
 - `Mahindra Rivenza vs Godrej Green Cove` (`/compare/mahindra-rivenza-vs-godrej-green-cove/`)
-- `Mahindra Rivenza vs VTP Blue Waters` (`/compare/mahindra-mahalunge-vs-vtp-blue-waters/`)
+- `Mahindra Rivenza vs VTP Blue Waters` (`/compare/mahindra-rivenza-mahalunge-vs-vtp-blue-waters/`)
 - `Mahindra Rivenza vs VTP Earth One` (`/compare/mahindra-rivenza-vs-vtp-earth-one/`)
 - `Mahindra Rivenza vs Kumar Parth Towers` (`/compare/mahindra-rivenza-vs-kumar-parth-towers/`)
 - `Mahindra Rivenza vs Kolte Patil 24K Altura` (`/compare/mahindra-rivenza-vs-kolte-patil-24k-altura/`)
 - `Mahindra Rivenza vs Supreme Estia` (`/compare/mahindra-rivenza-vs-supreme-estia/`)
 - `Mahindra Rivenza vs Kalpataru Jade` (`/compare/mahindra-rivenza-vs-kalpataru-jade-baner/`)
-- `Mahindra Rivenza vs Lodha Panache` (`/compare/mahindra-mahalunge-vs-lodha-panache-hinjewadi/`)
+- `Mahindra Rivenza vs Lodha Panache` (`/compare/mahindra-rivenza-mahalunge-vs-lodha-panache-hinjewadi/`)
 - `Mahindra Rivenza vs Paranjape Blue Ridge` (`/compare/mahindra-rivenza-vs-paranjape-blue-ridge/`)
 
 #### 10. Google Ads Campaign Structure & Negative Keywords

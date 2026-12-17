@@ -36,6 +36,28 @@ const LEGACY_REDIRECTS = {
   '/price/': '/pricing/',
   '/cost-sheet': '/pricing/',
   '/cost-sheet/': '/pricing/',
+  '/compare/mahindra-mahalunge-vs-godrej-hillside': '/compare/mahindra-rivenza-mahalunge-vs-godrej-hillside/',
+  '/compare/mahindra-mahalunge-vs-godrej-hillside/': '/compare/mahindra-rivenza-mahalunge-vs-godrej-hillside/',
+  '/compare/mahindra-mahalunge-vs-vtp-blue-waters': '/compare/mahindra-rivenza-mahalunge-vs-vtp-blue-waters/',
+  '/compare/mahindra-mahalunge-vs-vtp-blue-waters/': '/compare/mahindra-rivenza-mahalunge-vs-vtp-blue-waters/',
+  '/compare/mahindra-mahalunge-vs-kolte-patil-life-republic': '/compare/mahindra-rivenza-mahalunge-vs-kolte-patil-life-republic/',
+  '/compare/mahindra-mahalunge-vs-kolte-patil-life-republic/': '/compare/mahindra-rivenza-mahalunge-vs-kolte-patil-life-republic/',
+  '/compare/mahindra-mahalunge-vs-lodha-panache-hinjewadi': '/compare/mahindra-rivenza-mahalunge-vs-lodha-panache-hinjewadi/',
+  '/compare/mahindra-mahalunge-vs-lodha-panache-hinjewadi/': '/compare/mahindra-rivenza-mahalunge-vs-lodha-panache-hinjewadi/',
+  '/compare/mahalunge-vs-wakad-real-estate': '/compare/mahindra-rivenza-mahalunge-vs-wakad-real-estate/',
+  '/compare/mahalunge-vs-wakad-real-estate/': '/compare/mahindra-rivenza-mahalunge-vs-wakad-real-estate/',
+  '/compare/mahalunge-vs-baner-real-estate': '/compare/mahindra-rivenza-mahalunge-vs-baner-real-estate/',
+  '/compare/mahalunge-vs-baner-real-estate/': '/compare/mahindra-rivenza-mahalunge-vs-baner-real-estate/',
+  '/compare/mahindra-lifespaces-vs-godrej-properties-pune': '/compare/mahindra-rivenza-lifespaces-vs-godrej-properties-pune/',
+  '/compare/mahindra-lifespaces-vs-godrej-properties-pune/': '/compare/mahindra-rivenza-lifespaces-vs-godrej-properties-pune/',
+  '/compare/mahindra-mahalunge-vs-megapolis-hinjewadi': '/compare/mahindra-rivenza-mahalunge-vs-megapolis-hinjewadi/',
+  '/compare/mahindra-mahalunge-vs-megapolis-hinjewadi/': '/compare/mahindra-rivenza-mahalunge-vs-megapolis-hinjewadi/',
+  '/compare/mahindra-mahalunge-vs-shapoorji-pallonji-sensorium': '/compare/mahindra-rivenza-mahalunge-vs-shapoorji-pallonji-sensorium/',
+  '/compare/mahindra-mahalunge-vs-shapoorji-pallonji-sensorium/': '/compare/mahindra-rivenza-mahalunge-vs-shapoorji-pallonji-sensorium/',
+  '/compare/mahindra-mahalunge-vs-kolte-patil-24k-majestic': '/compare/mahindra-rivenza-mahalunge-vs-kolte-patil-24k-majestic/',
+  '/compare/mahindra-mahalunge-vs-kolte-patil-24k-majestic/': '/compare/mahindra-rivenza-mahalunge-vs-kolte-patil-24k-majestic/',
+  '/compare/pride-world-city-charholi-vs-mahindra-lifespaces-mahalunge': '/compare/mahindra-rivenza-mahalunge-vs-pride-world-city-charholi/',
+  '/compare/pride-world-city-charholi-vs-mahindra-lifespaces-mahalunge/': '/compare/mahindra-rivenza-mahalunge-vs-pride-world-city-charholi/',
   '/articles/flats-near-pune-metro-line-3': '/articles/mahindra-rivenza-flats-near-pune-metro-line-3/',
   '/articles/flats-near-pune-metro-line-3/': '/articles/mahindra-rivenza-flats-near-pune-metro-line-3/',
   '/articles/flats-under-1-crore-in-west-pune': '/articles/mahindra-rivenza-flats-under-1-crore-in-west-pune/',
@@ -605,6 +627,30 @@ export async function onRequest(context) {
   class HeadEdgeTelemetryRewriter {
     element(element) {
       element.append(`<meta name="x-edge-colo" content="${edgePop}" />`, { html: true });
+      element.append('<meta name="x-html-harness" content="Cloudflare-HTMLRewriter-Rivenza-v6.0" />', { html: true });
+    }
+  }
+
+  class MainLandmarkHardener {
+    element(element) {
+      element.setAttribute('data-edge-harness', 'cloudflare-htmlrewriter');
+      element.setAttribute('data-entity', 'Mahindra Rivenza Mahalunge');
+    }
+  }
+
+  class TableSnippetRewriter {
+    element(element) {
+      if (!element.getAttribute('role')) {
+        element.setAttribute('role', 'table');
+      }
+    }
+  }
+
+  class TableHeaderScopeRewriter {
+    element(element) {
+      if (!element.getAttribute('scope')) {
+        element.setAttribute('scope', 'col');
+      }
     }
   }
 
@@ -613,6 +659,9 @@ export async function onRequest(context) {
     .on('img[fetchpriority="high"]', new HeroImageRewriter())
     .on('img:not([fetchpriority="high"])', new LazyImageRewriter())
     .on('a[href^="http"]', new ExternalLinkHardener())
+    .on('main, article', new MainLandmarkHardener())
+    .on('table', new TableSnippetRewriter())
+    .on('table thead th', new TableHeaderScopeRewriter())
     .on('head', new HeadEdgeTelemetryRewriter())
     .transform(response);
 
@@ -639,7 +688,7 @@ export async function onRequest(context) {
       'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
   }
-  modifiedHeaders.set('X-Edge-SEO-Engine', 'Cloudflare-Enterprise-Rivenza-v5.0');
+  modifiedHeaders.set('X-Edge-SEO-Engine', 'Cloudflare-Enterprise-Rivenza-v6.0');
   modifiedHeaders.set('X-Edge-Bot-Classification', botCategory);
   modifiedHeaders.set('X-Edge-Timestamp', currentIsoTimestamp);
   modifiedHeaders.set('X-Edge-Geo-Locality', `${cfCity}, ${cfCountry}`);
