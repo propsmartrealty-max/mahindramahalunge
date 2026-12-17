@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server-card.json",
+  "serverInfo": {
+    "name": "mahindra-rivenza-ai-search",
+    "version": "1.0.0"
+  },
+  "title": "Mahindra Rivenza & Mahindra Lifespaces Pune MCP Server",
+  "description": "Official Model Context Protocol server for Mahindra Rivenza (Baner Annex, Mahalunge, Pune) and Mahindra Lifespaces Pune & Mumbai residential projects, powered by Cloudflare AI Search.",
+  "documentationUrl": "https://mahindralifespaceshomes.in/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com/mcp"
+  },
+  "endpoint": "https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com/mcp",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Hybrid vector + BM25 search across all 268 indexed pages of mahindralifespaceshomes.in (Mahindra Rivenza Mahalunge, pricing, floor plans, connectivity, amenities, and Mahindra Lifespaces Pune & Mumbai portfolio)."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://mahindralifespaceshomes.in/llms.txt",
+      "name": "llms.txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://mahindralifespaceshomes.in/llm-knowledge-graph.json",
+      "name": "LLM Knowledge Graph",
+      "mimeType": "application/ld+json"
+    }
+  ]
+}
