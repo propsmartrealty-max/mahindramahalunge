@@ -428,7 +428,7 @@ export async function onRequest(context) {
         headers: oauthHeaders,
       });
     }
-    if (pathname === '/.well-known/auth.md') {
+    if (pathname === '/.well-known/auth.md' || pathname === '/auth.md') {
       const authMdHeaders = new Headers(response.headers);
       authMdHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
       authMdHeaders.set('Access-Control-Allow-Origin', '*');
