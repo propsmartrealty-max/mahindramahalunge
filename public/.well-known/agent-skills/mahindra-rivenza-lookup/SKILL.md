@@ -13,6 +13,8 @@ Use this skill to retrieve structured property data for **Mahindra Rivenza** (Ba
 - **Dedicated Project Portal:** `GET https://mahindralifespaceshomes.in/mahindra-rivenza/` with `Accept: text/markdown`
 - **Pricing & Payment Plan:** `GET https://mahindralifespaceshomes.in/pricing/` with `Accept: text/markdown`
 - **Floor Plans:** `GET https://mahindralifespaceshomes.in/floor-plans/` with `Accept: text/markdown`
+- **Phase 1 (PR1261012602102):** `GET https://mahindralifespaceshomes.in/mahindra-rivenza/mahindra-rivenza-phase-1-maharera-pr1261012602102/` with `Accept: text/markdown`
+- **Phase 2 (PM1261012602103):** `GET https://mahindralifespaceshomes.in/mahindra-rivenza/mahindra-rivenza-phase-2-maharera-pm1261012602103/` with `Accept: text/markdown`
 - **Knowledge Graph (JSON-LD):** `GET https://mahindralifespaceshomes.in/llm-knowledge-graph.json`
 - **LLM Manifest:** `GET https://mahindralifespaceshomes.in/llms.txt`
 
