@@ -1312,15 +1312,6 @@ export const WEB_STORIES_PAGES: SitemapEntry[] = [
 
 // 12. SANCTIONED FLOOR PLANS (/floor-plans/*)
 export const FLOOR_PLANS_PAGES: SitemapEntry[] = [
-  {
-    url: `${BASE_URL}/floor-plans/`,
-    title: "Mahindra Rivenza Sanctioned Floor Plans & Blueprints Catalog",
-    category: "floorplans",
-    priority: 0.9,
-    changefreq: "daily",
-    lastmod: CURRENT_DATE,
-    images: PRIMARY_IMAGES.slice(0, 2),
-  },
   ...floorPlansData.map((unit) => ({
     url: `${BASE_URL}/floor-plans/${unit.slug}/`,
     title: `${unit.name} Layout & Carpet Specifications`,
