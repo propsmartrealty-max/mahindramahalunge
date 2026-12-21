@@ -4,6 +4,7 @@ import { westPuneLocalityData } from '../../data/pSeoWestPuneLocalities';
 import ProgrammaticHubDirectory from '../../components/ProgrammaticHubDirectory.astro';
 import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
 import BanerMahalungeSerpBenchmark from '../../components/BanerMahalungeSerpBenchmark.astro';
+import PuneRealEstateMarketMatrix from '../../components/PuneRealEstateMarketMatrix.astro';
 
 const marketSchema = {
   "@context": "https://schema.org",
@@ -78,6 +79,19 @@ const marketSchema = {
         "priceValidUntil": "2027-12-31",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mahindralifespaceshomes.in/pune-real-estate/#dataset",
+      "name": "Pune Real Estate Micro-Market Price & Rental Yield Index 2026",
+      "description": "Structured 2026 residential property rates, gross rental yields, Metro Line 3 & PMRDA catalysts across West Pune (Mahalunge, Baner Annex, Baner, Balewadi, Hinjewadi, Wakad), PCMC (Pimpri), and East Pune (Kharadi).",
+      "url": "https://mahindralifespaceshomes.in/pune-real-estate/",
+      "creator": {
+        "@type": "Organization",
+        "name": "Mahindra Rivenza Research Desk",
+        "url": "https://mahindralifespaceshomes.in/"
+      },
+      "license": "https://mahindralifespaceshomes.in/terms-of-use/"
     },
     {
       "@type": "Table",
@@ -614,6 +628,8 @@ const corridors = [
       <MahindraKeywordMatrix />
     </div>
   </section>
+
+  <PuneRealEstateMarketMatrix />
 
   <!-- Client-Side Search Filtering Script -->
   <script is:inline>
