@@ -27,5 +27,15 @@
   "code_challenge_methods_supported": [
     "S256"
   ],
-  "service_documentation": "https://mahindralifespaceshomes.in/llms.txt"
+  "service_documentation": "https://mahindralifespaceshomes.in/llms.txt",
+  "agent_auth": {
+    "auth_md": "https://mahindralifespaceshomes.in/auth.md",
+    "modes_supported": [
+      "public_read",
+      "oauth2"
+    ],
+    "registration_methods": [
+      "none"
+    ]
+  }
 }

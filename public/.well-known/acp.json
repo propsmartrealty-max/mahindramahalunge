@@ -1,7 +1,10 @@
 {
   "protocol": {
     "name": "acp",
-    "version": "2026-01-30"
+    "version": "2026-01-30",
+    "supported_versions": [
+      "2026-01-30"
+    ]
   },
   "merchant": {
     "name": "Mahindra Rivenza — Mahindra Lifespaces Mahalunge Showcase",
