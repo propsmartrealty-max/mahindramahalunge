@@ -14,6 +14,8 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type',
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'X-Edge-SEO-Engine': 'Cloudflare-Enterprise-Rivenza-v6.0',
 };
 
 export async function onRequest(context) {
@@ -56,6 +58,7 @@ export async function onRequest(context) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, max_num_results: 5 }),
+      signal: AbortSignal.timeout(6000),
     });
     if (searchRes.ok) {
       const searchJson = await searchRes.json();
@@ -94,6 +97,7 @@ export async function onRequest(context) {
             ],
             generationConfig: { temperature: 0.2, maxOutputTokens: 350 },
           }),
+          signal: AbortSignal.timeout(7000),
         },
       );
       if (geminiRes.ok) {
