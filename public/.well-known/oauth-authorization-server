@@ -30,6 +30,7 @@
   "service_documentation": "https://mahindralifespaceshomes.in/llms.txt",
   "agent_auth": {
     "auth_md": "https://mahindralifespaceshomes.in/auth.md",
+    "identity_endpoint": "https://mahindralifespaceshomes.in/contact/",
     "modes_supported": [
       "public_read",
       "oauth2"
