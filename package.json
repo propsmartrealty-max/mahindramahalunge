@@ -21,7 +21,8 @@
     "gsc:analytics": "node scripts/query-gsc-analytics.mjs",
     "audit:infra": "node scripts/validate-enterprise-infra.mjs",
     "audit:dns": "node scripts/audit-dns-security.mjs",
-    "cloudflare:apply": "node scripts/apply-cloudflare-dns.mjs"
+    "cloudflare:apply": "node scripts/apply-cloudflare-dns.mjs",
+    "gemini:seo": "node scripts/gemini-seo-automator.mjs"
   },
   "dependencies": {
     "@astrojs/react": "2.3.0",

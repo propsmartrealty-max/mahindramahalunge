@@ -53,18 +53,27 @@
       aiResults.innerHTML = '<p class="text-xs text-stone-400 font-mono">Searching Mahindra Rivenza knowledge base...</p>';
 
       try {
-        const res = await fetch('https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com/search', {
+        const res = await fetch('/api/gemini-seo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query, max_num_results: 4 })
+          body: JSON.stringify({ query })
         });
         const data = await res.json();
-        const chunks = data?.result?.chunks || [];
-        if (!chunks.length) {
+        const chunks = data?.chunks || [];
+        if (!chunks.length && !data?.answer) {
           aiResults.innerHTML = '<p class="text-xs text-stone-400">No direct match found. Try asking about 2/3/4 BHK price, MahaRERA, clubhouse, or location.</p>';
           return;
         }
         aiResults.innerHTML = '';
+        if (data?.answer) {
+          const ansCard = document.createElement('div');
+          ansCard.className = 'p-4 rounded-xl bg-gold-500/10 border border-gold-500/30 space-y-1';
+          const ansText = document.createElement('p');
+          ansText.className = 'text-xs sm:text-sm text-stone-100 leading-relaxed';
+          ansText.textContent = String(data.answer);
+          ansCard.appendChild(ansText);
+          aiResults.appendChild(ansCard);
+        }
         chunks.slice(0, 3).forEach((c: any) => {
           const card = document.createElement('div');
           card.className = 'p-4 rounded-xl bg-charcoal-950/80 border border-white/10 space-y-1.5';

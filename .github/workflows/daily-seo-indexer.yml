@@ -62,8 +62,20 @@ jobs:
           INDEXNOW_KEY: '9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a'
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           GOOGLE_SERVICE_ACCOUNTS_FEDERATION: ${{ secrets.GOOGLE_SERVICE_ACCOUNTS_FEDERATION }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+
+      - name: Execute Gemini API + Cloudflare AI Search Automator
+        run: node scripts/gemini-seo-automator.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
 
       - name: Publish Indexing Telemetry Summary
         if: always() && hashFiles('.indexing-report.json') != ''
@@ -94,6 +106,7 @@ jobs:
           name: indexing-telemetry-${{ github.run_id }}
           path: |
             .indexing-report.json
+            .gemini-seo-report.json
             dist/indexing-report.html
           retention-days: 14
           if-no-files-found: ignore

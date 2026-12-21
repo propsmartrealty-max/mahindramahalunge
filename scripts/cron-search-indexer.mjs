@@ -1056,10 +1056,19 @@ for (const ep of indexNowEndpoints) {
 console.log("\n--- 4. Cloudflare Edge Hook & Cache Optimization ---");
 
 if (!IS_DRY_RUN) {
-  // Purge changed/new URLs from Cloudflare Edge Cache if Zone ID & API Token are provided
-  const cfZoneId = process.env.CLOUDFLARE_ZONE_ID;
+  // Purge changed/new URLs from Cloudflare Edge Cache & trigger AI Search sync
+  const cfZoneId = process.env.CLOUDFLARE_ZONE_ID || "3beada3cd35b3432a5bdd0373aaa1b93";
+  const cfAccountId = process.env.CLOUDFLARE_ACCOUNT_ID || "ec31d286a6821243962cfe65678a673e";
   const cfApiToken = process.env.CLOUDFLARE_API_TOKEN;
-  if (cfZoneId && cfApiToken) {
+  const cfApiKey = process.env.CLOUDFLARE_API_KEY;
+  const cfEmail = process.env.CLOUDFLARE_EMAIL;
+  const cfAuthHeaders = cfApiToken
+    ? { "Content-Type": "application/json", Authorization: `Bearer ${cfApiToken}` }
+    : cfApiKey && cfEmail
+      ? { "Content-Type": "application/json", "X-Auth-Email": cfEmail, "X-Auth-Key": cfApiKey }
+      : null;
+
+  if (cfZoneId && cfAuthHeaders) {
     const urlsToPurge = allDiscoveredUrls.filter(
       (u) => journal.urls[u]?.needsGoogleSubmit || corePriorityUrls.includes(u),
     );
@@ -1070,10 +1079,7 @@ if (!IS_DRY_RUN) {
           `https://api.cloudflare.com/client/v4/zones/${cfZoneId}/purge_cache`,
           {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${cfApiToken}`,
-            },
+            headers: cfAuthHeaders,
             body: JSON.stringify({ files: chunk }),
           },
         );
@@ -1085,6 +1091,18 @@ if (!IS_DRY_RUN) {
     console.log(
       `[Enterprise Indexer] ✓ Cloudflare Cache Purge API: Purged ${cloudflarePurgedCount} URLs.`,
     );
+
+    if (modifiedDeltaCount > 0 || newDeltaCount > 0) {
+      try {
+        const aiJobRes = await fetch(
+          `https://api.cloudflare.com/client/v4/accounts/${cfAccountId}/ai-search/namespaces/default/instances/mahindra-rivenza-ai-search/jobs`,
+          { method: "POST", headers: cfAuthHeaders, body: "{}" },
+        );
+        if (aiJobRes.ok) {
+          console.log("[Enterprise Indexer] ✓ Cloudflare AI Search Sync: Triggered re-index job.");
+        }
+      } catch (_) {}
+    }
   }
 
   try {
