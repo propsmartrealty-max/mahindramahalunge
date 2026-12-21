@@ -4824,4 +4824,368 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     ],
     ctaText: "Compare Both Mahindra Projects",
   },
+  {
+    slug: "mahindra-rivenza-phase-1-maharera-pr1261012602102",
+    topic: "Mahindra Rivenza Phase 1 (PR1261012602102)",
+    h1: "Mahindra Rivenza Phase 1: 1,236 Residences (MahaRERA PR1261012602102)",
+    metaTitle: "Mahindra Rivenza Phase 1 [PR1261012602102] Baner Annex Pune",
+    metaDescription: "Explore Mahindra Rivenza Phase 1 in Baner Annex, Mahalunge, Pune (MahaRERA PR1261012602102). 1,236 residences across 2, 3 & 4 BHK, launch pricing ₹90L* & possession.",
+    badge: "Internal Phase 1 • MahaRERA PR1261012602102",
+    summary: "Mahindra Rivenza Phase 1 anchors the October 2026 launch across 13.46 acres in Baner Annex, Mahalunge, introducing 1,236 residences with sanctioned 2, 3, and 4 BHK layouts, 70% RERA escrow compliance, and direct access to the ~44,000 sq.ft. clubhouse.",
+    keyStats: [
+      { label: "MahaRERA ID", value: "PR1261012602102", color: "text-gold-400" },
+      { label: "Phase 1 Units", value: "1,236 Residences", color: "text-emerald-400" },
+      { label: "Configurations", value: "2, 3 & 4 BHK Homes", color: "text-white" },
+      { label: "Valid Upto", value: "30 Dec 2031", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Phase 1 Tower Clusters, RERA Escrow & Early-Mover Pricing",
+        paragraphs: [
+          "Registered under MahaRERA PR1261012602102, Phase 1 delivers the core residential towers, central 9+ acre vehicle-free biophilic podium, and multi-level ~44,000 sq.ft. clubhouse.",
+          "First-phase buyers capture launch-window price arbitrage starting ₹90 Lakhs* ahead of Phase 2 and PMRDA Town Planning Scheme 1 road completion.",
+        ],
+        highlights: [
+          "70% of buyer collections safeguarded in dedicated MahaRERA escrow accounts",
+          "Construction-Linked Payment (CLP) & SBI/HDFC/ICICI APF-approved loans",
+          "Priority selection for corner park-facing and East/North-East Vastu units",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the MahaRERA registration number for Mahindra Rivenza Phase 1?",
+        a: "Mahindra Rivenza Phase 1 is registered under MahaRERA Registration No. PR1261012602102, valid upto 30/12/2031.",
+      },
+      {
+        q: "How many apartments are in Mahindra Rivenza Phase 1?",
+        a: "Phase 1 introduces 1,236 residences spanning 2 BHK, 3 BHK, and 4 BHK configurations in Baner Annex, Mahalunge, Pune.",
+      },
+    ],
+    ctaText: "Download Phase 1 Floor Plans & Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-phase-2-maharera-pm1261012602103",
+    topic: "Mahindra Rivenza Phase 2 (PM1261012602103)",
+    h1: "Mahindra Rivenza Phase 2: Expansion Cluster (MahaRERA PM1261012602103)",
+    metaTitle: "Mahindra Rivenza Phase 2 [PM1261012602103] Mahalunge Pune",
+    metaDescription: "Discover Mahindra Rivenza Phase 2 in Baner Annex, Mahalunge, Pune (MahaRERA PM1261012602103). Master plan integration, tower orientation & long-term capital growth.",
+    badge: "Internal Phase 2 • MahaRERA PM1261012602103",
+    summary: "Mahindra Rivenza Phase 2 extends the 13.46-acre Baner Annex master development under MahaRERA PM1261012602103, seamlessly integrating additional residential towers with the 9+ acre biophilic green spine and ~44,000 sq.ft. clubhouse.",
+    keyStats: [
+      { label: "MahaRERA ID", value: "PM1261012602103", color: "text-gold-400" },
+      { label: "Master Land", value: "13.46 Acres", color: "text-emerald-400" },
+      { label: "Green Ratio", value: "9+ Acres Open Space", color: "text-white" },
+      { label: "Valid Upto", value: "30 Dec 2031", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Phase 2 Integration Within the 13.46-Acre Biophilic Township",
+        paragraphs: [
+          "Registered under MahaRERA PM1261012602103, Phase 2 shares the unified IGBC Gold Net Zero Waste infrastructure, solar micro-grids, and pedestrian-only landscaped podiums.",
+          "Phased township releases historically drive 12%–18% stage-wise price appreciation as early phases near completion and surrounding PMRDA arterial roads operationalize.",
+        ],
+        highlights: [
+          "Unified access to 2.65 Lakh+ sq.ft. of lifestyle & sports amenities",
+          "Engineered with Aluform/Mivan monolithic RCC construction",
+          "Direct proximity to Hinjewadi Phase 1 via the 4-lane Mula River Bridge",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the MahaRERA number of Mahindra Rivenza Phase 2?",
+        a: "Mahindra Rivenza Phase 2 holds MahaRERA Registration No. PM1261012602103 (valid upto 30/12/2031).",
+      },
+    ],
+    ctaText: "Compare Phase 1 vs Phase 2 Availability",
+  },
+  {
+    slug: "mahindra-rivenza-2-bhk-optima-and-luxury-suites",
+    topic: "2 BHK Optima & Luxury Suites",
+    h1: "Mahindra Rivenza 2 BHK Optima & Luxury Suites (635–747 Sq.Ft.)",
+    metaTitle: "Mahindra Rivenza 2 BHK Optima & Luxury | ₹90L* Baner Annex",
+    metaDescription: "Explore 2 BHK Optima & Luxury suites at Mahindra Rivenza Mahalunge (635–747 sq.ft. carpet area, ₹90L*–₹1.14 Cr). Zero-wastage layouts, ROI & floor plans.",
+    badge: "Internal Collection • 2 BHK Suites",
+    summary: "Within Mahindra Rivenza, the 2 BHK collection is bifurcated into 2 BHK Optima/Premium suites (from ₹90 Lakhs*) and spacious 2 BHK Luxury residences (₹1.04 Cr–₹1.14 Cr) spanning 635 to 747 sq.ft. RERA carpet area.",
+    keyStats: [
+      { label: "Carpet Area", value: "635 – 747 Sq. Ft.", color: "text-gold-400" },
+      { label: "Price Band", value: "₹90L* – ₹1.14 Cr*", color: "text-emerald-400" },
+      { label: "Rental Yield", value: "4.4% – 5.1% p.a.", color: "text-white" },
+      { label: "Bank Funding", value: "Up to 80% APF", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "2 BHK Optima vs 2 BHK Luxury: Carpet Efficiency & Yield",
+        paragraphs: [
+          "Both internal 2 BHK variants eliminate dead foyer corridors, maximizing usable bedroom, kitchen-utility, and sunlit balcony dimensions.",
+          "With 400,000+ IT professionals working in nearby Hinjewadi IT Park and Baner-Balewadi GCC hubs, 2 BHK suites command strong corporate rental absorption.",
+        ],
+        highlights: [
+          "Cross-ventilated living-dining spaces with balcony sit-outs",
+          "Vastu-aligned East & North-East facing unit options",
+          "Full access to the ~44,000 sq.ft. clubhouse and co-working lounge",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the carpet area of 2 BHK flats in Mahindra Rivenza?",
+        a: "2 BHK Optima and Luxury suites at Mahindra Rivenza range from 635 sq.ft. to 747 sq.ft. RERA carpet area, starting at ₹90 Lakhs*.",
+      },
+    ],
+    ctaText: "View 2 BHK Optima & Luxury Floor Plans",
+  },
+  {
+    slug: "mahindra-rivenza-3-bhk-deluxe-and-ultra-luxury",
+    topic: "3 BHK Deluxe & Ultra Luxury",
+    h1: "Mahindra Rivenza 3 BHK Deluxe & Ultra Luxury (882–1,065 Sq.Ft.)",
+    metaTitle: "Mahindra Rivenza 3 BHK Deluxe & Ultra | ₹1.31Cr* Baner Annex",
+    metaDescription: "Inspect Mahindra Rivenza 3 BHK Deluxe & Ultra Luxury residences (882–1,065 sq.ft. carpet, ₹1.31 Cr–₹1.60 Cr) in Baner Annex, Mahalunge, Pune.",
+    badge: "Internal Collection • 3 BHK Family Homes",
+    summary: "Mahindra Rivenza's internal 3 BHK portfolio offers 3 BHK Deluxe and 3 BHK Ultra Luxury residences (882 to 1,065 sq.ft. RERA carpet area, ₹1.31 Cr*–₹1.60 Cr*) tailored for upgrading families and senior tech leaders.",
+    keyStats: [
+      { label: "Carpet Area", value: "882 – 1,065 Sq. Ft.", color: "text-gold-400" },
+      { label: "Price Band", value: "₹1.31 Cr* – ₹1.60 Cr*", color: "text-emerald-400" },
+      { label: "Balcony Decks", value: "Wide Park-Facing", color: "text-white" },
+      { label: "Clubhouse", value: "44,000+ Sq. Ft.", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "3 BHK Deluxe vs 3 BHK Ultra Luxury Specifications",
+        paragraphs: [
+          "3 BHK Ultra Luxury corner residences feature dual-aspect natural light, private master suites, dry balconies, and dedicated study/WFH flexibility.",
+          "Compared to cramped core Baner 3 BHKs priced ₹1.85 Cr+, Mahindra Rivenza delivers larger township open spaces at a 30%–35% entry advantage.",
+        ],
+        highlights: [
+          "Large-format vitrified flooring & premium sanitary fittings",
+          "Covered car parking with EV charging readiness",
+          "8 mins to Balewadi High Street & top Baner international schools",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the price of 3 BHK Deluxe and Ultra Luxury flats at Mahindra Rivenza?",
+        a: "3 BHK Deluxe & Ultra Luxury residences (882–1,065 sq.ft. carpet) are priced between ₹1.31 Cr* and ₹1.60 Cr*.",
+      },
+    ],
+    ctaText: "Request 3 BHK Deluxe & Ultra Cost Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-4-bhk-presidential-sky-villas",
+    topic: "4 BHK Presidential Sky Villas",
+    h1: "Mahindra Rivenza 4 BHK Presidential Sky Villas (1,438–1,465 Sq.Ft.)",
+    metaTitle: "Mahindra Rivenza 4 BHK Sky Villas | ₹2.20Cr* Baner Annex",
+    metaDescription: "Explore 4 BHK Presidential Sky Villas at Mahindra Rivenza Baner Annex, Mahalunge (1,438–1,465 sq.ft. carpet, ₹2.20 Cr–₹2.55 Cr). Panoramic green views & private decks.",
+    badge: "Internal Collection • 4 BHK Presidential",
+    summary: "At the pinnacle of Mahindra Rivenza sit the 4 BHK Presidential Sky Villas (1,438 to 1,465 sq.ft. RERA carpet area, ₹2.20 Cr*–₹2.55 Cr*), engineered for CXOs, business families, and global NRI investors.",
+    keyStats: [
+      { label: "Carpet Area", value: "1,438 – 1,465 Sq. Ft.", color: "text-gold-400" },
+      { label: "Price Band", value: "₹2.20 Cr* – ₹2.55 Cr*", color: "text-emerald-400" },
+      { label: "Privacy", value: "Corner Wing Positioning", color: "text-white" },
+      { label: "Green Views", value: "9+ Acre Central Lawn", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Estate-Scale 4 BHK Architecture in West Pune",
+        paragraphs: [
+          "Featuring expansive entertaining living-dining zones, four generously proportioned bedrooms, and panoramic wrap-around decks overlooking 9+ acres of biophilic landscapes.",
+          "Low-density tower placement ensures privacy while maintaining instant lift access to the ~44,000 sq.ft. clubhouse and sunken aqua bar.",
+        ],
+        highlights: [
+          "Dedicated multi-car covered parking provisions",
+          "Digital smart-lock main doors & video door phone security",
+          "Full FEMA/NRE repatriation compliance for NRI buyers",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the carpet area and price of 4 BHK Sky Villas in Mahindra Rivenza?",
+        a: "4 BHK Presidential Sky Villas span 1,438 to 1,465 sq.ft. RERA carpet area, priced from ₹2.20 Cr* to ₹2.55 Cr*.",
+      },
+    ],
+    ctaText: "Book Private 4 BHK Sky Villa Preview",
+  },
+  {
+    slug: "mahindra-rivenza-clubhouse-sunken-aqua-bar-amenities",
+    topic: "44,000 Sq.Ft. Clubhouse & Sunken Aqua Bar",
+    h1: "Mahindra Rivenza Clubhouse (~44,000 Sq.Ft.) & Sunken Aqua Bar Zone",
+    metaTitle: "Mahindra Rivenza Clubhouse 44,000 Sq.Ft. & Sunken Aqua Bar",
+    metaDescription: "Tour Mahindra Rivenza's internal ~44,000 sq.ft. multi-level clubhouse, sunken aqua bar pool, FIFA futsal turf, squash, pickleball & 2.65L+ sq.ft. amenities.",
+    badge: "Internal Lifestyle Zone • 2.65L+ Sq.Ft.",
+    summary: "Anchored by a ~44,000+ sq.ft. multi-level clubhouse and over 2.65 Lakh sq.ft. of total recreational zones, Mahindra Rivenza delivers one of West Pune's largest resort-grade residential amenity ecosystems.",
+    keyStats: [
+      { label: "Clubhouse", value: "44,000+ Sq. Ft.", color: "text-gold-400" },
+      { label: "Total Amenities", value: "2.65 Lakh+ Sq. Ft.", color: "text-emerald-400" },
+      { label: "Signature Pool", value: "Sunken Aqua Bar", color: "text-white" },
+      { label: "Sports Courts", value: "Futsal, Squash, Pickleball", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Zone-by-Zone Breakdown of Clubhouse & Outdoor Sports",
+        paragraphs: [
+          "The multi-level clubhouse integrates a temperature-regulated swimming pool with sunken aqua bar, panoramic gymnasium, indoor badminton & squash courts, and a glass-roof reading library.",
+          "Outdoors, residents enjoy floodlit FIFA-standard futsal turf, pickleball courts, stargazing hammocks, giant swings, and dedicated kids' adventure zones.",
+        ],
+        highlights: [
+          "Temperature-controlled leisure pool + kids' splash pool",
+          "Co-working business lounge with high-speed fiber readiness",
+          "Multipurpose banquet hall & alfresco party lawn",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How big is the clubhouse inside Mahindra Rivenza?",
+        a: "Mahindra Rivenza features a ~44,000+ sq.ft. multi-level clubhouse within 2.65 Lakh+ sq.ft. of total landscaped amenity spaces.",
+      },
+    ],
+    ctaText: "Explore All 50+ Resort Amenities",
+  },
+  {
+    slug: "mahindra-rivenza-9-acres-biophilic-central-greens",
+    topic: "9+ Acres Biophilic Central Greens & IGBC Gold",
+    h1: "Mahindra Rivenza 9+ Acres Biophilic Greens & Net Zero Waste Design",
+    metaTitle: "Mahindra Rivenza 9+ Acres Greens | IGBC Gold Net Zero Waste",
+    metaDescription: "Discover Mahindra Rivenza's 9+ acres of vehicle-free biophilic gardens, IGBC Gold pre-certification, Net Zero Waste engineering & solar micro-grids in Mahalunge.",
+    badge: "Internal Eco-Masterplan • IGBC Gold",
+    summary: "Over 66% of Mahindra Rivenza's 13.46-acre footprint—more than 9+ acres—is preserved as vehicle-free biophilic gardens, native tree corridors, and Net Zero Waste sustainability infrastructure.",
+    keyStats: [
+      { label: "Open Greens", value: "9+ Acres (66%+)", color: "text-emerald-400" },
+      { label: "Certification", value: "IGBC Gold Pre-Certified", color: "text-gold-400" },
+      { label: "Waste System", value: "Net Zero Waste", color: "text-white" },
+      { label: "Podium Design", value: "100% Vehicle-Free", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Biophilic Cooling & Lower Long-Term Maintenance",
+        paragraphs: [
+          "By routing vehicular movement to perimeter ramps and basement levels, children and senior citizens enjoy 9+ acres of uninterrupted walking trails, yoga lawns, and sensory gardens.",
+          "Rooftop solar panels, rainwater harvesting pits, and zero-discharge STP recycling actively lower common-area electricity and water bills.",
+        ],
+        highlights: [
+          "Native Western Ghats flora & shaded micro-climate corridors",
+          "Organic waste composter & solar-lit landscaped pathways",
+          "Dedicated cycling and jogging loops across the central green spine",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Rivenza a vehicle-free green community?",
+        a: "Yes. Over 9+ acres of the 13.46-acre layout are designed as vehicle-free biophilic landscaped greens with IGBC Gold pre-certification.",
+      },
+    ],
+    ctaText: "Inspect Master Plan & Green Zones",
+  },
+  {
+    slug: "mahindra-rivenza-baner-annex-mahalunge-tp-scheme-1",
+    topic: "PMRDA TP Scheme 1 & Mula Bridge Corridor",
+    h1: "Mahindra Rivenza Baner Annex: PMRDA TP Scheme 1 & Mula River Bridge",
+    metaTitle: "Mahindra Rivenza PMRDA TP Scheme 1 & Mula Bridge | Mahalunge",
+    metaDescription: "How PMRDA Town Planning Scheme 1, 36m arterial roads & the 4-lane Mula River Bridge drive 14–18% appreciation at Mahindra Rivenza Baner Annex, Mahalunge.",
+    badge: "Infrastructure Artifact • TP Scheme 1",
+    summary: "Located at Plus Code HP6G+WWF inside PMRDA Town Planning Scheme 1 (Mahalunge–Maan), Mahindra Rivenza sits directly on West Pune's highest-priority civic infrastructure grid.",
+    keyStats: [
+      { label: "Civic Plan", value: "PMRDA TP Scheme 1", color: "text-gold-400" },
+      { label: "Road Grid", value: "36m & 24m DP Roads", color: "text-white" },
+      { label: "IT Bypass", value: "7 Mins Hinjewadi Ph-1", color: "text-emerald-400" },
+      { label: "Coordinates", value: "18.5625°N, 73.7274°E", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Planned 36-Meter Corridors & 4-Lane Mula Bridge Impact",
+        paragraphs: [
+          "Unlike unplanned suburbs, PMRDA TP Scheme 1 guarantees demarcated 24m and 36m roads, underground power/fiber ducts, storm-water drainage, and reserved civic parks.",
+          "The 4-lane Mula River Bridge creates a direct bypass into Hinjewadi Phase 1, cutting peak-hour commute time to ~7 minutes while avoiding Wakad Chowk congestion.",
+        ],
+        highlights: [
+          "8 mins (3.8 km) to Balewadi High Street & Pune Metro Line 3 access",
+          "10 mins to Baner Road & Mumbai–Bangalore Highway (NH-48)",
+          "Direct appreciation catalyst from the Pune Inner Ring Road",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Mahindra Rivenza part of PMRDA Town Planning Scheme 1?",
+        a: "Yes. Mahindra Rivenza is located in Baner Annex / Nande-Mahalunge within PMRDA Town Planning Scheme 1, Pune 412115.",
+      },
+    ],
+    ctaText: "View Location Map & Commute Matrix",
+  },
+  {
+    slug: "mahindra-rivenza-specifications-miwan-aluform-construction",
+    topic: "Aluform / Mivan Engineering & Specifications",
+    h1: "Mahindra Rivenza Construction Specifications: Aluform, MEP & Safety",
+    metaTitle: "Mahindra Rivenza Specifications | Aluform & Smart Engineering",
+    metaDescription: "Review Mahindra Rivenza internal specifications: monolithic Aluform/Mivan RCC, earthquake-resistant Zone III frame, EV charging, smart locks & premium finishes.",
+    badge: "Engineering Artifact • Grade-A Specs",
+    summary: "Mahindra Rivenza combines monolithic Aluform (Mivan) RCC engineering with earthquake-resistant Seismic Zone III structural design, concealed copper wiring, and EV-ready parking bays.",
+    keyStats: [
+      { label: "Structure", value: "Aluform / Mivan RCC", color: "text-gold-400" },
+      { label: "Seismic Code", value: "Zone III Compliant", color: "text-emerald-400" },
+      { label: "Power & EV", value: "EV Charging + DG Backup", color: "text-white" },
+      { label: "Warranty", value: "5-Year RERA Structural", color: "text-amber-300" },
+    ],
+    contentSections: [
+      {
+        title: "Precision Monolithic Construction & Interior Finishes",
+        paragraphs: [
+          "Aluform shuttering eliminates brick-wall joints, delivering smoother interior wall finishes, superior seepage resistance during Pune monsoons, and faster slab-cycle execution.",
+          "Residences include large-format vitrified tiles, anti-skid balcony flooring, anodized aluminum sliding windows, and branded CP/sanitary ware.",
+        ],
+        highlights: [
+          "100% power backup for lifts, STP, and common-area lighting",
+          "Multi-tier CCTV surveillance, boom barriers & video door phones",
+          "Fire-fighting sprinklers & refuge areas per PMRDA norms",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What construction technology is used in Mahindra Rivenza?",
+        a: "Mahindra Rivenza utilizes precision monolithic Aluform (Mivan) RCC construction engineered for Seismic Zone III durability and monsoon seepage resistance.",
+      },
+    ],
+    ctaText: "Download Technical Specifications Sheet",
+  },
+  {
+    slug: "mahindra-rivenza-all-inclusive-cost-sheet-payment-schedule",
+    topic: "Cost Sheet, Stamp Duty & CLP Payment Plan",
+    h1: "Mahindra Rivenza Cost Sheet, 7% Stamp Duty & Payment Milestones",
+    metaTitle: "Mahindra Rivenza Cost Sheet & Payment Plan [2026 Breakdown]",
+    metaDescription: "Complete Mahindra Rivenza cost sheet breakdown: ₹90L* base price, 7% Maharashtra stamp duty, 5% GST, Construction-Linked Payment (CLP) & SBI/HDFC loans.",
+    badge: "Financial Artifact • 2026 Cost Sheet",
+    summary: "Transparent breakdown of Mahindra Rivenza's all-inclusive pricing structure—covering base agreement value, floor rise, 7% Maharashtra stamp duty & registration, 5% GST, and milestone-linked bank disbursements.",
+    keyStats: [
+      { label: "Starting Base", value: "₹90 Lakhs* (2 BHK)", color: "text-gold-400" },
+      { label: "Stamp Duty", value: "7% (6% Women)", color: "text-white" },
+      { label: "GST Rate", value: "5% Under-Construction", color: "text-white" },
+      { label: "Approved Banks", value: "SBI, HDFC, ICICI, Axis", color: "text-emerald-400" },
+    ],
+    contentSections: [
+      {
+        title: "Construction-Linked Payment (CLP) & Flexible Schemes",
+        paragraphs: [
+          "Standard CLP schedules tie every tranche (plinth, slab levels, brickwork, finishing, possession) directly to verified site progress.",
+          "Pre-approved APF codes from SBI, HDFC, ICICI, and Axis Bank enable up to 80%–85% home loan sanction with streamlined documentation.",
+        ],
+        highlights: [
+          "Zero hidden escalation on locked agreement values",
+          "Interactive EMI, Stamp Duty & CLP calculators available on-site",
+          "1% female buyer stamp duty concession (6% vs 7% in Maharashtra)",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What government taxes apply on Mahindra Rivenza flats?",
+        a: "Maharashtra Stamp Duty is 7% (6% for women buyers), Registration is ₹30,000, and GST is 5% on under-construction residences.",
+      },
+    ],
+    ctaText: "Calculate Your Exact Unit Cost Sheet",
+  },
 ];

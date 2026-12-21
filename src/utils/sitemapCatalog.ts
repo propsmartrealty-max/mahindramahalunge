@@ -1211,6 +1211,26 @@ export const ARTICLES_SLUGS = [
     slug: "mahindra-rivenza-pune-vs-mumbai-real-estate-investment-2026",
     name: "Mahindra Lifespaces Pune vs Mumbai Real Estate Investment Guide 2026",
   },
+  {
+    slug: "mahindra-rivenza-phase-1-vs-phase-2-maharera-comparison-2026",
+    name: "Mahindra Rivenza Phase 1 vs Phase 2 MahaRERA & Pricing Comparison",
+  },
+  {
+    slug: "mahindra-rivenza-internal-towers-carpet-area-2-3-4-bhk-guide-2026",
+    name: "Mahindra Rivenza Internal Collections: 2 BHK Optima, 3 BHK Deluxe & 4 BHK Sky Villas",
+  },
+  {
+    slug: "mahindra-rivenza-baner-annex-mahalunge-master-plan-artifacts-2026",
+    name: "Mahindra Rivenza Master Plan Artifacts, Aluform Specs & PMRDA TP Scheme 1",
+  },
+  {
+    slug: "mahindra-rivenza-sunken-aqua-bar-clubhouse-sports-amenities-2026",
+    name: "Mahindra Rivenza Sunken Aqua Bar & ~44,000 Sq.Ft. Clubhouse Guide",
+  },
+  {
+    slug: "mahindra-rivenza-baner-annex-mahalunge-complete-buyer-faq-dossier-2026",
+    name: "Mahindra Rivenza Baner Annex Mahalunge Complete Buyer FAQ Dossier 2026",
+  },
 ];
 
 export const ARTICLES_PAGES: SitemapEntry[] = ARTICLES_SLUGS.map((item) => ({

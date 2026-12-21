@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
+
+const faqs = [
+  { q: "What are the internal phases inside Mahindra Rivenza Baner Annex, Mahalunge?", a: "Mahindra Rivenza comprises Phase 1 (MahaRERA PR1261012602102, 1,236 residences) and Phase 2 (MahaRERA PM1261012602103), both valid upto 30/12/2031." },
+  { q: "What internal unit collections are available at Mahindra Rivenza?", a: "Buyers can choose from 2 BHK Optima & Luxury (635–747 sq.ft., ₹90L*–₹1.14 Cr), 3 BHK Deluxe & Ultra (882–1,065 sq.ft., ₹1.31 Cr–₹1.60 Cr), and 4 BHK Presidential Sky Villas (1,438–1,465 sq.ft., ₹2.20 Cr–₹2.55 Cr)." },
+  { q: "How far is Mahindra Rivenza from Hinjewadi IT Park and Balewadi High Street?", a: "Mahindra Rivenza is ~7 minutes from Hinjewadi Phase 1 via the 4-lane Mula River Bridge and ~7–8 minutes from Balewadi High Street." },
+  { q: "Which banks have approved home loans for Mahindra Rivenza?", a: "Leading banks including SBI, HDFC Bank, ICICI Bank, and Axis Bank offer pre-approved APF home loan financing up to 80%–85%." }
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mahindralifespaceshomes.in/articles/mahindra-rivenza-baner-annex-mahalunge-complete-buyer-faq-dossier-2026/#article",
+      "headline": "Mahindra Rivenza Baner Annex Mahalunge: Complete Buyer FAQ & Decision Dossier 2026",
+      "description": "All verified answers covering Mahindra Rivenza internal phases, 2/3/4 BHK prices, MahaRERA IDs, clubhouse, Mula Bridge & bank loans.",
+      "author": { "@type": "Organization", "name": "Mahindra Rivenza Research Desk", "url": "https://mahindralifespaceshomes.in/" },
+      "publisher": { "@type": "Organization", "name": "Mahindra Rivenza Official Showcase", "logo": { "@type": "ImageObject", "url": "https://mahindralifespaceshomes.in/images/mahindra-lifespaces-logo.svg" } },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mahindralifespaceshomes.in/articles/mahindra-rivenza-baner-annex-mahalunge-complete-buyer-faq-dossier-2026/#faq",
+      "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Mahindra Rivenza Baner Annex Mahalunge FAQ Dossier [2026]"
+  description="Complete 2026 buyer FAQ dossier for Mahindra Rivenza Baner Annex, Mahalunge, Pune: internal phases, 2/3/4 BHK prices, MahaRERA, clubhouse & connectivity."
+  keywords="mahindra rivenza baner annex mahalunge faq, mahindra rivenza buyer guide, mahindra rivenza price rera, mahindra rivenza dossier"
+  canonical="https://mahindralifespaceshomes.in/articles/mahindra-rivenza-baner-annex-mahalunge-complete-buyer-faq-dossier-2026/"
+  image="https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp"
+  customSchema={articleSchema}
+>
+  <article class="pt-8 pb-24 bg-charcoal-950 text-stone-300">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <header class="space-y-4 border-b border-white/10 pb-8">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest font-mono">
+          <span>2026 Buyer FAQ Dossier • Mahalunge, Baner Annex</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl text-stone-50 font-bold leading-tight">
+          Mahindra Rivenza Baner Annex, Mahalunge: Complete Buyer FAQ Dossier (2026)
+        </h1>
+        <p class="text-base sm:text-lg text-stone-300 font-light leading-relaxed">
+          Quick, verified answers covering every internal phase, residence collection, RERA milestone, and financial detail inside <a href="/mahindra-rivenza/" class="text-gold-400 hover:underline">Mahindra Rivenza</a>.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        {faqs.map((faq) => (
+          <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+            <h2 class="font-serif text-lg font-bold text-gold-300">{faq.q}</h2>
+            <p class="text-sm text-stone-300 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </section>
+
+      <div class="flex flex-wrap gap-3 text-xs pt-4">
+        <a href="/faq/" class="px-4 py-2 rounded-lg bg-gold-500/10 border border-gold-500/30 text-gold-300">Full 35+ Master FAQ Hub →</a>
+        <a href="/site-visit/" class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-stone-200">Book VIP Site Visit →</a>
+      </div>
+
+      <MahindraKeywordMatrix />
+    </div>
+  </article>
+</Layout>
