@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
+import RivenzaAiSearchWidget from '../../components/RivenzaAiSearchWidget.astro';
 import { naturalLanguageGeoQuestions } from '../../data/mahindraKeywordsEcosystem';
 
 const faqCategories = [
@@ -237,6 +238,7 @@ const faqSchema = {
   </section>
 
   <!-- Section 1: The 25 Natural Language & AI Overviews Master Q&A -->
+  <RivenzaAiSearchWidget />
   <section class="py-16 bg-charcoal-950 border-b border-white/10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <div class="text-center space-y-2">

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProgrammaticHubDirectory from '../../components/ProgrammaticHubDirectory.astro';
+import RivenzaAiSearchWidget from '../../components/RivenzaAiSearchWidget.astro';
 
 const articles = [
   {
@@ -390,6 +391,8 @@ const articles = [
       <button type="button" data-filter="nri" class="article-filter-chip px-3 py-1 rounded-full bg-white/5 text-stone-300 border border-white/10 hover:border-gold-500/40 cursor-pointer">NRI &amp; Finance</button>
     </div>
   </div>
+
+  <RivenzaAiSearchWidget />
 
   <!-- Articles Grid -->
   <section class="py-16 bg-charcoal-950">

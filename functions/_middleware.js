@@ -410,6 +410,7 @@ export async function onRequest(context) {
     if (
       pathname === '/.well-known/openid-configuration' ||
       pathname === '/.well-known/oauth-authorization-server' ||
+      pathname === '/.well-known/oauth-protected-resource' ||
       pathname === '/.well-known/jwks.json' ||
       pathname === '/.well-known/agent-card.json' ||
       pathname === '/.well-known/agent-skills/index.json' ||
@@ -425,6 +426,18 @@ export async function onRequest(context) {
         status: response.status,
         statusText: response.statusText,
         headers: oauthHeaders,
+      });
+    }
+    if (pathname === '/.well-known/auth.md') {
+      const authMdHeaders = new Headers(response.headers);
+      authMdHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
+      authMdHeaders.set('Access-Control-Allow-Origin', '*');
+      authMdHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      authMdHeaders.set('X-Content-Type-Options', 'nosniff');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: authMdHeaders,
       });
     }
     if (pathname === '/.well-known/api-catalog') {
@@ -741,7 +754,7 @@ export async function onRequest(context) {
     "img-src 'self' data: blob: https://cms.mahindralifespaces.com https://images.unsplash.com https://*.ampproject.org https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.co.in https://googleads.g.doubleclick.net https://www.googleadservices.com https://formsubmit.co https://*.formsubmit.co",
     "media-src 'self' https://cms.mahindralifespaces.com",
     "frame-src 'self' https://formsubmit.co https://*.formsubmit.co",
-    "connect-src 'self' https://api.indexnow.org https://cloudflareinsights.com https://wa.me https://formsubmit.co https://*.formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com",
+    "connect-src 'self' https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com https://api.indexnow.org https://cloudflareinsights.com https://wa.me https://formsubmit.co https://*.formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com",
     "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self' https:",

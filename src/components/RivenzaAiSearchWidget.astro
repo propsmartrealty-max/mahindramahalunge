@@ -1,0 +1,90 @@
+---
+// Interactive Cloudflare AI Search Widget for Mahindra Rivenza
+---
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 my-8" aria-label="Mahindra Rivenza AI Search Assistant">
+  <div class="rounded-2xl bg-white/[0.03] border border-gold-500/30 p-5 sm:p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="space-y-1">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-gold-400 font-semibold">
+          Cloudflare AI Search • Instant Grounded Answers
+        </span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">
+          Ask Anything About Mahindra Rivenza Mahalunge
+        </h2>
+      </div>
+      <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono">
+        313+ Indexed Pages
+      </span>
+    </div>
+
+    <form id="rivenza-ai-search-form" class="flex flex-col sm:flex-row gap-3">
+      <label for="rivenza-ai-search-input" class="sr-only">Ask a question about Mahindra Rivenza</label>
+      <input
+        id="rivenza-ai-search-input"
+        type="search"
+        required
+        placeholder="e.g. Phase 1 MahaRERA number, 3 BHK price, clubhouse size, Hinjewadi distance..."
+        class="flex-1 px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 focus:border-gold-400 text-sm text-stone-100 placeholder-stone-500 outline-none transition-colors"
+      />
+      <button
+        type="submit"
+        class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-charcoal-950 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:shadow-lg transition-all cursor-pointer"
+      >
+        Ask AI Search
+      </button>
+    </form>
+
+    <div id="rivenza-ai-search-results" class="hidden space-y-3 pt-2" aria-live="polite"></div>
+  </div>
+</section>
+
+<script>
+  const aiForm = document.getElementById('rivenza-ai-search-form');
+  const aiInput = document.getElementById('rivenza-ai-search-input') as HTMLInputElement | null;
+  const aiResults = document.getElementById('rivenza-ai-search-results');
+
+  if (aiForm && aiInput && aiResults) {
+    aiForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const query = aiInput.value.trim();
+      if (!query) return;
+
+      aiResults.classList.remove('hidden');
+      aiResults.innerHTML = '<p class="text-xs text-stone-400 font-mono">Searching Mahindra Rivenza knowledge base...</p>';
+
+      try {
+        const res = await fetch('https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, max_num_results: 4 })
+        });
+        const data = await res.json();
+        const chunks = data?.result?.chunks || [];
+        if (!chunks.length) {
+          aiResults.innerHTML = '<p class="text-xs text-stone-400">No direct match found. Try asking about 2/3/4 BHK price, MahaRERA, clubhouse, or location.</p>';
+          return;
+        }
+        aiResults.innerHTML = '';
+        chunks.slice(0, 3).forEach((c: any) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-charcoal-950/80 border border-white/10 space-y-1.5';
+          const snippet = String(c.text || '').replace(/\s+/g, ' ').trim().slice(0, 280);
+          const p = document.createElement('p');
+          p.className = 'text-xs sm:text-sm text-stone-200 leading-relaxed';
+          p.textContent = snippet + (snippet.length >= 280 ? '...' : '');
+          card.appendChild(p);
+          if (c.item?.key) {
+            const a = document.createElement('a');
+            a.href = c.item.key;
+            a.className = 'inline-block text-[11px] font-mono text-gold-400 hover:underline';
+            a.textContent = c.item.key;
+            card.appendChild(a);
+          }
+          aiResults.appendChild(card);
+        });
+      } catch {
+        aiResults.innerHTML = '<p class="text-xs text-rose-400">Unable to reach AI Search right now. Please try again in a moment.</p>';
+      }
+    });
+  }
+</script>
