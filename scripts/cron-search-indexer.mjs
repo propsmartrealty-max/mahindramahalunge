@@ -1092,7 +1092,7 @@ if (!IS_DRY_RUN) {
       `[Enterprise Indexer] ✓ Cloudflare Cache Purge API: Purged ${cloudflarePurgedCount} URLs.`,
     );
 
-    if (modifiedDeltaCount > 0 || newDeltaCount > 0) {
+    if (newDeltaCount > 0) {
       try {
         const aiJobRes = await fetch(
           `https://api.cloudflare.com/client/v4/accounts/${cfAccountId}/ai-search/namespaces/default/instances/mahindra-rivenza-ai-search/jobs`,
