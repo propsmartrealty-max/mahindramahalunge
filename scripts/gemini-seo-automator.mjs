@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * ==============================================================================
- * Gemini API + Cloudflare AI Search + Google SEO Automation Engine
- * Target: Mahindra Rivenza (https://mahindralifespaceshomes.in)
+ * Enterprise Gemini API + Cloudflare AI Search + Google SEO Automator
+ * Target: Mahindra Rivenza / Mahindra Riveza (https://mahindralifespaceshomes.in)
  * ==============================================================================
  */
 
 import fs from "node:fs";
+import path from "node:path";
 
 // Load .env if present
 if (fs.existsSync(".env")) {
@@ -51,13 +52,65 @@ function getCloudflareHeaders() {
   return null;
 }
 
+function buildHtmlDashboard(report) {
+  const ai = report.cloudflareAiSearch || {};
+  const idx = report.indexingMetrics || {};
+  const g = report.geminiInsights || {};
+  const actions = (g.topPriorityActions || [])
+    .map((a) => `<li>${String(a).replace(/</g, "&lt;")}</li>`)
+    .join("");
+  const clusters = (g.targetKeywordClusters || [])
+    .map((k) => `<span class="tag">${String(k).replace(/</g, "&lt;")}</span>`)
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gemini + Cloudflare Enterprise SEO Dashboard — Mahindra Rivenza</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0c1017; color: #f5f5f4; margin: 0; padding: 32px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { color: #d4af66; font-size: 24px; margin-bottom: 6px; }
+    .sub { color: #a8a29e; font-size: 13px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #141a24; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #a8a29e; }
+    .val { font-size: 26px; font-weight: 700; margin-top: 6px; color: #34d399; }
+    .tag { display: inline-block; padding: 4px 10px; margin: 4px 6px 4px 0; border-radius: 999px; background: rgba(212,175,102,0.12); border: 1px solid rgba(212,175,102,0.35); color: #f3d58d; font-size: 12px; }
+    ul { line-height: 1.7; color: #d6d3d1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mahindra Rivenza / Riveza — Gemini + Cloudflare Enterprise SEO Telemetry</h1>
+    <div class="sub">Generated: ${report.executedAt} • Canonical Origin: ${report.site}</div>
+    <div class="grid">
+      <div class="card"><div class="label">Canonical URLs</div><div class="val">${idx.totalCanonicalUrls ?? 0}</div></div>
+      <div class="card"><div class="label">AI Search Indexed</div><div class="val">${ai.completed ?? 0}</div></div>
+      <div class="card"><div class="label">AI Search Errors</div><div class="val">${ai.error ?? 0}</div></div>
+      <div class="card"><div class="label">Vector Dimensions</div><div class="val">${ai.vectors ?? 0}</div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="label">Gemini API Synthesis Status</div>
+      <p style="margin:8px 0 0;color:#e7e5e4;">${g.healthStatus ? String(g.healthStatus).replace(/</g, "&lt;") : "Ready — bind GEMINI_API_KEY in GitHub Secrets / .env to populate live LLM synthesis."}</p>
+      ${actions ? `<ul>${actions}</ul>` : ""}
+      ${clusters ? `<div>${clusters}</div>` : ""}
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
 async function run() {
   console.log("================================================================================");
-  console.log("[Gemini + Cloudflare SEO Automator] Mahindra Rivenza (mahindralifespaceshomes.in)");
+  console.log("[Gemini + Cloudflare SEO Automator] Mahindra Rivenza / Riveza (mahindralifespaceshomes.in)");
   console.log("================================================================================");
 
   const indexingReport = fs.existsSync(".indexing-report.json")
-    ? JSON.parse(fs.readFileSync(".indexing-report.json", "utf8"))
+    ? JSON.parse(fs.readFileSync(".indexing-report.json", "utf-8"))
     : null;
 
   let aiSearchStats = null;
@@ -86,7 +139,8 @@ async function run() {
   if (GEMINI_API_KEY) {
     const promptPayload = {
       site: "https://mahindralifespaceshomes.in/",
-      project: "Mahindra Rivenza (Baner Annex, Mahalunge, Pune)",
+      project: "Mahindra Rivenza / Mahindra Riveza (Baner Annex, Mahalunge, Pune)",
+      maharera: ["PR1261012602102", "PM1261012602103"],
       indexingMetrics: indexingReport?.metrics || {},
       aiSearch: aiSearchStats
         ? {
@@ -109,7 +163,7 @@ async function run() {
                 role: "user",
                 parts: [
                   {
-                    text: `Analyze this SEO & Cloudflare AI Search telemetry for Mahindra Rivenza Mahalunge and return a concise JSON object with keys: "healthStatus", "topPriorityActions" (array of 3 strings), and "targetKeywordClusters" (array of 5 strings).\n\n${JSON.stringify(promptPayload)}`,
+                    text: `Analyze this SEO & Cloudflare AI Search telemetry for Mahindra Rivenza / Mahindra Riveza (Baner Annex, Mahalunge, Pune) and return a concise JSON object with keys: "healthStatus", "topPriorityActions" (array of 3 strings), and "targetKeywordClusters" (array of 5 strings).\n\n${JSON.stringify(promptPayload)}`,
                   },
                 ],
               },
@@ -119,6 +173,7 @@ async function run() {
               responseMimeType: "application/json",
             },
           }),
+          signal: AbortSignal.timeout(10000),
         },
       );
       if (res.ok) {
@@ -153,6 +208,13 @@ async function run() {
   };
 
   fs.writeFileSync(".gemini-seo-report.json", JSON.stringify(report, null, 2));
+  if (fs.existsSync("dist")) {
+    fs.writeFileSync(
+      path.join("dist", "gemini-seo-report.html"),
+      buildHtmlDashboard(report),
+    );
+    console.log("[Gemini + Cloudflare SEO Automator] Visual dashboard saved to dist/gemini-seo-report.html");
+  }
   console.log("[Gemini + Cloudflare SEO Automator] Report saved to .gemini-seo-report.json");
 }
 

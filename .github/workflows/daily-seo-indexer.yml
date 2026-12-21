@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   broadcast-indexing:
-    name: Broadcast Sitemaps, Google RFC 2046 Batch & IndexNow (375 URLs)
+    name: Enterprise Gemini + Cloudflare + Google SEO Indexer (Mahindra Rivenza / Riveza)
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -96,6 +96,12 @@ jobs:
               `- **Cloudflare URLs Purged:** ${m.cloudflarePurgedCount ?? 0}`,
               `- **Google Auth Failed:** ${m.googleAuthFailed ? "YES" : "NO"}`
             ];
+            if (fs.existsSync(".gemini-seo-report.json")) {
+              const g = JSON.parse(fs.readFileSync(".gemini-seo-report.json", "utf8"));
+              const ai = g.cloudflareAiSearch || {};
+              lines.push(`- **Cloudflare AI Search Indexed / Errors / Vectors:** ${ai.completed ?? 0} / ${ai.error ?? 0} / ${ai.vectors ?? 0}`);
+              lines.push(`- **Gemini API Synthesis:** ${g.geminiInsights ? "Active" : "Skipped (set GEMINI_API_KEY secret)"}`);
+            }
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
           '
 
@@ -108,5 +114,6 @@ jobs:
             .indexing-report.json
             .gemini-seo-report.json
             dist/indexing-report.html
+            dist/gemini-seo-report.html
           retention-days: 14
           if-no-files-found: ignore
