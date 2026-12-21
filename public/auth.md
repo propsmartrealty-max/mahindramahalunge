@@ -1,4 +1,4 @@
-# Authentication & Agent Access Guide
+# auth.md — Authentication & Agent Access Guide
 
 - **Site:** https://mahindralifespaceshomes.in
 - **Public Content:** All residential listings, pricing, floor plans, MahaRERA records, and Markdown endpoints (`Accept: text/markdown`) are publicly accessible without authentication.
