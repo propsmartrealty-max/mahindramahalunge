@@ -137,7 +137,7 @@ export async function onRequest(context) {
   // Never trailing-slash-redirect /api/* endpoints (preserves POST /api/indexnow-ping & /api/lead-submit)
   const isApiRoute = pathname.startsWith('/api/');
   const isPagesPreview = url.hostname.endsWith('.pages.dev');
-  const isStaticFile = /\.(css|js|mjs|svg|png|jpg|jpeg|webp|ico|xml|txt|json|woff|woff2|ttf|pdf|mp4|html)$/i.test(pathname);
+  const isStaticFile = /\.(css|js|mjs|svg|png|jpg|jpeg|webp|ico|xml|txt|md|json|woff|woff2|ttf|pdf|mp4|html)$/i.test(pathname);
   const canonicalUrlObj = new URL(url.toString());
   let needsRedirect = false;
 
