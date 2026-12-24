@@ -1,8 +1,21 @@
 import type { APIRoute } from "astro";
-import { CORE_PAGES, generateUrlset } from "../utils/sitemapCatalog";
+import { BASE_URL, CORE_PAGES, generateUrlset } from "../utils/sitemapCatalog";
+
+const NOINDEX_PREFIXES = [
+  "/near/",
+  "/commute/",
+  "/connectivity/",
+  "/west-pune/",
+  "/flats-near-",
+  "/google-keywords-planner",
+];
 
 export const GET: APIRoute = async () => {
-  const xml = generateUrlset(CORE_PAGES);
+  const indexableCorePages = CORE_PAGES.filter((entry) => {
+    const path = entry.url.replace(BASE_URL, "");
+    return !NOINDEX_PREFIXES.some((prefix) => path.startsWith(prefix));
+  });
+  const xml = generateUrlset(indexableCorePages);
 
   return new Response(xml.trim(), {
     headers: {

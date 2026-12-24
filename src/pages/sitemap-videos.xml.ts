@@ -70,7 +70,6 @@ ${videos
       <video:title>${v.title.replace(/&/g, "&amp;")}</video:title>
       <video:description>${v.description.replace(/&/g, "&amp;")}</video:description>
       <video:content_loc>${v.videoUrl}</video:content_loc>
-      <video:player_loc>${v.pageUrl}</video:player_loc>
       <video:duration>${v.duration}</video:duration>
       <video:publication_date>${v.uploadDate}</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>

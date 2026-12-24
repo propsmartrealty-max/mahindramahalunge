@@ -122,6 +122,20 @@ const LEGACY_REDIRECTS = {
   '/web-stories/vastu-compliant-homes-pune-buyers-checklist/': '/web-stories/mahindra-rivenza-vastu-compliant-homes-pune-buyers-checklist/',
   '/web-stories/mahindra-lifespaces-green-homes-pune': '/web-stories/mahindra-rivenza-mahindra-lifespaces-green-homes-pune/',
   '/web-stories/mahindra-lifespaces-green-homes-pune/': '/web-stories/mahindra-rivenza-mahindra-lifespaces-green-homes-pune/',
+  '/near/hospitals/flats-near-sahyadri-speciality-hospital-kothrud': '/near/hospitals/mahindra-rivenza-apartments-near-sahyadri-speciality-hospital-kothrud/',
+  '/near/hospitals/flats-near-sahyadri-speciality-hospital-kothrud/': '/near/hospitals/mahindra-rivenza-apartments-near-sahyadri-speciality-hospital-kothrud/',
+  '/near/hospitals/flats-near-sancheti-hospital-pune': '/near/hospitals/mahindra-rivenza-residences-near-sancheti-hospital-pune/',
+  '/near/hospitals/flats-near-sancheti-hospital-pune/': '/near/hospitals/mahindra-rivenza-residences-near-sancheti-hospital-pune/',
+  '/near/hospitals/flats-near-manipal-hospital-baner': '/near/hospitals/mahindra-rivenza-apartments-near-manipal-hospital-baner/',
+  '/near/hospitals/flats-near-manipal-hospital-baner/': '/near/hospitals/mahindra-rivenza-apartments-near-manipal-hospital-baner/',
+  '/near/metro/flats-near-shivaji-chowk-hinjewadi-metro': '/near/metro/mahindra-rivenza-metro-connectivity-shivaji-chowk-hinjewadi-metro/',
+  '/near/metro/flats-near-shivaji-chowk-hinjewadi-metro/': '/near/metro/mahindra-rivenza-metro-connectivity-shivaji-chowk-hinjewadi-metro/',
+  '/near/metro/flats-near-infosys-phase-1-metro-station': '/near/metro/mahindra-rivenza-near-infosys-phase-1-metro-station/',
+  '/near/metro/flats-near-infosys-phase-1-metro-station/': '/near/metro/mahindra-rivenza-near-infosys-phase-1-metro-station/',
+  '/west-pune/ravet-real-estate-properties': '/west-pune/mahindra-rivenza-ravet-real-estate-properties-connectivity-hub/',
+  '/west-pune/ravet-real-estate-properties/': '/west-pune/mahindra-rivenza-ravet-real-estate-properties-connectivity-hub/',
+  '/mahindra-rivenza/baner-annexe-reviews-ratings': '/reviews/',
+  '/mahindra-rivenza/baner-annexe-reviews-ratings/': '/reviews/',
 };
 
 export async function onRequest(context) {

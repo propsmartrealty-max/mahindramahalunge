@@ -228,7 +228,8 @@ Allow: /documents/
 User-agent: Baiduspider
 Allow: /
 Allow: /images/
-# 8. Generative AI Models & Real-Time Search Crawlers (Full Citation Authority)
+# ------------------------------------------------------------------------------
+# 9. Generative AI Models & Real-Time Search Crawlers (Full Citation Authority)
 # Hardened for ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Apple Intelligence & Meta AI
 # ------------------------------------------------------------------------------
 User-agent: GPTBot
@@ -252,14 +253,6 @@ Allow: /.well-known/ai-plugin.json
 Allow: /llm-knowledge-graph.json
 Allow: /keywords-ecosystem.json
 Allow: /pune-property-vlog-ecosystem.json
-
-User-agent: OAI-SearchBot
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /.well-known/llms.txt
-Allow: /.well-known/llms-full.txt
-Allow: /llm-knowledge-graph.json
 
 User-agent: ChatGPT-User
 Allow: /
@@ -335,22 +328,6 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /llm-knowledge-graph.json
 
-User-agent: Google-Extended
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llm-knowledge-graph.json
-Allow: /keywords-ecosystem.json
-Allow: /9e4f2b8c6a0d4e7f8b1c3a5d7e9f0b2a.txt
-Allow: /indexnow-key.txt
-Allow: /indexnow.txt
-Allow: /.well-known/indexnow-key.txt
-Allow: /.well-known/indexnow.txt
-Allow: /pune-property-vlog-ecosystem.json
-
-User-agent: GoogleOther
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
@@ -361,18 +338,6 @@ Allow: /.well-known/ai-plugin.json
 Allow: /llm-knowledge-graph.json
 Allow: /keywords-ecosystem.json
 Allow: /pune-property-vlog-ecosystem.json
-
-User-agent: Applebot
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llm-knowledge-graph.json
-
-User-agent: Applebot-Extended
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llm-knowledge-graph.json
 
 User-agent: Meta-ExternalAgent
 Allow: /
@@ -429,23 +394,6 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 
-User-agent: Claude-SearchBot
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llm-knowledge-graph.json
-
-User-agent: Claude-User
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-
-User-agent: Perplexity-User
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llm-knowledge-graph.json
-
 User-agent: GrokBot
 Allow: /
 Allow: /llms.txt
@@ -478,18 +426,8 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: YandexBot
-Allow: /
-Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&gclid&fbclid
-
-User-agent: Baiduspider
-Allow: /
-
 # ------------------------------------------------------------------------------
-# 9. Aggressive Non-Search Scraper Bots (Protect Serverless Edge & Bandwidth)
+# 10. Aggressive Non-Search Scraper Bots (Protect Serverless Edge & Bandwidth)
 # ------------------------------------------------------------------------------
 User-agent: AhrefsBot
 Crawl-delay: 10

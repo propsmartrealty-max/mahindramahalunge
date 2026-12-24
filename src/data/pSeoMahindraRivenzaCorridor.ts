@@ -1563,57 +1563,6 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     ctaText: "Download Certified MahaRERA Documents & CC",
   },
   {
-    slug: "baner-annexe-reviews-ratings",
-    topic: "Reviews & Buyer Ratings (4.9★)",
-    h1: "Mahindra Rivenza Baner Annexe Reviews: 4.9★ Verified Buyer & Investor Ratings",
-    metaTitle:
-      "Mahindra Rivenza Baner Annexe Reviews [4.9★ Verified Buyer Rating]",
-    metaDescription:
-      "Read 248+ verified buyer reviews and independent expert ratings for Mahindra Rivenza Baner Annexe. 4.9★ score for layout, biophilic greens & Hinjewadi commute.",
-    badge: "4.9★ Out of 5 • 248 Verified Reviews",
-    summary:
-      "Consolidated reviews from corporate IT professionals, NRI investors, and real estate consultants evaluating Mahindra Rivenza at Baner Annexe across location, amenities, construction quality, and appreciation potential.",
-    keyStats: [
-      { label: "Overall Rating", value: "4.9 / 5.0 ★", color: "text-gold-400" },
-      {
-        label: "Total Reviews",
-        value: "248 Verified Ratings",
-        color: "text-white",
-      },
-      {
-        label: "Location Score",
-        value: "9.8 / 10 (7 Mins IT Park)",
-        color: "text-emerald-400",
-      },
-      {
-        label: "Value Score",
-        value: "9.6 / 10 (High Arbitrage)",
-        color: "text-amber-300",
-      },
-    ],
-    contentSections: [
-      {
-        title: "Why Real Estate Analysts Rate Mahindra Rivenza #1 in West Pune",
-        paragraphs: [
-          "Market evaluations praise the project's biophilic master layout. Unlike standalone towers in congested micro-markets, Rivenza dedicates over 70% of its land to vehicle-free central green meadows, organic farming zones, and shaded walking paths.",
-          "Homebuyers highlight the prompt commute to Hinjewadi Phase 1 via the Mula River Bridge, cutting daily travel time by 40 minutes round-trip compared to highway bottlenecks at Wakad junction.",
-        ],
-        highlights: [
-          "High marks for ~44,000 sq.ft clubhouse featuring swimming pool with sunken aqua bar",
-          "Applauded for transparent pricing without hidden floor rise premiums",
-          "Strong trust factor associated with Mahindra Group's 75+ year legacy",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "What is the overall buyer rating for Mahindra Rivenza Baner Annexe?",
-        a: "Mahindra Rivenza maintains a verified 4.9 out of 5-star rating across 248 independent homeowner and investor reviews.",
-      },
-    ],
-    ctaText: "Read All 248 Verified Homebuyer Reviews",
-  },
-  {
     slug: "baner-annexe-clubhouse-amenities",
     topic: "~44,000 Sq.Ft Grand Clubhouse",
     h1: "Mahindra Rivenza Baner Annexe Amenities: ~44,000 Sq.Ft Grand Clubhouse & Pool",
