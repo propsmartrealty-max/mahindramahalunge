@@ -135,7 +135,32 @@ export default function LeadModal() {
           },
           body: JSON.stringify(postData),
           keepalive: true
-        }).catch((err) => console.warn('Form dispatch background sync:', err));
+        })
+          .then(async (res) => {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data?.success) {
+              return fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify(postData),
+                keepalive: true
+              });
+            }
+          })
+          .catch(() => {
+            fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(postData),
+              keepalive: true
+            }).catch((err) => console.warn('Form dispatch background sync:', err));
+          });
       } catch (dispatchErr) {
         console.warn('Dispatch error:', dispatchErr);
       }

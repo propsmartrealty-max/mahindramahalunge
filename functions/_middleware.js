@@ -339,34 +339,9 @@ export async function onRequest(context) {
     }
   }
 
-  // 0d. Server-Side Lead Submission Proxy (keeps recipient email private off client HTML/JS)
-  if (pathname === '/api/lead-submit' && request.method === 'POST') {
-    try {
-      const payload = await request.json();
-      const targetEmail = (context.env && context.env.FORMSUBMIT_EMAIL) || 'propsmartrealty@gmail.com';
-      const upstream = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Referer': 'https://mahindralifespaceshomes.in/',
-        },
-        body: JSON.stringify(payload),
-      });
-      const resultText = await upstream.text();
-      return new Response(resultText, {
-        status: upstream.status,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'no-store',
-        },
-      });
-    } catch (err) {
-      return new Response(JSON.stringify({ success: false, error: err.message }), {
-        status: 500,
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      });
-    }
+  // 0d. /api/lead-submit is handled by dedicated functions/api/lead-submit.js (multi-provider email delivery)
+  if (pathname === '/api/lead-submit') {
+    return next();
   }
 
   // 1. Enterprise Edge WAF: Exploit Probe, SQLi & Vulnerability Scanner Rejection
