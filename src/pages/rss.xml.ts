@@ -366,11 +366,16 @@ export const GET: APIRoute = async () => {
       <guid isPermaLink="true">${art.link}</guid>
       <description><![CDATA[${art.description}]]></description>
       <content:encoded><![CDATA[<p>${art.description}</p><p><a href="${art.link}">Read full dossier on Mahindra Rivenza</a></p>]]></content:encoded>
+      <category>Mahindra Rivenza</category>
+      <category>Baner Annex Mahalunge Pune</category>
+      <category>Mahindra Lifespaces Pune</category>
+      <category>West Pune Real Estate</category>
       <pubDate>${art.pubDate}</pubDate>
       <enclosure url="${defaultRssImage}" length="156400" type="image/webp"/>
       <media:content url="${defaultRssImage}" medium="image" type="image/webp" width="1920" height="1080">
         <media:title><![CDATA[${art.title}]]></media:title>
         <media:description><![CDATA[${art.description}]]></media:description>
+        <media:keywords>Mahindra Rivenza, Mahindra Riveza, Baner Annex, Mahalunge Pune, Mahindra Lifespaces Pune, 2 BHK, 3 BHK, 4 BHK, MahaRERA PR1261012602102</media:keywords>
       </media:content>
     </item>`,
       )

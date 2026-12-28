@@ -214,11 +214,16 @@ export async function onRequest(context) {
 
   let query = '';
   let webSearchRequested = true;
+  let engine = 'auto';
 
   if (request.method === 'GET') {
     const params = new URL(request.url).searchParams;
     query = params.get('q') || '';
     if (params.get('webSearch') === 'false') webSearchRequested = false;
+    const reqEngine = (params.get('engine') || 'auto').toLowerCase();
+    if (reqEngine === 'gemini' || reqEngine === 'chatgpt' || reqEngine === 'openai') {
+      engine = reqEngine === 'openai' ? 'chatgpt' : reqEngine;
+    }
   } else if (request.method === 'POST') {
     const contentLength = Number(request.headers.get('content-length') || '0');
     if (contentLength > 4096) {
@@ -230,6 +235,10 @@ export async function onRequest(context) {
     const body = await request.json().catch(() => ({}));
     query = typeof body.query === 'string' ? body.query : '';
     if (body.webSearch === false) webSearchRequested = false;
+    const reqEngine = String(body.engine || 'auto').toLowerCase();
+    if (reqEngine === 'gemini' || reqEngine === 'chatgpt' || reqEngine === 'openai') {
+      engine = reqEngine === 'openai' ? 'chatgpt' : reqEngine;
+    }
   } else {
     return new Response(JSON.stringify({ ok: false, error: 'Method not allowed' }), {
       status: 405,
@@ -245,12 +254,15 @@ export async function onRequest(context) {
     return new Response(
       JSON.stringify({
         ok: true,
-        service: 'mahindra-rivenza-gemini-web-search',
+        service: 'mahindra-rivenza-gemini-chatgpt-web-search',
         geminiConfigured: Boolean(geminiKey),
         openaiConfigured: Boolean(openaiKey),
+        supportedEngines: ['auto', 'gemini', 'chatgpt'],
         models: GEMINI_MODEL_CHAIN,
+        openaiWebSearchModels: OPENAI_WEB_SEARCH_MODELS,
         googleSearchGroundingSupported: true,
-        usage: 'POST { "query": "Mahindra Rivenza Phase 1 MahaRERA and 3 BHK price", "webSearch": true }',
+        chatgptWebSearchSupported: true,
+        usage: 'POST { "query": "Mahindra Rivenza Phase 1 MahaRERA and 3 BHK price", "webSearch": true, "engine": "auto" }',
       }),
       { status: 200, headers: CORS_HEADERS },
     );
@@ -286,9 +298,9 @@ export async function onRequest(context) {
     ? `${chunkContext}\n\n[Verified Official Baseline]\n${VERIFIED_BASELINE_CONTEXT}`
     : `[Verified Official Baseline]\n${VERIFIED_BASELINE_CONTEXT}`;
 
-  // 3. Call Gemini API with Google Search Grounding + OpenAI Web Search + RAG fallback
+  // 3. Call Gemini API with Google Search Grounding + OpenAI/ChatGPT Web Search + Free Web RAG fallback
   let result = null;
-  if (geminiKey && webSearchRequested) {
+  if (engine !== 'chatgpt' && geminiKey && webSearchRequested) {
     try {
       const wsRes = await callGemini({
         apiKey: geminiKey,
@@ -303,7 +315,7 @@ export async function onRequest(context) {
     }
   }
 
-  if (!result && openaiKey && webSearchRequested) {
+  if (!result && engine !== 'gemini' && openaiKey && webSearchRequested) {
     try {
       const oaiRes = await callOpenAIWebSearch({
         apiKey: openaiKey,
@@ -316,7 +328,7 @@ export async function onRequest(context) {
     }
   }
 
-  if (!result && geminiKey) {
+  if (!result && engine !== 'chatgpt' && geminiKey) {
     let enrichedContext = contextText;
     let freeWebSources = [];
     if (webSearchRequested) {
@@ -358,6 +370,7 @@ export async function onRequest(context) {
       openaiConfigured: Boolean(openaiKey),
       answer: result?.text || null,
       grounding: {
+        engineRequested: engine,
         webSearchRequested,
         groundedByGoogleSearch: result?.groundedByGoogleSearch || false,
         groundedByWebSearch: result?.groundedByGoogleSearch || result?.groundedByWebSearch || false,
