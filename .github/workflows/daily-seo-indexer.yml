@@ -68,10 +68,11 @@ jobs:
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
 
-      - name: Execute Gemini API + Cloudflare AI Search Automator
+      - name: Execute Gemini + ChatGPT Web Search + Cloudflare AI Search Automator
         run: node scripts/gemini-seo-automator.mjs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
@@ -101,6 +102,8 @@ jobs:
               const ai = g.cloudflareAiSearch || {};
               lines.push(`- **Cloudflare AI Search Indexed / Errors / Vectors:** ${ai.completed ?? 0} / ${ai.error ?? 0} / ${ai.vectors ?? 0}`);
               lines.push(`- **Gemini API Synthesis:** ${g.geminiInsights ? "Active" : "Skipped (set GEMINI_API_KEY secret)"}`);
+              lines.push(`- **Gemini Web Search Grounding:** ${g.webSearchProbe?.status || "Not Run"}`);
+              lines.push(`- **OpenAI/ChatGPT Web Search Probe:** ${g.openaiWebSearchProbe?.status || "Skipped (set OPENAI_API_KEY secret)"}`);
             }
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
           '
