@@ -6,6 +6,8 @@
  */
 
 const DEFAULT_TARGET_EMAIL = 'propsmartrealty@gmail.com';
+const DEFAULT_GAS_MAILER_URL =
+  'https://script.google.com/macros/s/AKfycby2QowIXmEZvgi9BkegCJRPt9HLIOwFTly-MZF3C3f87HHYdd5L6NXUzpMmu4JCsDSwFA/exec';
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -55,8 +57,8 @@ export async function onRequest(context) {
     `New Lead: Mahindra Rivenza - ${payload.Name || payload.name || 'Enquiry'} (${payload.Configuration || payload.config || 'General'})`;
   const replyTo = payload._replyto || (payload.Email && payload.Email !== 'Not Provided' ? payload.Email : undefined);
 
-  // 1. Primary: Google Apps Script Mailer / Webhook Relay (if GAS_MAILER_URL or LEAD_WEBHOOK_URL is bound)
-  const gasUrl = env && (env.GAS_MAILER_URL || env.LEAD_WEBHOOK_URL);
+  // 1. Primary: Google Apps Script Mailer / Webhook Relay (GAS_MAILER_URL / LEAD_WEBHOOK_URL / default)
+  const gasUrl = (env && (env.GAS_MAILER_URL || env.LEAD_WEBHOOK_URL)) || DEFAULT_GAS_MAILER_URL;
   if (gasUrl) {
     try {
       const gasPayload = {
