@@ -52,6 +52,7 @@ import RiverFlowingEmblem from './RiverFlowingEmblem.astro';
       
       <!-- FORM -->
       <form id="lead-form" action="/api/lead-submit" method="POST" class="space-y-5">
+        <input id="lead-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_subject" id="lead-form-subject" value="New Lead: Mahindra Rivenza" />
@@ -460,7 +461,9 @@ import RiverFlowingEmblem from './RiverFlowingEmblem.astro';
         const timestampStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
         // Send JSON payload via same-origin edge proxy with keepalive: true
+        const honeyVal = (document.getElementById('lead-honey') as HTMLInputElement | null)?.value || '';
         const postData: Record<string, string> = {
+          _honey: honeyVal,
           _subject: subjectLine,
           _template: 'table',
           _captcha: 'false',

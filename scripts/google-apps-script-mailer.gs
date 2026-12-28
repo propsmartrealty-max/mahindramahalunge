@@ -10,7 +10,7 @@
 const CONFIG = {
   RECIPIENT_EMAIL: "propsmartrealty@gmail.com",
   WEBHOOK_SECRET: "", // Optional: set a shared secret and match GAS_MAILER_SECRET in Cloudflare Pages
-  LOG_TO_SHEET: false, // Set true to also append leads to the bound Google Sheet
+  LOG_TO_SHEET: true, // Appends leads automatically when bound to a Google Sheet
   SHEET_NAME: "Mahindra_Rivenza_Leads",
   DEDUPE_TTL_SECONDS: 60,
 };

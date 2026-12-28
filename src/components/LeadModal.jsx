@@ -109,7 +109,9 @@ export default function LeadModal() {
 
       // Asynchronously send lead notification via same-origin edge proxy
       try {
+        const honeyVal = document.getElementById('lead-honey-jsx')?.value || '';
         const postData = {
+          _honey: honeyVal,
           _subject: `New Lead: Mahindra Rivenza - ${formData.name} (${formData.configuration})`,
           _template: 'table',
           _captcha: 'false',
@@ -247,6 +249,7 @@ export default function LeadModal() {
             </div>
           ) : (
             <form onSubmit={handleNext} className="space-y-5">
+              <input id="lead-honey-jsx" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               
               {/* STEP 1: Configuration */}
               {step === 1 && (
