@@ -55,7 +55,60 @@ export async function onRequest(context) {
     `New Lead: Mahindra Rivenza - ${payload.Name || payload.name || 'Enquiry'} (${payload.Configuration || payload.config || 'General'})`;
   const replyTo = payload._replyto || (payload.Email && payload.Email !== 'Not Provided' ? payload.Email : undefined);
 
-  // 1. Primary: Resend Transactional Email API (if RESEND_API_KEY is bound)
+  // 1. Primary: Google Apps Script Mailer / Webhook Relay (if GAS_MAILER_URL or LEAD_WEBHOOK_URL is bound)
+  const gasUrl = env && (env.GAS_MAILER_URL || env.LEAD_WEBHOOK_URL);
+  if (gasUrl) {
+    try {
+      const gasPayload = {
+        targetEmail,
+        subject,
+        ...payload,
+      };
+      const gasSecret = env.GAS_MAILER_SECRET || env.LEAD_WEBHOOK_SECRET;
+      if (gasSecret) {
+        gasPayload.secret = gasSecret;
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await Promise.race([
+        fetch(gasUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(gasPayload),
+          redirect: 'follow',
+          signal: controller.signal,
+        }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('GAS timeout')), 8000)),
+      ]);
+      clearTimeout(timer);
+
+      const text = await res.text().catch(() => '');
+      let data = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = {};
+      }
+      if (res.ok && data.success !== false) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            provider: data.provider || 'google-apps-script',
+            deduplicated: Boolean(data.deduplicated),
+          }),
+          { status: 200, headers: CORS_HEADERS },
+        );
+      }
+    } catch {
+      // Fall through to Resend / Web3Forms / FormSubmit
+    }
+  }
+
+  // 2. Secondary: Resend Transactional Email API (if RESEND_API_KEY is bound)
   if (env && env.RESEND_API_KEY) {
     try {
       const resendBody = {
@@ -88,7 +141,7 @@ export async function onRequest(context) {
     }
   }
 
-  // 2. Secondary: Web3Forms API (if WEB3FORMS_ACCESS_KEY is bound)
+  // 3. Tertiary: Web3Forms API (if WEB3FORMS_ACCESS_KEY is bound)
   if (env && env.WEB3FORMS_ACCESS_KEY) {
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -111,26 +164,6 @@ export async function onRequest(context) {
       }
     } catch {
       // Fall through to next provider
-    }
-  }
-
-  // 3. Optional Webhook / Google Apps Script Relay (if LEAD_WEBHOOK_URL is bound)
-  if (env && env.LEAD_WEBHOOK_URL) {
-    try {
-      const res = await fetch(env.LEAD_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targetEmail, subject, ...payload }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (res.ok) {
-        return new Response(
-          JSON.stringify({ success: true, provider: 'webhook' }),
-          { status: 200, headers: CORS_HEADERS },
-        );
-      }
-    } catch {
-      // Fall through to FormSubmit
     }
   }
 
