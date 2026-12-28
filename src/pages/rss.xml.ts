@@ -282,6 +282,46 @@ const editorialArticles = [
     description:
       "Official possession date & handover timeline for Mahindra Rivenza at Baner Annex, Mahalunge, Pune. MahaRERA completion target 2028-2031 & delivery phase milestones.",
   },
+  {
+    slug: "pune-real-estate-buyers-checklist-maharera-stamp-duty-2026",
+    title:
+      "Pune Real Estate Buyer's Checklist 2026: MahaRERA, 7% Stamp Duty & 5% GST Guide",
+    pubDate: "Mon, 28 Dec 2026 09:00:00 GMT",
+    description:
+      "Complete 2026 legal and financial checklist for Pune flat buyers covering MahaRERA verification, 7% Maharashtra stamp duty, ₹30,000 registration, and 5% GST.",
+  },
+  {
+    slug: "mahindra-rivenza-vs-pune-it-corridor-baner-hinjewadi-kharadi-2026",
+    title:
+      "Pune IT Corridor Comparison 2026: Baner Annex–Mahalunge vs Hinjewadi vs Kharadi vs Wakad",
+    pubDate: "Mon, 28 Dec 2026 09:15:00 GMT",
+    description:
+      "Objective 2026 comparison of Pune's major IT residential corridors across commute times, rental yields, and Mahindra Lifespaces developments.",
+  },
+  {
+    slug: "mahindra-rivenza-brochure-floor-plan-artifacts-download-guide-2026",
+    title:
+      "Mahindra Rivenza Official Brochure, Floor Plans & Layout Artifacts Guide (2026)",
+    pubDate: "Mon, 28 Dec 2026 09:30:00 GMT",
+    description:
+      "Verified guide to Mahindra Rivenza PDF brochure, 9 sanctioned 2, 3 & 4 BHK floor plan blueprints, carpet area specs, and 13.46-acre master plan.",
+  },
+  {
+    slug: "mahindra-lifespaces-pune-projects-comparison-rivenza-citadel-ivylush-2026",
+    title:
+      "Mahindra Lifespaces Pune Projects Compared: Rivenza vs Citadel vs IvyLush vs Happinest (2026)",
+    pubDate: "Mon, 28 Dec 2026 09:45:00 GMT",
+    description:
+      "Side-by-side comparison of active Mahindra Lifespaces residential projects in Pune across Mahalunge, Pimpri, Kharadi Annex, and Tathawade.",
+  },
+  {
+    slug: "mahindra-rivenza-baner-annex-resale-rental-yield-appreciation-faq-2026",
+    title:
+      "Mahindra Rivenza Rental Yield, Resale Potential & Appreciation FAQ (2026)",
+    pubDate: "Mon, 28 Dec 2026 10:00:00 GMT",
+    description:
+      "Investor FAQ analyzing Mahindra Rivenza Baner Annex rental demand from Hinjewadi IT Park, resale liquidity, and PMRDA TP Scheme 1 appreciation.",
+  },
 ];
 
 // Combine editorial articles with programmatic corridor dossiers and category hubs

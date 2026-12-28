@@ -1,0 +1,74 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Mahindra Lifespaces Pune Projects Compared: Rivenza vs Citadel vs IvyLush vs Happinest (2026)",
+      "description": "Side-by-side comparison of active Mahindra Lifespaces residential projects in Pune across Mahalunge, Pimpri, Kharadi Annex, and Tathawade.",
+      "datePublished": "2026-12-28T09:45:00+05:30",
+      "dateModified": "2026-12-28T09:45:00+05:30",
+      "author": { "@type": "Organization", "name": "Mahindra Rivenza Research Desk" },
+      "publisher": { "@type": "Organization", "name": "Mahindra Lifespaces Mahalunge Showcase" },
+      "mainEntityOfPage": "https://mahindralifespaceshomes.in/articles/mahindra-lifespaces-pune-projects-comparison-rivenza-citadel-ivylush-2026/"
+    }
+  ]
+};
+---
+
+<Layout
+  title="Mahindra Pune Projects Compared: Rivenza vs Citadel vs IvyLush"
+  description="Compare Mahindra Rivenza (Mahalunge), Mahindra Citadel (Pimpri), Mahindra IvyLush (Kharadi) & Happinest Tathawade on location, sizes & value."
+  image="https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp"
+  customSchema={articleSchema}
+>
+  <article class="pt-8 pb-24 bg-charcoal-950 text-stone-300">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <header class="space-y-4 border-b border-white/10 pb-8">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest font-mono">
+          <time datetime="2026-12-28">Dec 28, 2026</time>
+          <span>•</span>
+          <span>Developer Portfolio Comparison</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl text-stone-50 font-bold leading-tight">
+          Mahindra Lifespaces Pune Projects Compared: Rivenza vs Citadel vs IvyLush vs Happinest
+        </h1>
+        <p class="text-base sm:text-lg text-stone-300 font-light leading-relaxed">
+          How Pune homebuyers choose between Mahindra Lifespaces' West Pune, PCMC, and East Pune developments based on workplace commute and budget.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        <h2 class="font-serif text-2xl text-white font-bold">Active Mahindra Pune Portfolio Breakdown</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/10 bg-charcoal-900">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-white/5 text-gold-300 uppercase text-[11px]">
+              <tr>
+                <th scope="col" class="px-4 py-3">Project</th>
+                <th scope="col" class="px-4 py-3">Location</th>
+                <th scope="col" class="px-4 py-3">Configurations</th>
+                <th scope="col" class="px-4 py-3">Best Fit Buyer Profile</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr><td class="px-4 py-3 font-semibold text-white"><a href="/mahindra-rivenza/" class="text-gold-400 hover:underline">Mahindra Rivenza</a></td><td class="px-4 py-3">Baner Annex / Mahalunge</td><td class="px-4 py-3">2, 3 &amp; 4 BHK</td><td class="px-4 py-3">Hinjewadi IT / Baner–Balewadi luxury buyers</td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white"><a href="/brand/projects/mahindra-citadel-pimpri-metro/" class="text-gold-400 hover:underline">Mahindra Citadel</a></td><td class="px-4 py-3">Vallabh Nagar, Pimpri</td><td class="px-4 py-3">2, 3 &amp; 4 BHK</td><td class="px-4 py-3">PCMC Metro corridor &amp; industrial executives</td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white"><a href="/brand/projects/mahindra-ivylush-kharadi-annex/" class="text-gold-400 hover:underline">Mahindra IvyLush</a></td><td class="px-4 py-3">Kharadi Annex</td><td class="px-4 py-3">2, 3 &amp; 4 BHK</td><td class="px-4 py-3">East Pune EON / WTC tech &amp; GCC professionals</td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white"><a href="/brand/projects/mahindra-happinest-tathawade/" class="text-gold-400 hover:underline">Mahindra Happinest</a></td><td class="px-4 py-3">Tathawade</td><td class="px-4 py-3">1 &amp; 2 BHK</td><td class="px-4 py-3">First-time buyers &amp; value investors</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="flex flex-wrap gap-3 text-xs pt-4">
+        <a href="/brand/projects/" class="px-4 py-2 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-semibold">View All 20 Mahindra Projects →</a>
+        <a href="/pune-real-estate/" class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-stone-200">Pune Real Estate Market →</a>
+      </div>
+
+      <MahindraKeywordMatrix />
+    </div>
+  </article>
+</Layout>

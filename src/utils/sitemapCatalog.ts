@@ -1231,6 +1231,26 @@ export const ARTICLES_SLUGS = [
     slug: "mahindra-rivenza-baner-annex-mahalunge-complete-buyer-faq-dossier-2026",
     name: "Mahindra Rivenza Baner Annex Mahalunge Complete Buyer FAQ Dossier 2026",
   },
+  {
+    slug: "pune-real-estate-buyers-checklist-maharera-stamp-duty-2026",
+    name: "Pune Real Estate Buyer's Checklist 2026: MahaRERA, 7% Stamp Duty & 5% GST Guide",
+  },
+  {
+    slug: "mahindra-rivenza-vs-pune-it-corridor-baner-hinjewadi-kharadi-2026",
+    name: "Pune IT Corridor Comparison 2026: Baner Annex–Mahalunge vs Hinjewadi vs Kharadi vs Wakad",
+  },
+  {
+    slug: "mahindra-rivenza-brochure-floor-plan-artifacts-download-guide-2026",
+    name: "Mahindra Rivenza Official Brochure, Floor Plans & Layout Artifacts Guide (2026)",
+  },
+  {
+    slug: "mahindra-lifespaces-pune-projects-comparison-rivenza-citadel-ivylush-2026",
+    name: "Mahindra Lifespaces Pune Projects Compared: Rivenza vs Citadel vs IvyLush vs Happinest (2026)",
+  },
+  {
+    slug: "mahindra-rivenza-baner-annex-resale-rental-yield-appreciation-faq-2026",
+    name: "Mahindra Rivenza Rental Yield, Resale Potential & Appreciation FAQ (2026)",
+  },
 ];
 
 export const ARTICLES_PAGES: SitemapEntry[] = ARTICLES_SLUGS.map((item) => ({

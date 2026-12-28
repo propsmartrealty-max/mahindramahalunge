@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
+
+const faqs = [
+  {
+    q: "What is the expected rental yield for 2 and 3 BHK flats at Mahindra Rivenza?",
+    a: "Due to proximity to Hinjewadi Phase 1 (7 minutes via the Mula River Bridge) and Baner–Balewadi corporate hubs, Grade-A gated communities in Mahalunge command indicative gross rental yields of 4.5% to 5.4%."
+  },
+  {
+    q: "Why does Baner Annex / Mahalunge offer price arbitrage over central Baner?",
+    a: "Central Baner is largely land-locked with higher per-sq.ft rates for smaller standalone plots, whereas Mahindra Rivenza spans 13.46 acres inside PMRDA Town Planning Scheme 1 with 9+ acres of landscaped greens starting at ₹90 Lakhs*."
+  },
+  {
+    q: "What makes Mahindra Rivenza attractive for long-term resale?",
+    a: "Institutional brand trust (Mahindra Lifespaces), Pre-Certified IGBC Gold & Net Zero Waste sustainability, a ~44,000 sq.ft clubhouse, and upcoming Metro Line 3 + 36m PMRDA ring road infrastructure."
+  }
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Mahindra Rivenza Rental Yield, Resale Potential & Appreciation FAQ (2026)",
+      "description": "Investor FAQ analyzing Mahindra Rivenza Baner Annex rental demand from Hinjewadi IT Park, resale liquidity, and PMRDA TP Scheme 1 appreciation.",
+      "datePublished": "2026-12-28T10:00:00+05:30",
+      "dateModified": "2026-12-28T10:00:00+05:30",
+      "author": { "@type": "Organization", "name": "Mahindra Rivenza Research Desk" },
+      "publisher": { "@type": "Organization", "name": "Mahindra Lifespaces Mahalunge Showcase" },
+      "mainEntityOfPage": "https://mahindralifespaceshomes.in/articles/mahindra-rivenza-baner-annex-resale-rental-yield-appreciation-faq-2026/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Mahindra Rivenza Rental Yield, Resale & Appreciation FAQ 2026"
+  description="Investor FAQ for Mahindra Rivenza Baner Annex: 4.5%–5.4% West Pune rental yield, resale liquidity, Hinjewadi demand & PMRDA appreciation."
+  image="https://mahindralifespaceshomes.in/images/official/mahindra-rivenza-architectural-elevation.webp"
+  customSchema={articleSchema}
+>
+  <article class="pt-8 pb-24 bg-charcoal-950 text-stone-300">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <header class="space-y-4 border-b border-white/10 pb-8">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest font-mono">
+          <time datetime="2026-12-28">Dec 28, 2026</time>
+          <span>•</span>
+          <span>ROI, Rental Yield &amp; Resale FAQ</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl text-stone-50 font-bold leading-tight">
+          Mahindra Rivenza Rental Yield, Resale Potential &amp; Appreciation FAQ (2026)
+        </h1>
+        <p class="text-base sm:text-lg text-stone-300 font-light leading-relaxed">
+          Key financial questions answered for end-users and NRI investors evaluating <a href="/mahindra-rivenza/" class="text-gold-400 hover:underline">Mahindra Rivenza</a> in Baner Annex, Mahalunge.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        {faqs.map((faq) => (
+          <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+            <h2 class="font-serif text-lg font-bold text-gold-300">{faq.q}</h2>
+            <p class="text-sm text-stone-300 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </section>
+
+      <div class="flex flex-wrap gap-3 text-xs pt-4">
+        <a href="/investment-guide/" class="px-4 py-2 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-semibold">2026 ROI &amp; Investment Guide →</a>
+        <a href="/nri/" class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-stone-200">Global NRI Desks →</a>
+      </div>
+
+      <MahindraKeywordMatrix />
+    </div>
+  </article>
+</Layout>
