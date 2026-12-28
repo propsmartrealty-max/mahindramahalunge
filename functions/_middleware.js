@@ -685,15 +685,33 @@ export async function onRequest(context) {
   }
 
   // Instantiate Cloudflare native HTMLRewriter pipeline
-  const transformedResponse = new HTMLRewriter()
-    .on('img[fetchpriority="high"]', new HeroImageRewriter())
-    .on('img:not([fetchpriority="high"])', new LazyImageRewriter())
-    .on('a[href^="http"]', new ExternalLinkHardener())
-    .on('main, article', new MainLandmarkHardener())
-    .on('table', new TableSnippetRewriter())
-    .on('table thead th', new TableHeaderScopeRewriter())
-    .on('head', new HeadEdgeTelemetryRewriter())
-    .transform(response);
+  const isAmpStory = pathname.startsWith('/web-stories/') && pathname !== '/web-stories/';
+  const transformedResponse = isAmpStory
+    ? new HTMLRewriter()
+        .on('style:not([amp-boilerplate]):not([amp-custom])', {
+          element(el) {
+            el.remove();
+          },
+        })
+        .on('script', {
+          element(el) {
+            const src = el.getAttribute('src') || '';
+            const type = el.getAttribute('type') || '';
+            if (!src.startsWith('https://cdn.ampproject.org/') && type !== 'application/ld+json') {
+              el.remove();
+            }
+          },
+        })
+        .transform(response)
+    : new HTMLRewriter()
+        .on('img[fetchpriority="high"]', new HeroImageRewriter())
+        .on('img:not([fetchpriority="high"])', new LazyImageRewriter())
+        .on('a[href^="http"]', new ExternalLinkHardener())
+        .on('main, article', new MainLandmarkHardener())
+        .on('table', new TableSnippetRewriter())
+        .on('table thead th', new TableHeaderScopeRewriter())
+        .on('head', new HeadEdgeTelemetryRewriter())
+        .transform(response);
 
   // 8. Build High-Performance Enterprise Edge Response Headers
   const modifiedHeaders = new Headers(transformedResponse.headers);
