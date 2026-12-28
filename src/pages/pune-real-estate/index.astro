@@ -4,6 +4,7 @@ import { westPuneLocalityData } from '../../data/pSeoWestPuneLocalities';
 import ProgrammaticHubDirectory from '../../components/ProgrammaticHubDirectory.astro';
 import MahindraKeywordMatrix from '../../components/MahindraKeywordMatrix.astro';
 import BanerMahalungeSerpBenchmark from '../../components/BanerMahalungeSerpBenchmark.astro';
+import { mahindraPuneMasterCsvTaxonomy } from '../../data/mahindraPuneMasterCsvTaxonomy';
 import PuneRealEstateMarketMatrix from '../../components/PuneRealEstateMarketMatrix.astro';
 
 const marketSchema = {
@@ -620,6 +621,49 @@ const corridors = [
 
   <!-- SERP Benchmark & Interactive Budget Match Tool -->
   <BanerMahalungeSerpBenchmark contextTitle="Pune Real Estate Flagship Corridor Benchmark: Baner, Mahalunge & West Pune" />
+
+  <!-- People-First Mahindra Lifespaces Pune Portfolio & Catchment Directory -->
+  <section class="py-14 bg-charcoal-900 border-t border-white/10" aria-label="Mahindra Lifespaces Pune Projects Portfolio">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="space-y-2">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-gold-400">Verified Pune Developer Portfolio</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+          Mahindra Lifespaces Projects Across Pune &amp; Catchment Corridors
+        </h2>
+        <p class="text-sm text-stone-300 max-w-3xl leading-relaxed">
+          Physical flagship site <strong class="text-white">Mahindra Rivenza</strong> is located in <strong class="text-gold-300">Baner Annex / Mahalunge</strong> (MahaRERA Phase 1: PR1261012602102, Phase 2: PM1261012602103). Surrounding West Pune hubs (Baner, Balewadi, Wakad, Hinjawadi, Tathawade, Sus, Pashan, Aundh) serve as commute catchments, while PCMC &amp; East Pune projects below represent dedicated Mahindra Lifespaces developments in their respective micro-markets.
+        </p>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-white/10 bg-charcoal-950/80">
+        <table class="w-full text-left text-xs sm:text-sm text-stone-200">
+          <thead class="bg-white/5 text-[11px] uppercase tracking-wider text-gold-300">
+            <tr>
+              <th scope="col" class="px-4 py-3">Project</th>
+              <th scope="col" class="px-4 py-3">Verified Micro-Market</th>
+              <th scope="col" class="px-4 py-3">Development Status</th>
+              <th scope="col" class="px-4 py-3">Official Dossier</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            {mahindraPuneMasterCsvTaxonomy.projects
+              .filter((p) => p.name !== 'Mahindra Pune portfolio')
+              .map((proj) => (
+                <tr class="hover:bg-white/[0.02]">
+                  <td class="px-4 py-3 font-semibold text-white">{proj.name}</td>
+                  <td class="px-4 py-3 text-stone-300">{proj.primaryLocation}</td>
+                  <td class="px-4 py-3 text-emerald-300 font-mono text-xs">{proj.status}</td>
+                  <td class="px-4 py-3">
+                    <a href={proj.canonicalUrl} class="text-gold-400 hover:underline font-medium">
+                      View Details →
+                    </a>
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <!-- Programmatic Intelligence Mesh & Keyword Silo -->
   <ProgrammaticHubDirectory />

@@ -21,6 +21,7 @@ import {
   googleKeywordPlannerResearchMatrix,
   fivePillarKeywordDatabase,
 } from "../data/mahindraKeywordsEcosystem";
+import { mahindraPuneMasterCsvTaxonomy } from "../data/mahindraPuneMasterCsvTaxonomy";
 
 export const GET: APIRoute = async () => {
   const payload = {
@@ -35,6 +36,7 @@ export const GET: APIRoute = async () => {
     fourSupremePillars: fourSupremePillars,
     googleKeywordPlannerMatrix: googleKeywordPlannerResearchMatrix,
     fivePillarKeywordDatabase: fivePillarKeywordDatabase,
+    masterCsvKeywordTaxonomy: mahindraPuneMasterCsvTaxonomy,
     metrics: {
       totalDeduplicatedPermutations: allMahindraKeywordPermutations.length,
       mahindraAndMahindraPillarsCount: mahindraAndMahindraRivenzaPillars.length,
