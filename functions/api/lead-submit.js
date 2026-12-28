@@ -134,21 +134,30 @@ export async function onRequest(context) {
     }
   }
 
-  // 4. Fallback: FormSubmit AJAX (8s timeout; signals client fallback on 429/timeout)
+  // 4. Fallback: FormSubmit AJAX (hard 5s race timeout; signals client fallback on 429/timeout)
   try {
-    const upstream = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Referer: 'https://mahindralifespaceshomes.in/',
-        Origin: 'https://mahindralifespaceshomes.in',
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
-    });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const upstream = await Promise.race([
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Referer: 'https://mahindralifespaceshomes.in/',
+          Origin: 'https://mahindralifespaceshomes.in',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('FormSubmit timeout (5s)')), 5000)),
+    ]);
+    clearTimeout(timer);
 
-    const result = await upstream.json().catch(() => ({}));
+    const result = await Promise.race([
+      upstream.json().catch(() => ({})),
+      new Promise((resolve) => setTimeout(() => resolve({}), 1500)),
+    ]);
     if (upstream.ok && (result.success === true || result.success === 'true')) {
       return new Response(
         JSON.stringify({ success: true, provider: 'formsubmit', message: result.message || 'Sent' }),
