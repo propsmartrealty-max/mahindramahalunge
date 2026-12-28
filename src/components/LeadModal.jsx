@@ -127,6 +127,7 @@ export default function LeadModal() {
           postData._replyto = formData.email;
         }
 
+        const gasFallbackUrl = 'https://script.google.com/macros/s/AKfycby2QowIXmEZvgi9BkegCJRPt9HLIOwFTly-MZF3C3f87HHYdd5L6NXUzpMmu4JCsDSwFA/exec';
         fetch('/api/lead-submit', {
           method: 'POST',
           headers: {
@@ -139,24 +140,20 @@ export default function LeadModal() {
           .then(async (res) => {
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data?.success) {
-              return fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+              return fetch(gasFallbackUrl, {
                 method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-                },
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(postData),
                 keepalive: true
               });
             }
           })
           .catch(() => {
-            fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+            fetch(gasFallbackUrl, {
               method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(postData),
               keepalive: true
             }).catch((err) => console.warn('Form dispatch background sync:', err));
