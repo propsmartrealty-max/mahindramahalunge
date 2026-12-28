@@ -13,12 +13,12 @@
  */
 
 // Bot Classification Regex — Multi-Search Engine Whitebot Recognition
-const GOOGLE_BOT_REGEX = /googlebot|google-inspectiontool|storebot-google|googleother|adsbot-google|mediapartners-google|feedfetcher-google|google-extended/i;
+const GOOGLE_BOT_REGEX = /googlebot|google-inspectiontool|storebot-google|googleother|adsbot-google|mediapartners-google|feedfetcher-google|google-extended|google-cloudvertexbot|apis-google|google-read-aloud|duplexweb-google|google-safety/i;
 const MICROSOFT_BING_REGEX = /bingbot|bingpreview|msnbot|slurp|microsoft-search/i;
 const APPLE_BOT_REGEX = /applebot|applebot-extended/i;
 const SEARCH_BOT_REGEX = /googlebot|google-inspectiontool|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|applebot|storebot-google|naverbot|yeti|seznam/i;
 const SOCIAL_BOT_REGEX = /facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|pinterest|slackbot|discordbot/i;
-const AI_CRAWLER_REGEX = /gptbot|chatgpt-user|claudebot|claude-searchbot|claude-user|anthropic-ai|perplexitybot|perplexity-user|applebot|google-extended|google-notebooklm|oai-searchbot|deepseekbot|meta-externalagent|meta-externalfetcher|mistralbot|cohere-ai|grokbot|xai-bot|amazonbot|youbot|cloudflare-ai-search|cloudflare-autorag/i;
+const AI_CRAWLER_REGEX = /gptbot|chatgpt-user|claudebot|claude-searchbot|claude-user|anthropic-ai|perplexitybot|perplexity-user|applebot|google-extended|google-notebooklm|google-cloudvertexbot|oai-searchbot|deepseekbot|meta-externalagent|meta-externalfetcher|mistralbot|mistralai-user|duckassistbot|cohere-ai|grokbot|xai-bot|amazonbot|youbot|cloudflare-ai-search|cloudflare-autorag/i;
 const BAD_SCRAPER_REGEX = /bytespider|petalbot|mj12bot|dotbot|zoominfobot|semrushbot|ahrefsbot|aspiegelbot|megaindex|seekport|ccbot/i;
 
 // Enterprise Vulnerability Scanner & Exploit Toolkit Signatures
