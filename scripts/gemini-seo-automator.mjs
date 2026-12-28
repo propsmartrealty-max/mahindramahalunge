@@ -29,6 +29,11 @@ if (fs.existsSync(".env")) {
 }
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
+const GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+];
 const CF_ACCOUNT_ID =
   process.env.CLOUDFLARE_ACCOUNT_ID || "ec31d286a6821243962cfe65678a673e";
 const CF_EMAIL = process.env.CLOUDFLARE_EMAIL || "";
@@ -136,6 +141,7 @@ async function run() {
   }
 
   let geminiInsights = null;
+  let webSearchProbe = null;
   if (GEMINI_API_KEY) {
     const promptPayload = {
       site: "https://mahindralifespaceshomes.in/",
@@ -151,9 +157,49 @@ async function run() {
         : null,
     };
 
+    for (const model of GEMINI_MODELS) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  role: "user",
+                  parts: [
+                    {
+                      text: `Analyze this SEO & Cloudflare AI Search telemetry for Mahindra Rivenza / Mahindra Riveza (Baner Annex, Mahalunge, Pune) and return a concise JSON object with keys: "healthStatus", "topPriorityActions" (array of 3 strings), and "targetKeywordClusters" (array of 5 strings).\n\n${JSON.stringify(promptPayload)}`,
+                    },
+                  ],
+                },
+              ],
+              generationConfig: {
+                temperature: 0.2,
+                responseMimeType: "application/json",
+              },
+            }),
+            signal: AbortSignal.timeout(10000),
+          },
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          geminiInsights = raw ? JSON.parse(raw) : null;
+          console.log(`[Gemini API] ✓ Generated SEO & AI Overview telemetry insights (${model}).`);
+          break;
+        }
+        console.warn(`[Gemini API] ${model} HTTP ${res.status} — trying next fallback`);
+      } catch (err) {
+        console.warn(`[Gemini API] ${model} notice: ${err.message}`);
+      }
+    }
+
+    // Probe Google Search Grounding availability for live SERP visibility monitoring
     try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+      const wsRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODELS[0]}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -163,29 +209,35 @@ async function run() {
                 role: "user",
                 parts: [
                   {
-                    text: `Analyze this SEO & Cloudflare AI Search telemetry for Mahindra Rivenza / Mahindra Riveza (Baner Annex, Mahalunge, Pune) and return a concise JSON object with keys: "healthStatus", "topPriorityActions" (array of 3 strings), and "targetKeywordClusters" (array of 5 strings).\n\n${JSON.stringify(promptPayload)}`,
+                    text: "Verify Mahindra Rivenza Baner Annex Pune MahaRERA numbers and official website.",
                   },
                 ],
               },
             ],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: "application/json",
-            },
+            tools: [{ google_search: {} }],
           }),
           signal: AbortSignal.timeout(10000),
         },
       );
-      if (res.ok) {
-        const data = await res.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        geminiInsights = raw ? JSON.parse(raw) : null;
-        console.log("[Gemini API] ✓ Generated SEO & AI Overview telemetry insights.");
+      if (wsRes.ok) {
+        const wsJson = await wsRes.json();
+        const gm = wsJson?.candidates?.[0]?.groundingMetadata || null;
+        webSearchProbe = {
+          status: "ACTIVE",
+          httpStatus: wsRes.status,
+          webSearchQueries: gm?.webSearchQueries || [],
+          citationsCount: Array.isArray(gm?.groundingChunks) ? gm.groundingChunks.length : 0,
+        };
+        console.log(`[Gemini Web Search] ✓ Google Search Grounding ACTIVE (${webSearchProbe.citationsCount} citations).`);
       } else {
-        console.warn(`[Gemini API] HTTP ${res.status}`);
+        webSearchProbe = {
+          status: wsRes.status === 429 ? "QUOTA_EXCEEDED_FALLBACK_ACTIVE" : `HTTP_${wsRes.status}_FALLBACK_ACTIVE`,
+          httpStatus: wsRes.status,
+        };
+        console.log(`[Gemini Web Search] Notice: HTTP ${wsRes.status} — site RAG fallback active.`);
       }
     } catch (err) {
-      console.warn(`[Gemini API] Notice: ${err.message}`);
+      webSearchProbe = { status: "TIMEOUT_FALLBACK_ACTIVE", message: err.message };
     }
   } else {
     console.log(
@@ -205,6 +257,7 @@ async function run() {
         }
       : null,
     geminiInsights,
+    webSearchProbe,
   };
 
   fs.writeFileSync(".gemini-seo-report.json", JSON.stringify(report, null, 2));

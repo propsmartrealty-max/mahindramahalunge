@@ -34,6 +34,11 @@
       </button>
     </form>
 
+    <label class="inline-flex items-center gap-2 text-[11px] font-mono text-stone-400 cursor-pointer select-none">
+      <input id="rivenza-ai-web-search" type="checkbox" checked class="accent-gold-400 rounded" />
+      <span>Enable Google Web Search Grounding + Cloudflare AI Search</span>
+    </label>
+
     <div id="rivenza-ai-search-results" class="hidden space-y-3 pt-2" aria-live="polite"></div>
   </div>
 </section>
@@ -41,6 +46,7 @@
 <script>
   const aiForm = document.getElementById('rivenza-ai-search-form');
   const aiInput = document.getElementById('rivenza-ai-search-input') as HTMLInputElement | null;
+  const aiWebSearch = document.getElementById('rivenza-ai-web-search') as HTMLInputElement | null;
   const aiResults = document.getElementById('rivenza-ai-search-results');
 
   if (aiForm && aiInput && aiResults) {
@@ -50,16 +56,17 @@
       if (!query) return;
 
       aiResults.classList.remove('hidden');
-      aiResults.innerHTML = '<p class="text-xs text-stone-400 font-mono">Searching Mahindra Rivenza knowledge base...</p>';
+      aiResults.innerHTML = '<p class="text-xs text-stone-400 font-mono">Searching Mahindra Rivenza knowledge base & web...</p>';
 
       try {
         const res = await fetch('/api/gemini-seo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query })
+          body: JSON.stringify({ query, webSearch: aiWebSearch ? aiWebSearch.checked : true })
         });
         const data = await res.json();
         const chunks = data?.chunks || [];
+        const webSources = data?.grounding?.webSources || [];
         if (!chunks.length && !data?.answer) {
           aiResults.innerHTML = '<p class="text-xs text-stone-400">No direct match found. Try asking about 2/3/4 BHK price, MahaRERA, clubhouse, or location.</p>';
           return;
@@ -67,11 +74,31 @@
         aiResults.innerHTML = '';
         if (data?.answer) {
           const ansCard = document.createElement('div');
-          ansCard.className = 'p-4 rounded-xl bg-gold-500/10 border border-gold-500/30 space-y-1';
+          ansCard.className = 'p-4 rounded-xl bg-gold-500/10 border border-gold-500/30 space-y-2';
+          const badge = document.createElement('div');
+          badge.className = 'text-[10px] font-mono uppercase tracking-wider text-gold-300';
+          badge.textContent = data?.grounding?.groundedByGoogleSearch
+            ? `Grounded via Google Web Search (${data?.grounding?.modelUsed || 'Gemini'})`
+            : `Grounded via Official Site Knowledge (${data?.grounding?.modelUsed || 'Gemini'})`;
+          ansCard.appendChild(badge);
           const ansText = document.createElement('p');
-          ansText.className = 'text-xs sm:text-sm text-stone-100 leading-relaxed';
+          ansText.className = 'text-xs sm:text-sm text-stone-100 leading-relaxed whitespace-pre-line';
           ansText.textContent = String(data.answer);
           ansCard.appendChild(ansText);
+          if (webSources.length) {
+            const srcWrap = document.createElement('div');
+            srcWrap.className = 'flex flex-wrap gap-2 pt-1';
+            webSources.slice(0, 3).forEach((s: any) => {
+              const link = document.createElement('a');
+              link.href = s.uri;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-emerald-300 hover:underline';
+              link.textContent = s.title || s.uri;
+              srcWrap.appendChild(link);
+            });
+            ansCard.appendChild(srcWrap);
+          }
           aiResults.appendChild(ansCard);
         }
         chunks.slice(0, 3).forEach((c: any) => {
