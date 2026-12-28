@@ -29,6 +29,7 @@ if (fs.existsSync(".env")) {
 }
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
@@ -245,6 +246,38 @@ async function run() {
     );
   }
 
+  let openaiWebSearchProbe = null;
+  if (OPENAI_API_KEY) {
+    try {
+      const oaiRes = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${OPENAI_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          tools: [{ type: "web_search" }],
+          input: "Verify Mahindra Rivenza Baner Annex Pune MahaRERA numbers.",
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (oaiRes.ok) {
+        const oaiJson = await oaiRes.json();
+        openaiWebSearchProbe = { status: "ACTIVE", httpStatus: oaiRes.status, hasText: Boolean(oaiJson?.output_text) };
+        console.log("[OpenAI Web Search] ✓ Responses API web_search ACTIVE.");
+      } else {
+        openaiWebSearchProbe = {
+          status: oaiRes.status === 429 ? "INSUFFICIENT_CREDITS" : `HTTP_${oaiRes.status}`,
+          httpStatus: oaiRes.status,
+        };
+        console.log(`[OpenAI Web Search] Notice: HTTP ${oaiRes.status} (add billing credits on platform.openai.com to activate).`);
+      }
+    } catch (err) {
+      openaiWebSearchProbe = { status: "ERROR", message: err.message };
+    }
+  }
+
   const report = {
     executedAt: new Date().toISOString(),
     site: "https://mahindralifespaceshomes.in/",
@@ -258,6 +291,7 @@ async function run() {
       : null,
     geminiInsights,
     webSearchProbe,
+    openaiWebSearchProbe,
   };
 
   fs.writeFileSync(".gemini-seo-report.json", JSON.stringify(report, null, 2));

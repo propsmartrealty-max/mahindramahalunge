@@ -77,8 +77,8 @@
           ansCard.className = 'p-4 rounded-xl bg-gold-500/10 border border-gold-500/30 space-y-2';
           const badge = document.createElement('div');
           badge.className = 'text-[10px] font-mono uppercase tracking-wider text-gold-300';
-          badge.textContent = data?.grounding?.groundedByGoogleSearch
-            ? `Grounded via Google Web Search (${data?.grounding?.modelUsed || 'Gemini'})`
+          badge.textContent = (data?.grounding?.groundedByGoogleSearch || data?.grounding?.groundedByWebSearch)
+            ? `Grounded via Live Web Search (${data?.grounding?.modelUsed || 'AI'})`
             : `Grounded via Official Site Knowledge (${data?.grounding?.modelUsed || 'Gemini'})`;
           ansCard.appendChild(badge);
           const ansText = document.createElement('p');

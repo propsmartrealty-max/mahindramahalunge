@@ -124,6 +124,55 @@ async function callGemini({ apiKey, model, query, contextText, useGoogleSearch }
   };
 }
 
+async function callOpenAIWebSearch({ apiKey, query, contextText }) {
+  const res = await fetch('https://api.openai.com/v1/responses', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      tools: [{ type: 'web_search' }],
+      instructions: SYSTEM_INSTRUCTION,
+      input: `Question: ${query}\n\nVerified Site Context:\n${contextText}`,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!res.ok) {
+    return { ok: false, status: res.status };
+  }
+
+  const data = await res.json().catch(() => null);
+  const text = String(data?.output_text || '').trim();
+  if (!text) {
+    return { ok: false, status: 502 };
+  }
+
+  const webSources = [];
+  for (const item of data?.output || []) {
+    for (const content of item?.content || []) {
+      for (const ann of content?.annotations || []) {
+        if (ann?.url && /^https?:\/\//i.test(ann.url)) {
+          webSources.push({ title: ann.title || ann.url, uri: ann.url });
+        }
+      }
+    }
+  }
+
+  return {
+    ok: true,
+    status: 200,
+    text,
+    model: 'openai/gpt-4o-mini+web_search',
+    groundedByGoogleSearch: false,
+    groundedByWebSearch: webSources.length > 0,
+    webSearchQueries: [],
+    webSources: webSources.slice(0, 5),
+  };
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
 
@@ -158,6 +207,7 @@ export async function onRequest(context) {
 
   query = sanitizeQuery(query);
   const geminiKey = env && env.GEMINI_API_KEY;
+  const openaiKey = env && env.OPENAI_API_KEY;
 
   if (!query) {
     return new Response(
@@ -165,6 +215,7 @@ export async function onRequest(context) {
         ok: true,
         service: 'mahindra-rivenza-gemini-web-search',
         geminiConfigured: Boolean(geminiKey),
+        openaiConfigured: Boolean(openaiKey),
         models: GEMINI_MODEL_CHAIN,
         googleSearchGroundingSupported: true,
         usage: 'POST { "query": "Mahindra Rivenza Phase 1 MahaRERA and 3 BHK price", "webSearch": true }',
@@ -203,25 +254,45 @@ export async function onRequest(context) {
     ? `${chunkContext}\n\n[Verified Official Baseline]\n${VERIFIED_BASELINE_CONTEXT}`
     : `[Verified Official Baseline]\n${VERIFIED_BASELINE_CONTEXT}`;
 
-  // 3. Call Gemini API with Google Search Grounding + automatic resilient fallback
+  // 3. Call Gemini API with Google Search Grounding + OpenAI Web Search + RAG fallback
   let result = null;
-  if (geminiKey) {
-    const attempts = [];
-    if (webSearchRequested) {
-      attempts.push({ model: GEMINI_MODEL_CHAIN[0], useGoogleSearch: true });
+  if (geminiKey && webSearchRequested) {
+    try {
+      const wsRes = await callGemini({
+        apiKey: geminiKey,
+        model: GEMINI_MODEL_CHAIN[0],
+        query,
+        contextText,
+        useGoogleSearch: true,
+      });
+      if (wsRes.ok) result = wsRes;
+    } catch {
+      // Fall through to OpenAI Web Search or Gemini RAG fallback
     }
-    for (const model of GEMINI_MODEL_CHAIN) {
-      attempts.push({ model, useGoogleSearch: false });
-    }
+  }
 
-    for (const attempt of attempts) {
+  if (!result && openaiKey && webSearchRequested) {
+    try {
+      const oaiRes = await callOpenAIWebSearch({
+        apiKey: openaiKey,
+        query,
+        contextText,
+      });
+      if (oaiRes.ok) result = oaiRes;
+    } catch {
+      // Fall through to Gemini RAG fallback chain
+    }
+  }
+
+  if (!result && geminiKey) {
+    for (const model of GEMINI_MODEL_CHAIN) {
       try {
         const res = await callGemini({
           apiKey: geminiKey,
-          model: attempt.model,
+          model,
           query,
           contextText,
-          useGoogleSearch: attempt.useGoogleSearch,
+          useGoogleSearch: false,
         });
         if (res.ok) {
           result = res;
@@ -238,10 +309,12 @@ export async function onRequest(context) {
       ok: true,
       query,
       geminiConfigured: Boolean(geminiKey),
+      openaiConfigured: Boolean(openaiKey),
       answer: result?.text || null,
       grounding: {
         webSearchRequested,
         groundedByGoogleSearch: result?.groundedByGoogleSearch || false,
+        groundedByWebSearch: result?.groundedByGoogleSearch || result?.groundedByWebSearch || false,
         modelUsed: result?.model || null,
         webSearchQueries: result?.webSearchQueries || [],
         webSources: result?.webSources || [],
