@@ -11,9 +11,12 @@ const GEMINI_MODEL_CHAIN = [
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
   'gemini-flash-lite-latest',
+  'gemini-2.5-flash-lite',
+  'gemini-3-flash-preview',
 ];
 
 const OPENAI_WEB_SEARCH_MODELS = ['gpt-4o-mini', 'gpt-4.1-mini'];
+let googleSearchCooldownUntil = 0;
 
 const VERIFIED_BASELINE_CONTEXT = [
   'Official Project: Mahindra Rivenza (also searched as Mahindra Riveza) by Mahindra Lifespace Developers Limited, located at Baner Annex, Mahalunge (Nande), Pune 412115 (18.562536 N, 73.727373 E).',
@@ -268,6 +271,17 @@ export async function onRequest(context) {
     );
   }
 
+  const cacheKeyUrl = `https://mahindralifespaceshomes.in/__ai_cache?q=${encodeURIComponent(query.toLowerCase())}&e=${engine}&ws=${webSearchRequested ? '1' : '0'}`;
+  const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
+  if (edgeCache) {
+    const cached = await edgeCache.match(cacheKeyUrl).catch(() => null);
+    if (cached) {
+      const hitHeaders = new Headers(cached.headers);
+      hitHeaders.set('X-AI-Cache', 'HIT');
+      return new Response(cached.body, { status: 200, headers: hitHeaders });
+    }
+  }
+
   // 1. Retrieve grounded chunks from Cloudflare AI Search
   let chunks = [];
   try {
@@ -298,9 +312,10 @@ export async function onRequest(context) {
     ? `${chunkContext}\n\n[Verified Official Baseline]\n${VERIFIED_BASELINE_CONTEXT}`
     : `[Verified Official Baseline]\n${VERIFIED_BASELINE_CONTEXT}`;
 
-  // 3. Call Gemini API with Google Search Grounding + OpenAI/ChatGPT Web Search + Free Web RAG fallback
+  // 3. Call Gemini API with Google Search Grounding (with 429 cooldown) + OpenAI + Free Web RAG fallback
   let result = null;
-  if (engine !== 'chatgpt' && geminiKey && webSearchRequested) {
+  const now = Date.now();
+  if (engine !== 'chatgpt' && geminiKey && webSearchRequested && now >= googleSearchCooldownUntil) {
     try {
       const wsRes = await callGemini({
         apiKey: geminiKey,
@@ -309,7 +324,11 @@ export async function onRequest(context) {
         contextText,
         useGoogleSearch: true,
       });
-      if (wsRes.ok) result = wsRes;
+      if (wsRes.ok) {
+        result = wsRes;
+      } else if (wsRes.status === 429) {
+        googleSearchCooldownUntil = now + 5 * 60 * 1000;
+      }
     } catch {
       // Fall through to OpenAI Web Search or Gemini RAG fallback
     }
@@ -362,24 +381,45 @@ export async function onRequest(context) {
     }
   }
 
-  return new Response(
-    JSON.stringify({
-      ok: true,
-      query,
-      geminiConfigured: Boolean(geminiKey),
-      openaiConfigured: Boolean(openaiKey),
-      answer: result?.text || null,
-      grounding: {
-        engineRequested: engine,
-        webSearchRequested,
-        groundedByGoogleSearch: result?.groundedByGoogleSearch || false,
-        groundedByWebSearch: result?.groundedByGoogleSearch || result?.groundedByWebSearch || false,
-        modelUsed: result?.model || null,
-        webSearchQueries: result?.webSearchQueries || [],
-        webSources: result?.webSources || [],
-      },
-      chunks: chunks.slice(0, 4),
-    }),
-    { status: 200, headers: CORS_HEADERS },
-  );
+  const finalAnswer =
+    result?.text ||
+    (chunks.length > 0
+      ? String(chunks[0].text || '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 360)
+      : null);
+
+  const responseBody = JSON.stringify({
+    ok: true,
+    query,
+    geminiConfigured: Boolean(geminiKey),
+    openaiConfigured: Boolean(openaiKey),
+    answer: finalAnswer,
+    grounding: {
+      engineRequested: engine,
+      webSearchRequested,
+      groundedByGoogleSearch: result?.groundedByGoogleSearch || false,
+      groundedByWebSearch: result?.groundedByGoogleSearch || result?.groundedByWebSearch || false,
+      modelUsed: result?.model || (finalAnswer ? 'cloudflare-ai-search-fallback' : null),
+      webSearchQueries: result?.webSearchQueries || [],
+      webSources: result?.webSources || [],
+    },
+    chunks: chunks.slice(0, 4),
+  });
+
+  if (edgeCache && result?.text) {
+    const cacheHeaders = {
+      ...CORS_HEADERS,
+      'Cache-Control': 'public, max-age=900',
+      'X-AI-Cache': 'MISS',
+    };
+    const cacheRes = new Response(responseBody, { status: 200, headers: cacheHeaders });
+    context.waitUntil(edgeCache.put(cacheKeyUrl, cacheRes.clone()).catch(() => {}));
+  }
+
+  return new Response(responseBody, {
+    status: 200,
+    headers: { ...CORS_HEADERS, 'X-AI-Cache': 'MISS' },
+  });
 }
