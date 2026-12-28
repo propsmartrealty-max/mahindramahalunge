@@ -393,6 +393,31 @@ export async function onRequest(context) {
   // 4. Fetch upstream static response from Cloudflare Pages storage
   const response = await next();
 
+  // 4b. Legacy Slug 404 Recovery: 301-redirect retired child slugs to their canonical hub
+  if (response.status === 404 && !isStaticFile && !isApiRoute) {
+    const legacyHubPrefixes = [
+      '/near/schools/',
+      '/near/hospitals/',
+      '/near/metro/',
+      '/near/',
+      '/west-pune/',
+      '/commute/',
+      '/connectivity/',
+      '/nri/',
+      '/articles/',
+      '/compare/',
+      '/mahindra-rivenza/',
+      '/brand/projects/',
+      '/floor-plans/',
+      '/web-stories/',
+    ];
+    for (const prefix of legacyHubPrefixes) {
+      if (pathname.startsWith(prefix) && pathname !== prefix) {
+        return Response.redirect(`https://mahindralifespaceshomes.in${prefix}`, 301);
+      }
+    }
+  }
+
   // If not an HTML document, return with edge cache headers
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) {
