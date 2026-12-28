@@ -758,20 +758,20 @@ export async function onRequest(context) {
   modifiedHeaders.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   modifiedHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
   modifiedHeaders.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  modifiedHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), display-capture=(), serial=()');
+  modifiedHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=(), serial=()');
   modifiedHeaders.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   modifiedHeaders.set('Origin-Agent-Cluster', '?1');
 
   // Enterprise Content Security Policy (Allows Google Fonts, CMS media, Cloudflare insights, Google Ads & GTM)
   const cspDirectives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com",
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.google-analytics.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https://cms.mahindralifespaces.com https://images.unsplash.com https://*.ampproject.org https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.co.in https://googleads.g.doubleclick.net https://www.googleadservices.com https://formsubmit.co https://*.formsubmit.co",
     "media-src 'self' https://cms.mahindralifespaces.com",
-    "frame-src 'self' https://formsubmit.co https://*.formsubmit.co",
-    "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com https://api.indexnow.org https://cloudflareinsights.com https://wa.me https://formsubmit.co https://*.formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com",
+    "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://formsubmit.co https://*.formsubmit.co",
+    "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://20ecaf3b-d761-4b63-978c-02192352be9d.search.ai.cloudflare.com https://api.indexnow.org https://cloudflareinsights.com https://static.cloudflareinsights.com https://wa.me https://formsubmit.co https://*.formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com",
     "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self' https:",
