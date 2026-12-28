@@ -13,6 +13,8 @@ const GEMINI_MODEL_CHAIN = [
   'gemini-flash-lite-latest',
 ];
 
+const OPENAI_WEB_SEARCH_MODELS = ['gpt-4o-mini', 'gpt-4.1-mini'];
+
 const VERIFIED_BASELINE_CONTEXT = [
   'Official Project: Mahindra Rivenza (also searched as Mahindra Riveza) by Mahindra Lifespace Developers Limited, located at Baner Annex, Mahalunge (Nande), Pune 412115 (18.562536 N, 73.727373 E).',
   'MahaRERA Registration: Phase 1 is PR1261012602102 and Phase 2 is PM1261012602103 (both valid up to 30/12/2031, verifiable at https://maharera.maharashtra.gov.in).',
@@ -125,52 +127,82 @@ async function callGemini({ apiKey, model, query, contextText, useGoogleSearch }
 }
 
 async function callOpenAIWebSearch({ apiKey, query, contextText }) {
-  const res = await fetch('https://api.openai.com/v1/responses', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: 'gpt-4o-mini',
-      tools: [{ type: 'web_search' }],
-      instructions: SYSTEM_INSTRUCTION,
-      input: `Question: ${query}\n\nVerified Site Context:\n${contextText}`,
-    }),
-    signal: AbortSignal.timeout(8000),
-  });
+  for (const model of OPENAI_WEB_SEARCH_MODELS) {
+    try {
+      const res = await fetch('https://api.openai.com/v1/responses', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model,
+          tools: [{ type: 'web_search' }],
+          instructions: SYSTEM_INSTRUCTION,
+          input: `Question: ${query}\n\nVerified Site Context:\n${contextText}`,
+        }),
+        signal: AbortSignal.timeout(5000),
+      });
 
-  if (!res.ok) {
-    return { ok: false, status: res.status };
-  }
+      if (res.status === 429) {
+        return { ok: false, status: 429 };
+      }
+      if (!res.ok) continue;
 
-  const data = await res.json().catch(() => null);
-  const text = String(data?.output_text || '').trim();
-  if (!text) {
-    return { ok: false, status: 502 };
-  }
+      const data = await res.json().catch(() => null);
+      const text = String(data?.output_text || '').trim();
+      if (!text) continue;
 
-  const webSources = [];
-  for (const item of data?.output || []) {
-    for (const content of item?.content || []) {
-      for (const ann of content?.annotations || []) {
-        if (ann?.url && /^https?:\/\//i.test(ann.url)) {
-          webSources.push({ title: ann.title || ann.url, uri: ann.url });
+      const webSources = [];
+      for (const item of data?.output || []) {
+        for (const content of item?.content || []) {
+          for (const ann of content?.annotations || []) {
+            if (ann?.url && /^https?:\/\//i.test(ann.url)) {
+              webSources.push({ title: ann.title || ann.url, uri: ann.url });
+            }
+          }
         }
       }
+
+      return {
+        ok: true,
+        status: 200,
+        text,
+        model: `openai/${model}+web_search`,
+        groundedByGoogleSearch: false,
+        groundedByWebSearch: webSources.length > 0,
+        webSearchQueries: [],
+        webSources: webSources.slice(0, 5),
+      };
+    } catch {
+      // Try next OpenAI model
     }
   }
+  return { ok: false, status: 502 };
+}
 
-  return {
-    ok: true,
-    status: 200,
-    text,
-    model: 'openai/gpt-4o-mini+web_search',
-    groundedByGoogleSearch: false,
-    groundedByWebSearch: webSources.length > 0,
-    webSearchQueries: [],
-    webSources: webSources.slice(0, 5),
-  };
+async function fetchFreeWebContext(query) {
+  try {
+    const res = await fetch(
+      `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`,
+      { signal: AbortSignal.timeout(2500) },
+    );
+    if (!res.ok) return { summary: '', sources: [] };
+    const ddg = await res.json().catch(() => ({}));
+    const parts = [];
+    const sources = [];
+    if (ddg.AbstractText) {
+      parts.push(ddg.AbstractText);
+      if (ddg.AbstractURL) sources.push({ title: ddg.Heading || ddg.AbstractSource || 'Web Reference', uri: ddg.AbstractURL });
+    }
+    for (const topic of (ddg.RelatedTopics || []).slice(0, 2)) {
+      if (topic?.Text) parts.push(topic.Text);
+      if (topic?.FirstURL) sources.push({ title: topic.Text?.slice(0, 60) || 'Related Reference', uri: topic.FirstURL });
+    }
+    return { summary: parts.join('\n').slice(0, 800), sources: sources.slice(0, 3) };
+  } catch {
+    return { summary: '', sources: [] };
+  }
 }
 
 export async function onRequest(context) {
@@ -285,17 +317,31 @@ export async function onRequest(context) {
   }
 
   if (!result && geminiKey) {
+    let enrichedContext = contextText;
+    let freeWebSources = [];
+    if (webSearchRequested) {
+      const freeWeb = await fetchFreeWebContext(query);
+      if (freeWeb.summary) {
+        enrichedContext = `${contextText}\n\n[Live Free Web Context]\n${freeWeb.summary}`;
+        freeWebSources = freeWeb.sources;
+      }
+    }
+
     for (const model of GEMINI_MODEL_CHAIN) {
       try {
         const res = await callGemini({
           apiKey: geminiKey,
           model,
           query,
-          contextText,
+          contextText: enrichedContext,
           useGoogleSearch: false,
         });
         if (res.ok) {
-          result = res;
+          result = {
+            ...res,
+            groundedByWebSearch: freeWebSources.length > 0,
+            webSources: freeWebSources,
+          };
           break;
         }
       } catch {
