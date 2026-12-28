@@ -165,8 +165,11 @@ export async function onRequest(context) {
     needsRedirect = true;
   }
 
-  // Collapse duplicate slashes & normalize index/home aliases
+  // Collapse duplicate slashes, normalize uppercase HTML routes & index/home aliases
   let normalizedPath = pathname.replace(/\/{2,}/g, '/');
+  if (!isApiRoute && !isStaticFile && !normalizedPath.startsWith('/.well-known/') && normalizedPath !== normalizedPath.toLowerCase()) {
+    normalizedPath = normalizedPath.toLowerCase();
+  }
   if (normalizedPath === '/index.html' || normalizedPath === '/index' || normalizedPath === '/home' || normalizedPath === '/home/') {
     normalizedPath = '/';
   }
