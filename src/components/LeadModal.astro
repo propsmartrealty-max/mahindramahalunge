@@ -559,4 +559,38 @@ import RiverFlowingEmblem from './RiverFlowingEmblem.astro';
       }
     }
   });
+
+  // Auto-open enquiry modal shortly after website load (non-blocking for LCP/bots, once per session)
+  (function scheduleAutoOpenModal() {
+    if (typeof window === 'undefined' || navigator.webdriver) return;
+    try {
+      if (sessionStorage.getItem('mahindra_rivenza_autoload_modal_seen')) return;
+      const existingLeads = JSON.parse(localStorage.getItem('mahindra_mahalunge_leads') || '[]');
+      if (Array.isArray(existingLeads) && existingLeads.length > 0) return;
+    } catch {
+      // Ignore storage errors
+    }
+
+    const triggerAutoOpen = () => {
+      window.setTimeout(() => {
+        if (!modal || !modal.classList.contains('hidden')) return;
+        try {
+          sessionStorage.setItem('mahindra_rivenza_autoload_modal_seen', '1');
+        } catch {
+          // Ignore storage errors
+        }
+        window.dispatchEvent(
+          new CustomEvent('open-lead-modal', {
+            detail: { interest: 'Instant Brochure, Floor Plans & Price Sheet' }
+          })
+        );
+      }, 1800);
+    };
+
+    if (document.readyState === 'complete') {
+      triggerAutoOpen();
+    } else {
+      window.addEventListener('load', triggerAutoOpen, { once: true });
+    }
+  })();
 </script>
