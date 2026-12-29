@@ -156,7 +156,7 @@ if (fs.existsSync(robotsPath)) {
   if (hasGooglebot && hasSitemaps && allowsJson) {
     report("PASS", "Robots.txt Enterprise Directives", [
       "Multi-crawler targeting: Googlebot, Googlebot-Image, Googlebot-Video, Google-InspectionTool",
-      "21 Specialized XML sitemaps declared",
+      `${(robotsContent.match(/^Sitemap:/gm) || []).length} Sitemap/Feed manifests declared (sitemap-index.xml + RSS + Merchant Feed)`,
       "JSON-LD knowledge graphs & schemas explicitly allowed",
     ]);
   } else {
