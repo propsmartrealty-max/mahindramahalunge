@@ -66,6 +66,7 @@ import { techParkData } from "../data/pSeoTechParks";
 import { connectivityData } from "../data/pSeoConnectivity";
 import { rievenzaCorridorData } from "../data/pSeoMahindraRivenzaCorridor";
 import { brandProjectData } from "../data/pSeoBrandProjects";
+import { CURATION_COLLECTIONS } from "../data/pSeoCurations";
 
 // Shared Project Images for Google Image Sitemap Indexation
 export const PRIMARY_IMAGES: SitemapImage[] = [
@@ -227,6 +228,22 @@ export const CORE_PAGES: SitemapEntry[] = [
     changefreq: "monthly",
     images: [PRIMARY_IMAGES[1]],
   },
+  {
+    url: `${BASE_URL}/curations/`,
+    title: "Mahindra Rivenza & Pune Real Estate Curations (10 Buyer-Intent Guides)",
+    category: "core",
+    priority: 0.94,
+    changefreq: "weekly",
+    images: [PRIMARY_IMAGES[0], PRIMARY_IMAGES[2]],
+  },
+  ...CURATION_COLLECTIONS.map((curation) => ({
+    url: `${BASE_URL}/curations/${curation.slug}/`,
+    title: curation.title,
+    category: "core" as const,
+    priority: 0.9,
+    changefreq: "weekly" as const,
+    images: [PRIMARY_IMAGES[0]],
+  })),
   {
     url: `${BASE_URL}/west-pune/`,
     title: "West Pune Real Estate Investment & Growth Corridor Hub",

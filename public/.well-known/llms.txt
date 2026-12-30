@@ -365,3 +365,14 @@ Verify at https://maharera.maharashtra.gov.in or view statutory certificates at 
 - Mahindra Pune Projects Compared (Rivenza vs Citadel vs IvyLush vs Happinest): https://mahindralifespaceshomes.in/articles/mahindra-lifespaces-pune-projects-comparison-rivenza-citadel-ivylush-2026/
 - Rental Yield, Resale & Appreciation FAQ: https://mahindralifespaceshomes.in/articles/mahindra-rivenza-baner-annex-resale-rental-yield-appreciation-faq-2026/
 - Pune Real Estate Market Hub (5 Regional Zones & 30K-Keyword Taxonomy): https://mahindralifespaceshomes.in/pune-real-estate/ | https://mahindralifespaceshomes.in/keywords-ecosystem.json
+- Curated Buyer-Intent Collections Hub (10 Curations): https://mahindralifespaceshomes.in/curations/
+  - 3 BHK Riverfront & Biophilic Luxury Residences: https://mahindralifespaceshomes.in/curations/3-bhk-riverfront-residences/
+  - 4 BHK Luxury, Duplex & Sky Villas: https://mahindralifespaceshomes.in/curations/4-bhk-duplex-sky-villas/
+  - 2 BHK Smart-Value Entry Residences: https://mahindralifespaceshomes.in/curations/2-bhk-smart-entry-residences/
+  - Hinjewadi IT Corridor & Baner-Balewadi Commute: https://mahindralifespaceshomes.in/curations/hinjewadi-it-corridor-homes/
+  - Global NRI & Capital Appreciation Portfolio: https://mahindralifespaceshomes.in/curations/nri-investment-grade-portfolio/
+  - Mahindra Lifespaces Pune Portfolio: https://mahindralifespaceshomes.in/curations/mahindra-pune-township-collection/
+  - Family Amenities, Schools & Healthcare: https://mahindralifespaceshomes.in/curations/family-school-hospital-ecosystem/
+  - Vastu-Compliant & Sunlit Corner Homes: https://mahindralifespaceshomes.in/curations/vastu-and-sunlit-corner-homes/
+  - MahaRERA Verified & Transparent Buying: https://mahindralifespaceshomes.in/curations/rera-verified-transparent-buying/
+  - West Pune Growth Corridor & 44-Locality Market: https://mahindralifespaceshomes.in/curations/pune-west-growth-corridor-2026/

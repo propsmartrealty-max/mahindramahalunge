@@ -1,0 +1,243 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { CURATION_COLLECTIONS, type CurationCollection } from '../../../data/pSeoCurations';
+
+export function getStaticPaths() {
+  return CURATION_COLLECTIONS.map((curation) => ({
+    params: { slug: curation.slug },
+    props: { curation },
+  }));
+}
+
+interface Props {
+  curation: CurationCollection;
+}
+
+const { curation } = Astro.props;
+const pageUrl = `https://mahindralifespaceshomes.in/curations/${curation.slug}/`;
+const relatedCurations = CURATION_COLLECTIONS.filter((c) => c.slug !== curation.slug).slice(0, 3);
+
+const detailSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#collection`,
+      url: pageUrl,
+      name: curation.title,
+      description: curation.seoDescription,
+      dateModified: curation.updatedAt,
+      isPartOf: {
+        '@id': 'https://mahindralifespaceshomes.in/curations/#collection',
+      },
+      mainEntity: {
+        '@id': `${pageUrl}#itemlist`,
+      },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#itemlist`,
+      name: `${curation.title} — Curated Resources`,
+      numberOfItems: curation.curatedLinks.length,
+      itemListElement: curation.curatedLinks.map((link, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: link.label,
+        url: `https://mahindralifespaceshomes.in${link.href}`,
+        description: link.description,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: curation.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://mahindralifespaceshomes.in/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Curations',
+          item: 'https://mahindralifespaceshomes.in/curations/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: curation.title,
+          item: pageUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={curation.seoTitle}
+  description={curation.seoDescription}
+  canonical={pageUrl}
+  customSchema={detailSchema}
+>
+  <main class="pt-28 pb-20 bg-[#080b10] min-h-screen text-stone-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-stone-400 flex flex-wrap items-center gap-2">
+        <a href="/" class="hover:text-gold-400 transition-colors">Home</a>
+        <span>/</span>
+        <a href="/curations/" class="hover:text-gold-400 transition-colors">Curations</a>
+        <span>/</span>
+        <span class="text-gold-300 font-semibold">{curation.badge}</span>
+      </nav>
+
+      <!-- Header -->
+      <header class="mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-[11px] font-bold uppercase tracking-[0.2em] mb-4">
+          <span>{curation.badge}</span>
+          <span>•</span>
+          <span>{curation.category}</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+          {curation.title}
+        </h1>
+        <p class="mt-3 text-sm font-semibold text-emerald-300">
+          {curation.tagline}
+        </p>
+        <p class="mt-4 text-base sm:text-lg text-stone-300 leading-relaxed">
+          {curation.summary}
+        </p>
+      </header>
+
+      <!-- Verified Snapshot Matrix -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+        <div class="rounded-xl bg-[#0e131b] border border-white/[0.08] p-5">
+          <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Ideal Buyer Profile</p>
+          <p class="mt-1.5 text-sm font-semibold text-white">{curation.buyerPersona}</p>
+        </div>
+        <div class="rounded-xl bg-[#0e131b] border border-white/[0.08] p-5">
+          <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Indicative Budget</p>
+          <p class="mt-1.5 text-sm font-bold text-gold-300">{curation.priceBand}</p>
+        </div>
+        <div class="rounded-xl bg-[#0e131b] border border-white/[0.08] p-5">
+          <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Area / Scale</p>
+          <p class="mt-1.5 text-sm font-semibold text-white">{curation.carpetBand}</p>
+        </div>
+      </section>
+
+      <!-- Key Highlights -->
+      <section class="rounded-2xl bg-[#0e131b] border border-white/[0.09] p-6 sm:p-8 mb-10">
+        <h2 class="font-serif text-2xl font-bold text-white mb-4">
+          Verified Highlights in This Curation
+        </h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-stone-300">
+          {curation.keyHighlights.map((item) => (
+            <li class="flex items-start gap-2.5 bg-white/[0.02] border border-white/[0.05] rounded-xl p-3.5">
+              <span class="text-gold-400 font-bold mt-0.5">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Curated Dossiers & Links -->
+      <section class="mb-12">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-5">
+          Curated Dossiers &amp; Action Links
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {curation.curatedLinks.map((link) => (
+            <a
+              href={link.href}
+              class="group rounded-2xl bg-[#0e131b] border border-white/[0.09] hover:border-gold-500/50 p-5 flex flex-col justify-between transition-all"
+            >
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-gold-400 bg-gold-500/10 border border-gold-500/25 px-2.5 py-0.5 rounded-full mb-2.5">
+                  {link.badge}
+                </span>
+                <h3 class="font-serif text-lg font-bold text-white group-hover:text-gold-300 transition-colors">
+                  {link.label}
+                </h3>
+                <p class="mt-1.5 text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  {link.description}
+                </p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-400">
+                <span>Open Resource</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section class="rounded-2xl bg-[#0e131b] border border-white/[0.09] p-6 sm:p-8 mb-12">
+        <h2 class="font-serif text-2xl font-bold text-white mb-5">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-4">
+          {curation.faqs.map((faq) => (
+            <div class="border-b border-white/[0.07] pb-4 last:border-b-0 last:pb-0">
+              <h3 class="text-base font-bold text-gold-300">{faq.question}</h3>
+              <p class="mt-1.5 text-sm text-stone-300 leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA Box -->
+      <section class="rounded-2xl bg-gradient-to-br from-[#121822] to-[#0b0f16] border border-gold-500/30 p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-14">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">
+            Get the Official Brochure &amp; Unit Cost Sheet
+          </h2>
+          <p class="mt-1.5 text-xs sm:text-sm text-stone-300">
+            MahaRERA: PR1261012602102 (Phase 1) &amp; PM1261012602103 (Phase 2) • Valid through 30/12/2031
+          </p>
+        </div>
+        <button
+          type="button"
+          data-open-modal
+          data-interest={curation.title}
+          class="px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-charcoal-950 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap"
+        >
+          Request Floor Plans &amp; Pricing
+        </button>
+      </section>
+
+      <!-- Related Curations -->
+      <section>
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">Explore More Curations</h2>
+          <a href="/curations/" class="text-xs font-bold uppercase tracking-wider text-gold-400 hover:text-gold-300">
+            All {CURATION_COLLECTIONS.length} Curations →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {relatedCurations.map((rel) => (
+            <a
+              href={`/curations/${rel.slug}/`}
+              class="rounded-xl bg-[#0e131b] border border-white/[0.08] hover:border-gold-500/45 p-4 transition-all"
+            >
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">{rel.badge}</span>
+              <h3 class="mt-1.5 font-serif text-base font-bold text-white">{rel.title}</h3>
+              <p class="mt-1 text-xs text-stone-400">{rel.priceBand}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>

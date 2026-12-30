@@ -1,0 +1,96 @@
+---
+import { CURATION_COLLECTIONS } from '../data/pSeoCurations';
+
+interface Props {
+  limit?: number;
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  limit = 6,
+  heading = 'Curated Property & Investment Collections',
+  subheading = 'Handpicked buyer-intent curations across Mahindra Rivenza (Baner Annex, Mahalunge) and the Mahindra Lifespaces Pune ecosystem — verified against MahaRERA & sanctioned blueprints.',
+} = Astro.props;
+
+const items = CURATION_COLLECTIONS.slice(0, limit);
+---
+
+<section
+  id="curations"
+  class="py-16 sm:py-20 bg-[#080b10] border-t border-white/[0.08]"
+  style="content-visibility: auto; contain-intrinsic-size: 900px;"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-[11px] font-bold uppercase tracking-[0.2em] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          <span>Buyer-Intent Curations</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          {heading}
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-stone-300 leading-relaxed">
+          {subheading}
+        </p>
+      </div>
+      <a
+        href="/curations/"
+        class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap self-start md:self-auto"
+      >
+        <span>Explore All {CURATION_COLLECTIONS.length} Curations</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {items.map((curation) => (
+        <article class="group rounded-2xl bg-[#0e131b] border border-white/[0.09] hover:border-gold-500/45 p-6 flex flex-col justify-between transition-all duration-300 shadow-lg shadow-black/30">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 bg-gold-500/10 border border-gold-500/25 px-2.5 py-1 rounded-full">
+                {curation.badge}
+              </span>
+              <span class="text-[11px] text-stone-400 font-medium">{curation.category}</span>
+            </div>
+
+            <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors leading-snug">
+              <a href={`/curations/${curation.slug}/`} class="hover:underline decoration-gold-500/50 underline-offset-4">
+                {curation.title}
+              </a>
+            </h3>
+
+            <p class="mt-2 text-xs font-semibold text-emerald-300/90">
+              {curation.tagline}
+            </p>
+
+            <p class="mt-3 text-sm text-stone-300 leading-relaxed line-clamp-3">
+              {curation.summary}
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-xs text-stone-300">
+              {curation.keyHighlights.slice(0, 2).map((point) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-gold-400 mt-0.5">•</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+            <span class="text-xs font-bold text-white">{curation.priceBand}</span>
+            <a
+              href={`/curations/${curation.slug}/`}
+              class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-400 hover:text-gold-300 transition-colors"
+            >
+              <span>Open Curation</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

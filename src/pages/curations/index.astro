@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RivenzaAiSearchWidget from '../../components/RivenzaAiSearchWidget.astro';
+import { CURATION_COLLECTIONS, CURATION_CATEGORIES } from '../../data/pSeoCurations';
+
+const pageUrl = 'https://mahindralifespaceshomes.in/curations/';
+
+const curationsSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#collection`,
+      url: pageUrl,
+      name: 'Mahindra Rivenza & Pune Real Estate Curations (2026)',
+      description:
+        'Ten curated buyer-intent collections for Mahindra Rivenza (Baner Annex, Mahalunge) and Mahindra Lifespaces Pune: 2, 3 & 4 BHK homes, NRI investment, Hinjewadi commute, Vastu, and MahaRERA compliance.',
+      isPartOf: {
+        '@id': 'https://mahindralifespaceshomes.in/#website',
+      },
+      mainEntity: {
+        '@id': `${pageUrl}#itemlist`,
+      },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#itemlist`,
+      name: 'Curated Property & Investment Collections',
+      numberOfItems: CURATION_COLLECTIONS.length,
+      itemListElement: CURATION_COLLECTIONS.map((c, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: c.title,
+        url: `https://mahindralifespaceshomes.in/curations/${c.slug}/`,
+        description: c.seoDescription,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://mahindralifespaceshomes.in/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Curations',
+          item: pageUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title="Mahindra Rivenza Curations | 2, 3 & 4 BHK, NRI & Pune"
+  description="Explore 10 curated buyer-intent collections for Mahindra Rivenza Baner Annex Mahalunge & Mahindra Lifespaces Pune: residences, Hinjewadi commute, NRI & RERA."
+  canonical={pageUrl}
+  customSchema={curationsSchema}
+>
+  <main class="pt-28 pb-20 bg-[#080b10] min-h-screen text-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-stone-400 flex items-center gap-2">
+        <a href="/" class="hover:text-gold-400 transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-gold-300 font-semibold">Curations</span>
+      </nav>
+
+      <!-- Hero -->
+      <header class="max-w-4xl mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-[11px] font-bold uppercase tracking-[0.2em] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>10 Verified Buyer-Intent Curations • MahaRERA Audited</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+          Mahindra Rivenza &amp; Pune Real Estate <span class="text-gold-400">Curations</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-stone-300 leading-relaxed">
+          Structured, zero-noise shortlists organizing Mahindra Rivenza (Baner Annex, Mahalunge — Phase 1 <code class="text-gold-300">PR1261012602102</code>, Phase 2 <code class="text-gold-300">PM1261012602103</code>) and the wider Mahindra Lifespaces Pune portfolio by residence typology, IT commute, NRI governance, Vastu orientation, and statutory compliance.
+        </p>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="Filter curations by category">
+          {CURATION_CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              data-curation-filter={cat}
+              class={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                idx === 0
+                  ? 'bg-gold-400 text-charcoal-950 border-gold-400'
+                  : 'bg-white/[0.04] text-stone-300 border-white/15 hover:border-gold-400/50 hover:text-white'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <!-- Curations Grid -->
+      <section aria-label="Curated Collections" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {CURATION_COLLECTIONS.map((curation) => (
+          <article
+            data-curation-card
+            data-category={curation.category}
+            class="rounded-2xl bg-[#0e131b] border border-white/[0.09] hover:border-gold-500/45 p-6 flex flex-col justify-between transition-all duration-300 shadow-lg shadow-black/30"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 bg-gold-500/10 border border-gold-500/25 px-2.5 py-1 rounded-full">
+                  {curation.badge}
+                </span>
+                <span class="text-[11px] text-stone-400 font-medium">{curation.category}</span>
+              </div>
+
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                <a href={`/curations/${curation.slug}/`} class="hover:text-gold-300 transition-colors">
+                  {curation.title}
+                </a>
+              </h2>
+
+              <p class="mt-2 text-xs font-semibold text-emerald-300/90">
+                {curation.tagline}
+              </p>
+
+              <p class="mt-3 text-sm text-stone-300 leading-relaxed">
+                {curation.summary}
+              </p>
+
+              <div class="mt-4 pt-4 border-t border-white/[0.07]">
+                <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-2">
+                  Included Dossiers ({curation.curatedLinks.length})
+                </p>
+                <ul class="space-y-1.5 text-xs">
+                  {curation.curatedLinks.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="text-stone-300 hover:text-gold-300 transition-colors inline-flex items-center gap-1.5"
+                      >
+                        <span class="text-gold-400">•</span>
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+              <span class="text-xs font-bold text-white">{curation.priceBand}</span>
+              <a
+                href={`/curations/${curation.slug}/`}
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/35 text-xs font-bold uppercase tracking-wider text-gold-300 hover:text-white transition-all"
+              >
+                <span>View Dossier</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <!-- AI Search Integration -->
+      <section class="mt-16" style="content-visibility: auto; contain-intrinsic-size: 500px;">
+        <RivenzaAiSearchWidget />
+      </section>
+
+      <!-- Bottom Advisory CTA -->
+      <section class="mt-16 rounded-2xl bg-gradient-to-br from-[#121822] to-[#0b0f16] border border-gold-500/30 p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+            Need a Personalized Shortlist for Your Budget &amp; Commute?
+          </h2>
+          <p class="mt-2 text-sm text-stone-300">
+            Request unit-wise cost sheets, sanctioned floor plans, or a private tour of the furnished 4 BHK show residence at Mahindra Rivenza, Baner Annex, Mahalunge.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            data-open-modal
+            data-interest="Personalized Curation Shortlist"
+            class="px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-charcoal-950 text-xs font-bold uppercase tracking-wider cursor-pointer hover:shadow-lg hover:shadow-gold-500/25 transition-all"
+          >
+            Request Curated Cost Sheet
+          </button>
+          <a
+            href="/site-visit/"
+            class="px-6 py-3.5 rounded-full border border-white/20 hover:border-gold-400/60 text-white text-xs font-bold uppercase tracking-wider transition-all"
+          >
+            Book VIP Site Visit
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('[data-curation-filter]');
+      const cards = document.querySelectorAll('[data-curation-card]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-curation-filter');
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer bg-gold-400 text-charcoal-950 border-gold-400'
+              : 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer bg-white/[0.04] text-stone-300 border-white/15 hover:border-gold-400/50 hover:text-white';
+          });
+          cards.forEach((card) => {
+            const cardCat = card.getAttribute('data-category');
+            card.style.display = cat === 'All' || cardCat === cat ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</Layout>
