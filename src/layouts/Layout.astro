@@ -146,6 +146,12 @@ if (processedCustomSchema) {
           "@id": canonicalUrl
         };
       }
+      if (!item["inLanguage"]) {
+        item["inLanguage"] = "en-IN";
+      }
+      if (item["author"] && typeof item["author"] === "object" && !item["author"]["url"]) {
+        item["author"]["url"] = "https://mahindralifespaceshomes.in/";
+      }
       if (!item["publisher"]) {
         item["publisher"] = {
           "@type": "Organization",

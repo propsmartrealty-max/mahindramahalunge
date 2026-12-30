@@ -77,7 +77,7 @@ export const rievenzaCorridorData: RivenzaDossierItem[] = [
     topic: "Pricing & Cost Sheet",
     h1: "Mahindra Rivenza Price & Detailed Cost Sheet Breakdown 2026",
     metaTitle:
-      "Mahindra Rivenza Price & Cost Sheet [Starts ₹90L*] 2, 3 & 4 BHK",
+      "Mahindra Rivenza Price & Cost Sheet [2, 3 & 4 BHK ₹90L*]",
     metaDescription:
       "Official Mahindra Rivenza price breakdown & cost sheet for 2, 3 & 4 BHK apartments in Baner Annex, Mahalunge. Starting ₹90 Lakhs*. Get all-inclusive quotes.",
     badge: "Transparent Pricing • Phase 1 Launch",

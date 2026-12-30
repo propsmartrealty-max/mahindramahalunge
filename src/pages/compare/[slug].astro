@@ -74,7 +74,10 @@ function buildCompareTitle(competitor: string): string {
 const highCtrTitle = item.metaTitle && item.metaTitle.length <= 60
   ? item.metaTitle
   : buildCompareTitle(item.competitorName);
-const highCtrDescription = `2026 head-to-head comparison: Mahindra Rivenza vs ${item.competitorName}. Compare prices, carpet area efficiency, 9+ acres greens, and MahaRERA compliance.`;
+const highCtrDescription =
+  item.metaDescription && item.metaDescription.length >= 90 && item.metaDescription.length <= 160
+    ? item.metaDescription
+    : `2026 head-to-head comparison: Mahindra Rivenza vs ${item.competitorName}. Compare prices, carpet area efficiency, 9+ acres greens, and MahaRERA compliance.`;
 ---
 
 <Layout
