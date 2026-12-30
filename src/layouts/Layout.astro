@@ -907,7 +907,7 @@ const baseSchema = {
       <script type="application/ld+json" set:html={JSON.stringify(processedCustomSchema)} />
     )}
 
-    <!-- Speculation Rules API: Zero-Latency Prerendering for Core Money & Ecosystem Hubs -->
+    <!-- Speculation Rules API: Zero-Latency Prerendering & Prefetching for Core Conversion & SEO Hubs -->
     <script
       type="speculationrules"
       is:inline
@@ -918,6 +918,8 @@ const baseSchema = {
               "/mahindra-rivenza/",
               "/pricing/",
               "/floor-plans/",
+              "/reviews/",
+              "/rera/",
               "/baner-annex/",
               "/mahalunge-pune/",
               "/pune-real-estate/",
@@ -925,6 +927,20 @@ const baseSchema = {
               "/articles/",
               "/faq/",
               "/site-visit/",
+            ],
+            eagerness: "moderate",
+          },
+        ],
+        prefetch: [
+          {
+            source: "list",
+            urls: [
+              "/residences/",
+              "/mahindra-rivenza/baner-annex/",
+              "/amenities/",
+              "/location/",
+              "/brochure/",
+              "/press/",
             ],
             eagerness: "moderate",
           },
@@ -1223,31 +1239,6 @@ const baseSchema = {
       .delay-300 { transition-delay: 300ms; }
       .delay-400 { transition-delay: 400ms; }
     </style>
-
-    <!-- Speculation Rules API for Instant (0ms) Next-Page Navigation -->
-    <script
-      type="speculationrules"
-      is:inline
-      set:html={JSON.stringify({
-        prefetch: [
-          {
-            source: "list",
-            urls: [
-              "/residences/",
-              "/pricing/",
-              "/floor-plans/",
-              "/mahindra-rivenza/baner-annex/",
-              "/amenities/",
-              "/location/",
-              "/site-visit/",
-              "/brochure/",
-              "/press/"
-            ],
-            eagerness: "moderate"
-          }
-        ]
-      })}
-    />
   </head>
   <body class="bg-[#0c1017] text-stone-100 antialiased selection:bg-brand-red/30 selection:text-white relative">
     
