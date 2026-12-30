@@ -483,6 +483,16 @@ export async function onRequest(context) {
         headers: xmlHeaders,
       });
     }
+    if (pathname.startsWith('/documents/') && pathname.toLowerCase().endsWith('.pdf')) {
+      const pdfHeaders = new Headers(response.headers);
+      pdfHeaders.set('X-Robots-Tag', 'noindex, nofollow');
+      pdfHeaders.set('Link', '<https://mahindralifespaceshomes.in/brochure/>; rel="canonical"');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: pdfHeaders,
+      });
+    }
     return response;
   }
 
