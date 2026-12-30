@@ -172,14 +172,16 @@
 /documents/*
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: all, max-image-preview:large, max-snippet:-1
+  X-Robots-Tag: noindex, nofollow
+  Link: <https://mahindralifespaceshomes.in/brochure/>; rel="canonical"
   Content-Disposition: inline
 
 /documents/*.pdf
   Content-Type: application/pdf
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: all, max-image-preview:large, max-snippet:-1
+  X-Robots-Tag: noindex, nofollow
+  Link: <https://mahindralifespaceshomes.in/brochure/>; rel="canonical"
   Content-Disposition: inline
 
 /favicon.ico

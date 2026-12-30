@@ -136,6 +136,8 @@ const LEGACY_REDIRECTS = {
   '/west-pune/ravet-real-estate-properties/': '/west-pune/mahindra-rivenza-ravet-real-estate-properties-connectivity-hub/',
   '/mahindra-rivenza/baner-annexe-reviews-ratings': '/reviews/',
   '/mahindra-rivenza/baner-annexe-reviews-ratings/': '/reviews/',
+  '/mahindra-rivenza/brochure-download-pdf': '/brochure/',
+  '/mahindra-rivenza/brochure-download-pdf/': '/brochure/',
 };
 
 export async function onRequest(context) {

@@ -1079,16 +1079,16 @@ export const BRAND_PROJECTS_PAGES: SitemapEntry[] = brandProjectData.map(
 );
 
 // 07b. MAHINDRA RIVENZA EXPANSION CORRIDOR DOSSIERS (/mahindra-rivenza/*)
-export const RIVENZA_CORRIDOR_PAGES: SitemapEntry[] = rievenzaCorridorData.map(
-  (item) => ({
+export const RIVENZA_CORRIDOR_PAGES: SitemapEntry[] = rievenzaCorridorData
+  .filter((item) => item.slug !== "brochure-download-pdf")
+  .map((item) => ({
     url: `${BASE_URL}/mahindra-rivenza/${item.slug}/`,
     title: item.metaTitle,
     category: "core",
     priority: 0.88,
     changefreq: "daily",
     images: [PRIMARY_IMAGES[0]],
-  }),
-);
+  }));
 
 // 08. EDITORIAL ARTICLES & MARKET GUIDES (/articles/*)
 export const ARTICLES_SLUGS = [
